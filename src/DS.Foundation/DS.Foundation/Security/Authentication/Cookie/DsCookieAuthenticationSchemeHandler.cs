@@ -42,6 +42,8 @@ namespace DS.Foundation.Security.Authentication.Cookie
             var encrypted_return_url = this.cryptographyService.Encrypt(return_url);
             var signin_base_url = Options.SignInBaseUrl;
             var signin_url = signin_base_url + @"?r=" + this.UrlEncoder.Encode(encrypted_return_url);
+
+            Logger.LogDebug("Redirect for signin: {0}", signin_url);
             Response.Redirect(signin_url);
             return Task.CompletedTask;
         }

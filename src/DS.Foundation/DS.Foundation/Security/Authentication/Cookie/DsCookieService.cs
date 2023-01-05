@@ -17,6 +17,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
     {
         DsCryptographyService cryptographyService;
         IConfiguration configuration;
+        HttpContext httpContext; 
         DsIdentityOptions identityOptions;
         ICookieManager cookieManager;
 
@@ -25,19 +26,31 @@ namespace DS.Foundation.Security.Authentication.Cookie
 
         public DsCookieService(
             IConfiguration configuration,
+            HttpContext httpContext,
             DsCryptographyService cryptographyService)
         {
             this.configuration = configuration;
+            this.httpContext = httpContext;
             this.identityOptions = this.configuration.GetSection("DS:Identity").Get<DsIdentityOptions>();
             this.cryptographyService = cryptographyService;
             this.cookieManager = new ChunkingCookieManager();
+
+            var arr = httpContext.Request.Host.Value.Split('.');
+            var system_domain = arr[0];
+            if (arr.Length > 1)
+            {
+                arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
+                system_domain = String.Join('.', arr);
+            }
 
             this.key = this.identityOptions!.CookieName!;
             this.options = new Microsoft.AspNetCore.Http.CookieOptions()
             {
                 Expires = DateTimeOffset.UtcNow.AddDays(1),
                 HttpOnly = true,
-                Secure = true
+                Secure = true,
+                IsEssential = true,
+                Domain = system_domain
             };
 
         }
