@@ -13,10 +13,10 @@ namespace DS.Foundation.Extensions
     {
         public static IServiceCollection AddDsCookieAuthentication(this IServiceCollection services, DsIdentityOptions options)
         {
-            services.AddAuthentication(DinamoCookieAuthenticationDefaults.AuthenticationScheme)
-                .AddScheme<DinamoCookieAuthenticationSchemeOptions, DinamoCookieAuthenticationSchemeHandler>
+            services.AddAuthentication(DsCookieAuthenticationDefaults.AuthenticationScheme)
+                .AddScheme<DsCookieAuthenticationSchemeOptions, DsCookieAuthenticationSchemeHandler>
                 (
-                    DinamoCookieAuthenticationDefaults.AuthenticationScheme,
+                    DsCookieAuthenticationDefaults.AuthenticationScheme,
                     opts =>
                     {
                         opts.SignInBaseUrl = options.SignInUrl;

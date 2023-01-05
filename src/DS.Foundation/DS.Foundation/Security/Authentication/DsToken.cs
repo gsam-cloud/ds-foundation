@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security.Authentication
 {
-    public class DinamoToken
+    public class DsToken
     {
         public string UserCode { get; set; } = string.Empty;
         public string RoleCode { get; set; } = string.Empty;

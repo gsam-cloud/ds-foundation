@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security.Authentication.Cookie
 {
-    public class DinamoCookieAuthenticationSchemeOptions : CookieAuthenticationOptions
+    public class DsCookieAuthenticationSchemeOptions : CookieAuthenticationOptions
     {
         public string? SignInBaseUrl { get; set; }
     }

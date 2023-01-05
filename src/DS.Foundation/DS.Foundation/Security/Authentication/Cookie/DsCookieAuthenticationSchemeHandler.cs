@@ -17,12 +17,12 @@ namespace DS.Foundation.Security.Authentication.Cookie
     /// 
     /// </summary>
     /// <see cref="https://blog.contrini.it/aspnet-core-authentication-schemes/"/>
-    public class DinamoCookieAuthenticationSchemeHandler : AuthenticationHandler<DinamoCookieAuthenticationSchemeOptions>
+    public class DsCookieAuthenticationSchemeHandler : AuthenticationHandler<DsCookieAuthenticationSchemeOptions>
     {
-        DinamoCryptographyService cryptographyService;
-        public DinamoCookieAuthenticationSchemeHandler(
-            DinamoCryptographyService cryptographyService,
-            IOptionsMonitor<DinamoCookieAuthenticationSchemeOptions> options,
+        DsCryptographyService cryptographyService;
+        public DsCookieAuthenticationSchemeHandler(
+            DsCryptographyService cryptographyService,
+            IOptionsMonitor<DsCookieAuthenticationSchemeOptions> options,
             ILoggerFactory logger,
             UrlEncoder encoder,
             ISystemClock clock) : base(options, logger, encoder, clock)
@@ -63,21 +63,21 @@ namespace DS.Foundation.Security.Authentication.Cookie
             var cookieManager = new Microsoft.AspNetCore.Authentication.Cookies.ChunkingCookieManager();
             var cookie = cookieManager.GetRequestCookie(
                 this.Context,
-                DinamoCookieAuthenticationDefaults.CookiePrefix);
+                DsCookieAuthenticationDefaults.CookiePrefix);
 
             if (cookie == null)
             {
                 return AuthenticateResult.Fail("Authentication failed, please signin again.");
             }
 
-            var tokenManager = this.Context.RequestServices.GetRequiredService<DinamoTokenService>();
+            var tokenManager = this.Context.RequestServices.GetRequiredService<DsTokenService>();
             var token = tokenManager.CreateFromCookie(cookie);
 
             if (token.Authenticated && token.Verified)
             {
                 // If the session is valid, return success:
                 var principal = new ClaimsPrincipal(
-                    new ClaimsIdentity(DinamoCookieAuthenticationDefaults.AuthenticationScheme));
+                    new ClaimsIdentity(DsCookieAuthenticationDefaults.AuthenticationScheme));
 
                 var ticket = new AuthenticationTicket(principal, this.Scheme.Name);
 

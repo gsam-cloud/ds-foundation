@@ -6,12 +6,12 @@ using Microsoft.Extensions.Configuration;
 namespace DS.Foundation.Security.Cryptography
 {
 
-    public class DinamoCryptographyService : IFoundationService
+    public class DsCryptographyService : IFoundationService
     {
         private IConfiguration configuration;
         private CryptographyOptions options;
 
-        public DinamoCryptographyService(IConfiguration configuration)
+        public DsCryptographyService(IConfiguration configuration)
         {
             this.configuration = configuration;
             this.options = this.configuration

@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security.Authentication.Cookie
 {
-    public class DinamoCookieService : IFoundationService
+    public class DsCookieService : IFoundationService
     {
-        DinamoCryptographyService cryptographyService;
+        DsCryptographyService cryptographyService;
         IConfiguration configuration;
         SecurityOptions security;
         ICookieManager cookieManager;
@@ -22,9 +22,9 @@ namespace DS.Foundation.Security.Authentication.Cookie
         string key;
         Microsoft.AspNetCore.Http.CookieOptions options;
 
-        public DinamoCookieService(
+        public DsCookieService(
             IConfiguration configuration,
-            DinamoCryptographyService cryptographyService)
+            DsCryptographyService cryptographyService)
         {
             this.configuration = configuration;
             this.security = this.configuration.GetSection("Security").Get<SecurityOptions>();

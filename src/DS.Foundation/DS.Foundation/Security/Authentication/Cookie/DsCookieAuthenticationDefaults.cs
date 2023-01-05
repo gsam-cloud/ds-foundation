@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security.Authentication.Cookie
 {
-    public static class DinamoCookieAuthenticationDefaults
+    public static class DsCookieAuthenticationDefaults
     {
         /// <summary>
         /// The default value used for CookieAuthenticationOptions.AuthenticationScheme

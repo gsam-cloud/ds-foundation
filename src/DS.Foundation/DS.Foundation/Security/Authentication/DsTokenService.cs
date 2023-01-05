@@ -9,17 +9,17 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security.Authentication
 {
-    public class DinamoTokenService : IFoundationService
+    public class DsTokenService : IFoundationService
     {
-        DinamoCryptographyService cryptographyService;
-        public DinamoTokenService(DinamoCryptographyService cryptographyService)
+        DsCryptographyService cryptographyService;
+        public DsTokenService(DsCryptographyService cryptographyService)
         {
             this.cryptographyService = cryptographyService;
         }
 
-        public DinamoToken Create(string userCode, string userRoleCode)
+        public DsToken Create(string userCode, string userRoleCode)
         {
-            var token = new DinamoToken();
+            var token = new DsToken();
             token.UserCode = userCode;
             token.RoleCode = userRoleCode;
             token.Authenticated = true;
@@ -27,17 +27,17 @@ namespace DS.Foundation.Security.Authentication
             return token;
         }
 
-        public DinamoToken CreateFromCookie(string cookie)
+        public DsToken CreateFromCookie(string cookie)
         {
             var tokenAsJson = this.cryptographyService.Decrypt(cookie);
-            var token = JsonSerializer.Deserialize<DinamoToken>(tokenAsJson)!;
+            var token = JsonSerializer.Deserialize<DsToken>(tokenAsJson)!;
             token.Verified = token.UserCode.Length == Convert.ToInt32(token.VerificationCode);
             return token!;
         }
 
-        public string ConvertToCookie(DinamoToken token)
+        public string ConvertToCookie(DsToken token)
         {
-            var tokenAsJson = JsonSerializer.Serialize<DinamoToken>(token);
+            var tokenAsJson = JsonSerializer.Serialize<DsToken>(token);
             var cookie = this.cryptographyService.Encrypt(tokenAsJson);
             return cookie;
         }
