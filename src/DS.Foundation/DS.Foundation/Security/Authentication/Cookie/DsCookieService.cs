@@ -49,25 +49,25 @@ namespace DS.Foundation.Security.Authentication.Cookie
                 Expires = DateTimeOffset.UtcNow.AddDays(1),
                 HttpOnly = true,
                 Secure = true,
-                IsEssential = true,
+                //IsEssential = true,
                 Domain = system_domain
             };
 
         }
 
-        public void AppendResponseCookie(HttpContext context, string? value)
+        public void AppendResponseCookie(string? value)
         {
-            cookieManager.AppendResponseCookie(context, key, value, options);
+            cookieManager.AppendResponseCookie(httpContextAccessor.HttpContext, key, value, options);
         }
 
-        public void DeleteCookie(HttpContext context)
+        public void DeleteCookie()
         {
-            this.cookieManager.DeleteCookie(context, key, options);
+            this.cookieManager.DeleteCookie(httpContextAccessor.HttpContext, key, options);
         }
 
-        public string? GetRequestCookie(HttpContext context)
+        public string? GetRequestCookie()
         {
-            var encrypted = cookieManager.GetRequestCookie(context, key);
+            var encrypted = cookieManager.GetRequestCookie(httpContextAccessor.HttpContext, key);
             if (encrypted != null)
             {
                 var cookie = cryptographyService.Decrypt(encrypted);
