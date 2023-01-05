@@ -17,7 +17,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
     {
         DsCryptographyService cryptographyService;
         IConfiguration configuration;
-        HttpContext httpContext; 
+        IHttpContextAccessor httpContextAccessor; 
         DsIdentityOptions identityOptions;
         ICookieManager cookieManager;
 
@@ -26,16 +26,16 @@ namespace DS.Foundation.Security.Authentication.Cookie
 
         public DsCookieService(
             IConfiguration configuration,
-            HttpContext httpContext,
+            IHttpContextAccessor httpContextAccessor,
             DsCryptographyService cryptographyService)
         {
             this.configuration = configuration;
-            this.httpContext = httpContext;
+            this.httpContextAccessor = httpContextAccessor;
             this.identityOptions = this.configuration.GetSection("DS:Identity").Get<DsIdentityOptions>();
             this.cryptographyService = cryptographyService;
             this.cookieManager = new ChunkingCookieManager();
 
-            var arr = httpContext.Request.Host.Value.Split('.');
+            var arr = httpContextAccessor.HttpContext.Request.Host.Value.Split('.');
             var system_domain = arr[0];
             if (arr.Length > 1)
             {

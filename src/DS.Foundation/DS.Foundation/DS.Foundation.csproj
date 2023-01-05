@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>6.0.6</AssemblyVersion>
-    <FileVersion>6.0.6</FileVersion>
-    <Version>6.0.6</Version>
+    <AssemblyVersion>6.0.7</AssemblyVersion>
+    <FileVersion>6.0.7</FileVersion>
+    <Version>6.0.7</Version>
   </PropertyGroup>
 
   <ItemGroup>
