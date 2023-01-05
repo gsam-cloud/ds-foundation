@@ -19,14 +19,18 @@ namespace DS.Foundation.Security.Authentication.Cookie
     /// <see cref="https://blog.contrini.it/aspnet-core-authentication-schemes/"/>
     public class DsCookieAuthenticationSchemeHandler : AuthenticationHandler<DsCookieAuthenticationSchemeOptions>
     {
+        DsCookieService dsCookieService;
         DsCryptographyService cryptographyService;
+
         public DsCookieAuthenticationSchemeHandler(
+            DsCookieService dsCookieService,
             DsCryptographyService cryptographyService,
             IOptionsMonitor<DsCookieAuthenticationSchemeOptions> options,
             ILoggerFactory logger,
             UrlEncoder encoder,
             ISystemClock clock) : base(options, logger, encoder, clock)
         {
+            this.dsCookieService = dsCookieService; 
             this.cryptographyService = cryptographyService;
         }
 
@@ -60,16 +64,11 @@ namespace DS.Foundation.Security.Authentication.Cookie
 
         protected async override Task<AuthenticateResult> HandleAuthenticateAsync()
         {
-            // Read the token from request headers/cookies
-            // Check that it's a valid session, depending on your implementation
-            var cookieManager = new Microsoft.AspNetCore.Authentication.Cookies.ChunkingCookieManager();
-            var cookie = cookieManager.GetRequestCookie(
-                this.Context,
-                this.Options.Cookie.Name!);
 
+            var cookie = this.dsCookieService.GetRequestCookie();
             if (cookie == null)
             {
-                Logger.LogInformation("Cookie with key {0} not found!", this.Options.Cookie.Name);
+                Logger.LogInformation("Cookie with key {0} not found!", this.Options.CookieName);
                 return AuthenticateResult.Fail("Authentication failed, please signin again.");
             }
 

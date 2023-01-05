@@ -2,7 +2,6 @@
 using DS.Foundation.Configuration.Options.DS;
 using DS.Foundation.Extensions;
 using DS.Foundation.Security.Cryptography;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -15,67 +14,61 @@ namespace DS.Foundation.Security.Authentication.Cookie
 {
     public class DsCookieService : IFoundationService
     {
-        DsCryptographyService cryptographyService;
         IConfiguration configuration;
         IHttpContextAccessor httpContextAccessor; 
         DsIdentityOptions identityOptions;
-        ICookieManager cookieManager;
 
         string key;
-        Microsoft.AspNetCore.Http.CookieOptions options;
+        Microsoft.AspNetCore.Http.CookieOptions cookieOptions;
 
         public DsCookieService(
             IConfiguration configuration,
-            IHttpContextAccessor httpContextAccessor,
-            DsCryptographyService cryptographyService)
+            IHttpContextAccessor httpContextAccessor)
         {
             this.configuration = configuration;
             this.httpContextAccessor = httpContextAccessor;
             this.identityOptions = this.configuration.GetSection("DS:Identity").Get<DsIdentityOptions>();
-            this.cryptographyService = cryptographyService;
-            this.cookieManager = new ChunkingCookieManager();
 
-            var arr = httpContextAccessor.HttpContext.Request.Host.Value.Split('.');
-            var systemDomain = arr[0];
-            if (arr.Length > 1)
-            {
-                arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
-                systemDomain = string.Format(".{0}", String.Join('.', arr));
-            }
 
             this.key = this.identityOptions!.CookieName!;
-            this.options = new Microsoft.AspNetCore.Http.CookieOptions()
+            this.cookieOptions = new Microsoft.AspNetCore.Http.CookieOptions()
             {
                 Expires = DateTimeOffset.UtcNow.AddDays(1),
                 HttpOnly = true,
                 Secure = true,
-                //IsEssential = true,
-                Domain = systemDomain
+                IsEssential = true,
+                Domain = GetSystemDomain()
             };
 
         }
 
         public void AppendResponseCookie(string? value)
         {
-            cookieManager.AppendResponseCookie(httpContextAccessor.HttpContext, key, value, options);
+            httpContextAccessor.HttpContext.Response.Cookies.Append(key, value, cookieOptions);
         }
 
         public void DeleteCookie()
         {
-            this.cookieManager.DeleteCookie(httpContextAccessor.HttpContext, key, options);
+            httpContextAccessor.HttpContext.Response.Cookies.Delete(key);
         }
 
         public string? GetRequestCookie()
         {
-            var encrypted = cookieManager.GetRequestCookie(httpContextAccessor.HttpContext, key);
-            if (encrypted != null)
+            var cookie = httpContextAccessor.HttpContext.Request.Cookies[key];
+            return cookie;
+        }
+
+        private string GetSystemDomain()
+        {
+            var arr = httpContextAccessor.HttpContext.Request.Host.Host.Split('.');
+            var domain = arr[0];
+            if (arr.Length > 1)
             {
-                var cookie = cryptographyService.Decrypt(encrypted);
-                return cookie;
+                arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
+                domain = string.Format(".{0}", String.Join('.', arr));
             }
 
-            return null;
-
+            return domain;
         }
     }
 }
