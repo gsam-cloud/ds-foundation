@@ -36,11 +36,11 @@ namespace DS.Foundation.Security.Authentication.Cookie
             this.cookieManager = new ChunkingCookieManager();
 
             var arr = httpContextAccessor.HttpContext.Request.Host.Value.Split('.');
-            var system_domain = arr[0];
+            var systemDomain = arr[0];
             if (arr.Length > 1)
             {
                 arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
-                system_domain = String.Join('.', arr);
+                systemDomain = String.Join('.', arr);
             }
 
             this.key = this.identityOptions!.CookieName!;
@@ -50,7 +50,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
                 HttpOnly = true,
                 Secure = true,
                 //IsEssential = true,
-                Domain = system_domain
+                Domain = string.Format(".{0}", systemDomain)
             };
 
         }
