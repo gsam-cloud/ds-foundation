@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.Configuration.Options;
+using DS.Foundation.Configuration.Options.DS;
 using DS.Foundation.Extensions;
 using DS.Foundation.Security.Cryptography;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -16,7 +17,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
     {
         DsCryptographyService cryptographyService;
         IConfiguration configuration;
-        SecurityOptions security;
+        DsIdentityOptions identityOptions;
         ICookieManager cookieManager;
 
         string key;
@@ -27,14 +28,14 @@ namespace DS.Foundation.Security.Authentication.Cookie
             DsCryptographyService cryptographyService)
         {
             this.configuration = configuration;
-            this.security = this.configuration.GetSection("Security").Get<SecurityOptions>();
+            this.identityOptions = this.configuration.GetSection("DS:Identity").Get<DsIdentityOptions>();
             this.cryptographyService = cryptographyService;
             this.cookieManager = new ChunkingCookieManager();
 
-            this.key = this.security!.Cookie!.Name!;
+            this.key = this.identityOptions!.CookieName!;
             this.options = new Microsoft.AspNetCore.Http.CookieOptions()
             {
-                Expires = DateTimeOffset.UtcNow.AddSeconds(30),
+                Expires = DateTimeOffset.UtcNow.AddDays(1),
                 HttpOnly = true,
                 Secure = true
             };

@@ -20,6 +20,7 @@ namespace DS.Foundation.Extensions
                     opts =>
                     {
                         opts.SignInBaseUrl = options.SignInUrl;
+                        opts.Cookie.Name = options.CookieName;
                     }
                 );
 

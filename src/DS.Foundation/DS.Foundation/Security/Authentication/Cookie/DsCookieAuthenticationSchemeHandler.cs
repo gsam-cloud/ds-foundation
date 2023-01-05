@@ -63,32 +63,36 @@ namespace DS.Foundation.Security.Authentication.Cookie
             var cookieManager = new Microsoft.AspNetCore.Authentication.Cookies.ChunkingCookieManager();
             var cookie = cookieManager.GetRequestCookie(
                 this.Context,
-                DsCookieAuthenticationDefaults.CookiePrefix);
+                this.Options.Cookie.Name!);
 
             if (cookie == null)
             {
+                Logger.LogInformation("Cookie with key {0} not found!", this.Options.Cookie.Name);
                 return AuthenticateResult.Fail("Authentication failed, please signin again.");
             }
 
-            var tokenManager = this.Context.RequestServices.GetRequiredService<DsTokenService>();
-            var token = tokenManager.CreateFromCookie(cookie);
+            var tokenService = this.Context.RequestServices.GetRequiredService<DsTokenService>();
+            var token = tokenService.CreateFromCookie(cookie);
 
-            if (token.Authenticated && token.Verified)
+            if (!token.Verified)
             {
-                // If the session is valid, return success:
-                var principal = new ClaimsPrincipal(
-                    new ClaimsIdentity(DsCookieAuthenticationDefaults.AuthenticationScheme));
-
-                var ticket = new AuthenticationTicket(principal, this.Scheme.Name);
-
-                return AuthenticateResult.Success(ticket);
-            }
-            else
-            {
-                // If the token is missing or the session is invalid, return failure:
+                Logger.LogInformation("Token not verified");
                 return AuthenticateResult.Fail("Authentication failed, please signin again.");
             }
 
+            if (!token.Authenticated)
+            {
+                Logger.LogInformation("Token not authenticated");
+                return AuthenticateResult.Fail("Authentication failed, please signin again.");
+            }
+
+            // If the session is valid, return success:
+            var principal = new ClaimsPrincipal(
+                new ClaimsIdentity(DsCookieAuthenticationDefaults.AuthenticationScheme));
+
+            var ticket = new AuthenticationTicket(principal, this.Scheme.Name);
+
+            return AuthenticateResult.Success(ticket);
 
         }
     }
