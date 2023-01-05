@@ -40,7 +40,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
             if (arr.Length > 1)
             {
                 arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
-                systemDomain = String.Join('.', arr);
+                systemDomain = string.Format(".{0}", String.Join('.', arr));
             }
 
             this.key = this.identityOptions!.CookieName!;
@@ -50,7 +50,7 @@ namespace DS.Foundation.Security.Authentication.Cookie
                 HttpOnly = true,
                 Secure = true,
                 //IsEssential = true,
-                Domain = string.Format(".{0}", systemDomain)
+                Domain = systemDomain
             };
 
         }
