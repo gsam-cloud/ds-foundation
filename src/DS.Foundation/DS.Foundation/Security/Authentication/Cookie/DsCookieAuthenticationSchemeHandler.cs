@@ -88,8 +88,11 @@ namespace DS.Foundation.Security.Authentication.Cookie
             }
 
             // If the session is valid, return success:
-            var principal = new ClaimsPrincipal(
-                new ClaimsIdentity(DsCookieAuthenticationDefaults.AuthenticationScheme));
+            var claims = new List<Claim>();
+            claims.Add(new Claim(ClaimTypes.Name, token.UserCode));
+            claims.Add(new Claim(ClaimTypes.Role, token.RoleCode));
+            var identity = new ClaimsIdentity(claims, DsCookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
 
             var ticket = new AuthenticationTicket(principal, this.Scheme.Name);
 
