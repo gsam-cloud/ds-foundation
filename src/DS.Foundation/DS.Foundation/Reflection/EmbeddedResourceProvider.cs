@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Reflextion
+namespace DS.Foundation.Reflection
 {
     public class EmbeddedResourceProvider
     {

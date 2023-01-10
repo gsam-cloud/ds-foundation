@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Version>6.0.14</Version>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <AssemblyVersion>6.0.14</AssemblyVersion>
+    <FileVersion>6.0.14</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DS.Foundation" Version="6.0.13" />
+    <PackageReference Include="NHibernate" Version="5.4.0" />
+  </ItemGroup>
+
+</Project>
