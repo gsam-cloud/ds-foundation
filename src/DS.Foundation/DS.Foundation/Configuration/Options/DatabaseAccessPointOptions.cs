@@ -10,5 +10,6 @@ namespace DS.Foundation.Configuration.Options
     {
         public DbEngine Engine { get; set; }
         public string? ConnectionString { get; set; }
+        public string? Schema { get; set; }
     }
 }

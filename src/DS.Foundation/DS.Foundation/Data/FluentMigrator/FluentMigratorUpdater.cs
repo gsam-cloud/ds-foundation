@@ -1,6 +1,7 @@
 ﻿using DS.Foundation.Configuration;
 using DS.Foundation.Configuration.Options;
 using FluentMigrator.Runner;
+using FluentMigrator.Runner.Conventions;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -12,9 +13,13 @@ using System.Threading.Tasks;
 namespace DS.Foundation.Data.FluentMigrator
 {
     /// <summary>
+    /// FluentMigrator Updater 
     /// Se encarga de la actualización de la estructura de la base de datos
     /// 
-    /// FluentMigrator Updater v0.3 (2023-01-03)
+    /// v0.4 (2023-04-13)
+    /// Permite seleccionar el esquema (schema) en el cual se van a aplicar las migrations.
+    /// 
+    /// v0.3 (2023-01-03)
     /// </summary>
     public class FluentMigratorUpdater
     {
@@ -67,35 +72,44 @@ namespace DS.Foundation.Data.FluentMigrator
         /// </sumamry>
         private IServiceProvider CreateFluentMigrationServiceProvider()
         {
-            return new ServiceCollection()
-                // Add common FluentMigrator services
-                .AddFluentMigratorCore()
-                // Configure runner by setting up a builder
-                .ConfigureRunner(builder =>
+
+            var services = new ServiceCollection();
+
+            if (!string.IsNullOrEmpty(dap.Schema))
+            {
+                // Set the default schema where all migrations be applied
+                services.AddSingleton<IConventionSet>(new DefaultConventionSet(dap.Schema, null));
+            }
+
+            // Add common FluentMigrator services
+            services.AddFluentMigratorCore()
+            // Configure runner by setting up a builder
+            .ConfigureRunner(builder =>
+            {
+
+                if (dap.Engine == DbEngine.SqlServer)
                 {
+                    builder = builder.AddSqlServer();
+                }
+                else if (dap.Engine == DbEngine.Postgres)
+                {
+                    builder = builder.AddPostgres();
+                }
+                else if (dap.Engine == DbEngine.SQLite)
+                {
+                    builder = builder.AddSQLite();
+                }
 
-                    if (dap.Engine == DbEngine.SqlServer)
-                    {
-                        builder = builder.AddSqlServer();
-                    }
-                    else if (dap.Engine == DbEngine.Postgres)
-                    {
-                        builder = builder.AddPostgres();
-                    }
-                    else if (dap.Engine == DbEngine.SQLite)
-                    {
-                        builder = builder.AddSQLite();
-                    }
+                // Set the connection string
+                builder = builder.WithGlobalConnectionString(dap.ConnectionString);
+                // Define the assembly containing the migrations
+                builder = builder.ScanIn(this.assemblies).For.Migrations();
+            })
+            // Enable logging to console in the FluentMigrator way
+            .AddLogging(lb => lb.AddFluentMigratorConsole());
 
-                    // Set the connection string
-                    builder = builder.WithGlobalConnectionString(dap.ConnectionString);
-                    // Define the assembly containing the migrations
-                    builder = builder.ScanIn(this.assemblies).For.Migrations();
-                })
-                // Enable logging to console in the FluentMigrator way
-                .AddLogging(lb => lb.AddFluentMigratorConsole())
-                // Build the service provider
-                .BuildServiceProvider(false);
+            // Build the service provider
+            return services.BuildServiceProvider(false);
         }
     }
 }
