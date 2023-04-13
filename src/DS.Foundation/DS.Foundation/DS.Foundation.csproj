@@ -7,7 +7,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <AssemblyVersion>6.0.17</AssemblyVersion>
     <FileVersion>6.0.17</FileVersion>
-    <Version>6.0.16</Version>
+    <Version>6.0.17</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
