@@ -11,6 +11,7 @@ using System.Xml;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using System.IO;
+using DS.Foundation.WebApi.Surface.Contracts;
 
 namespace DS.Foundation.WebApi.Clients
 {
@@ -93,6 +94,11 @@ namespace DS.Foundation.WebApi.Clients
         /// <returns></returns>
         protected List<T> InternalBaseAll(Method method = Method.POST)
         {
+            return InternalExecute(method);
+        }
+
+        protected List<T> InternalExecute(Method method = Method.GET, object param = null)
+        {
             var result = new List<T>();
 
             try
@@ -104,6 +110,8 @@ namespace DS.Foundation.WebApi.Clients
                 {
                     request.AddHeader(this.autorizationKey, this.autorizationValue);
                 }
+
+                if (param != null) request.AddBody(param);
 
                 DoBeforeExecute(request);
 
