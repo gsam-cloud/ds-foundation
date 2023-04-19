@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Surface.Contracts
+namespace DS.Foundation.WebApi.Surface.Contracts
 {
     public class RequestContract<T> : BaseRequestContract
     {

@@ -124,6 +124,18 @@
     <Compile Include="..\DS.Foundation\WebApi\Clients\WebApiWarningMessage.cs">
       <Link>WebApi\Clients\WebApiWarningMessage.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseRequestContract.cs">
+      <Link>WebApi\Surface\Contracts\BaseRequestContract.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseResponseContract.cs">
+      <Link>WebApi\Surface\Contracts\BaseResponseContract.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\RequestContract.cs">
+      <Link>WebApi\Surface\Contracts\RequestContract.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\ResponseContract.cs">
+      <Link>WebApi\Surface\Contracts\ResponseContract.cs</Link>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
