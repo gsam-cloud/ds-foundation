@@ -15,9 +15,9 @@ using DS.Foundation.WebApi.Surface.Contracts;
 
 namespace DS.Foundation.WebApi.Clients
 {
-    public class WebApiClient<T> : WebApiIntegrator
+    public class WebApiClient<TContract,TData> : WebApiIntegrator where TContract : ResponseContract<TData>
     {
-        protected const string LAYER = "Repository";
+        protected const string LAYER = "WebApiClient";
         protected WebApiIntegratorContext context;
         protected string segment;
         protected string api;
@@ -47,7 +47,7 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected virtual void DoAfterExecute(IRestResponse<List<T>> resp)
+        protected virtual void DoAfterExecute(IRestResponse<TContract> resp)
         {
 
         }
@@ -57,12 +57,12 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected virtual List<T> CurarDatos(List<T> data)
+        protected virtual TData CurarDatos(TData data)
         {
             return data;
         }
 
-        protected virtual List<T> FiltrarDatos(List<T> data)
+        protected virtual TData FiltrarDatos(TData data)
         {
             return data;
         }
@@ -72,7 +72,7 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected virtual List<T> InternalAll(Method method = Method.POST)
+        protected virtual TData InternalAll(Method method = Method.POST)
         {
             return this.InternalBaseAll(method);
         }
@@ -82,9 +82,9 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected virtual List<T> InternalPaginatedAll(Method method = Method.POST)
+        protected virtual TData InternalPaginatedAll(Method method = Method.POST)
         {
-            return null;
+            return default(TData);
         }
 
         /// <summary>
@@ -92,14 +92,18 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected List<T> InternalBaseAll(Method method = Method.POST)
+        protected TData InternalBaseAll(Method method = Method.POST)
         {
-            return InternalExecute(method);
+            var contract = InternalExecute(method);
+            var datos = contract.Data;
+            var datosFiltrados = FiltrarDatos(datos);
+            var datosCurados = CurarDatos(datosFiltrados);
+            return datosCurados;
         }
 
-        protected List<T> InternalExecute(Method method = Method.GET, object param = null)
+        protected TContract InternalExecute(Method method = Method.GET, object param = null)
         {
-            var result = new List<T>();
+            var result = default(TContract);
 
             try
             {
@@ -111,7 +115,7 @@ namespace DS.Foundation.WebApi.Clients
                     request.AddHeader(this.autorizationKey, this.autorizationValue);
                 }
 
-                if (param != null) request.AddBody(param);
+                if (param != null) request.AddJsonBody(param);
 
                 DoBeforeExecute(request);
 
@@ -124,7 +128,7 @@ namespace DS.Foundation.WebApi.Clients
                 var timeMeasure = new Stopwatch();
                 timeMeasure.Start();
 
-                var requestTask = client.ExecuteAsync<List<T>>(request);
+                var requestTask = client.ExecuteAsync<TContract>(request);
                 var responseTask = requestTask.ContinueWith((t) =>
                 {
                     var statusCode = t.Result.StatusCode;
@@ -135,27 +139,25 @@ namespace DS.Foundation.WebApi.Clients
                     context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = this.segment });
 
                     DoAfterExecute(t.Result);
+
                     try
                     {
-                        var r = t.Result;
+                        result = t.Result.Data;
                         if (statusCode == HttpStatusCode.OK)
                         {
                             if (t.Result.ResponseStatus == ResponseStatus.Completed)
                             {
-                                var datos = new List<T>();
-                                if (r.Data != null)
-                                    datos.AddRange(r.Data);
 
-                                var datosFiltrados = this.FiltrarDatos(datos);
-                                var datosFiltradosCurados = this.CurarDatos(datosFiltrados);
-
-                                result.AddRange(datosFiltradosCurados);
 
                                 this.LogInformation(string.Format("{0}: respuesta recibida", api), duration, request, t.Result);
                             }
                             else
                             {
-                                var errMsg = string.Format("{0}: respuesta recibida,  {1}: {2}", api, r.ResponseStatus.ToString(), r.ErrorMessage);
+                                var errMsg = string.Format(
+                                    "{0}: respuesta recibida,  {1}: {2}", 
+                                    api, 
+                                    t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
+                                
                                 var error = new WebApiErrorMessage(LAYER, null, this.segment);
                                 error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
                                 context.WebApiMessages.Add(error);
@@ -171,7 +173,12 @@ namespace DS.Foundation.WebApi.Clients
                             }
                             else
                             {
-                                var errMsg = string.Format("{0}: respuesta con error {1} ({2})", api, r.Content, r.ErrorMessage);
+                                var errMsg = string.Format(
+                                    "{0}: respuesta con error {1} ({2})", 
+                                    api, 
+                                    t.Result.Content,
+                                    t.Result.ErrorMessage);
+
                                 var error = new WebApiErrorMessage(LAYER, null, this.segment);
                                 error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
                                 context.WebApiMessages.Add(error);
