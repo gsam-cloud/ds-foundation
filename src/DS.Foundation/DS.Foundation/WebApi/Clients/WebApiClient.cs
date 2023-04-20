@@ -15,7 +15,7 @@ using DS.Foundation.WebApi.Surface.Contracts;
 
 namespace DS.Foundation.WebApi.Clients
 {
-    public class WebApiClient<TContract,TData> : WebApiIntegrator where TContract : ResponseContract<TData>
+    public class WebApiClient<TData> : WebApiIntegrator
     {
         protected const string LAYER = "WebApiClient";
         protected WebApiIntegratorContext context;
@@ -47,7 +47,7 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected virtual void DoAfterExecute(IRestResponse<TContract> resp)
+        protected virtual void DoAfterExecute(IRestResponse<ResponseContract<List<TData>>> resp)
         {
 
         }
@@ -57,12 +57,12 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected virtual TData CurarDatos(TData data)
+        protected virtual List<TData> CurarDatos(List<TData> data)
         {
             return data;
         }
 
-        protected virtual TData FiltrarDatos(TData data)
+        protected virtual List<TData> FiltrarDatos(List<TData> data)
         {
             return data;
         }
@@ -72,7 +72,7 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected virtual TData InternalAll(Method method = Method.POST)
+        protected virtual List<TData> InternalAll(Method method = Method.POST)
         {
             return this.InternalBaseAll(method);
         }
@@ -92,7 +92,7 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected TData InternalBaseAll(Method method = Method.POST)
+        protected List<TData> InternalBaseAll(Method method = Method.POST)
         {
             var contract = InternalExecute(method);
             var datos = contract.Data;
@@ -101,9 +101,9 @@ namespace DS.Foundation.WebApi.Clients
             return datosCurados;
         }
 
-        protected TContract InternalExecute(Method method = Method.GET, object param = null)
+        protected ResponseContract<List<TData>> InternalExecute(Method method = Method.GET, object param = null)
         {
-            var result = default(TContract);
+            var result = new ResponseContract<List<TData>>();
 
             try
             {
@@ -128,7 +128,7 @@ namespace DS.Foundation.WebApi.Clients
                 var timeMeasure = new Stopwatch();
                 timeMeasure.Start();
 
-                var requestTask = client.ExecuteAsync<TContract>(request);
+                var requestTask = client.ExecuteAsync<ResponseContract<List<TData>>>(request);
                 var responseTask = requestTask.ContinueWith((t) =>
                 {
                     var statusCode = t.Result.StatusCode;
