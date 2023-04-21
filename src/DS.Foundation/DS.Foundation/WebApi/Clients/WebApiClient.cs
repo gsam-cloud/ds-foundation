@@ -19,8 +19,7 @@ namespace DS.Foundation.WebApi.Clients
     {
         protected const string LAYER = "WebApiClient";
         protected WebApiIntegratorContext context;
-        protected string segment;
-        protected string api;
+        protected string apiName;
         protected string baseUrl;
         protected string autorizationValue;
         protected string autorizationKey = "X-Auth-Token"; //default for sigma
@@ -28,11 +27,10 @@ namespace DS.Foundation.WebApi.Clients
         protected ResponseStatus ResponseStatus = ResponseStatus.Error;
         protected string ResponseContent { get; private set; } = "";
 
-        public WebApiClient(WebApiIntegratorContext context, string segment, string api) : base(context)
+        public WebApiClient(WebApiIntegratorContext context, string apiName) : base(context)
         {
             this.context = context;
-            this.segment = segment;
-            this.api = api;
+            this.apiName = apiName;
             this.baseUrl = context.BaseUrl;
             this.autorizationValue = context.AuthorizationString;
         }
@@ -67,24 +65,9 @@ namespace DS.Foundation.WebApi.Clients
             return data;
         }
 
-        /// <summary>
-        /// Este metodo es utilizado por los Repositories específicos para obtener los DTOs desde los endpoints de los ERPs
-        /// </summary>
-        /// <param name="method"></param>
-        /// <returns></returns>
-        protected virtual List<TData> InternalAll(Method method = Method.POST)
+        public virtual List<TData> Search(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            return this.InternalBaseAll(method);
-        }
-
-        /// <summary>
-        /// Este metodo se utiliza para implementar el consumo paginado de los endpoints
-        /// </summary>
-        /// <param name="method"></param>
-        /// <returns></returns>
-        protected virtual TData InternalPaginatedAll(Method method = Method.POST)
-        {
-            return default(TData);
+            return this.InternalSearch(endpoint, method, param);
         }
 
         /// <summary>
@@ -92,16 +75,16 @@ namespace DS.Foundation.WebApi.Clients
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected List<TData> InternalBaseAll(Method method = Method.POST)
+        protected List<TData> InternalSearch(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            var contract = InternalExecute(method);
+            var contract = InternalExecute(endpoint, method, param);
             var datos = contract.Data;
             var datosFiltrados = FiltrarDatos(datos);
             var datosCurados = CurarDatos(datosFiltrados);
             return datosCurados;
         }
 
-        protected ResponseContract<List<TData>> InternalExecute(Method method = Method.GET, object param = null)
+        protected ResponseContract<List<TData>> InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
         {
             var result = new ResponseContract<List<TData>>();
 
@@ -109,7 +92,7 @@ namespace DS.Foundation.WebApi.Clients
             {
                 var client = new RestClient(this.baseUrl);
                 client.Timeout = context.ClientTimeOut * 1000;
-                var request = new RestRequest(this.segment, method);
+                var request = new RestRequest(endpoint, method);
                 if (!string.IsNullOrEmpty(this.autorizationKey))
                 {
                     request.AddHeader(this.autorizationKey, this.autorizationValue);
@@ -136,7 +119,7 @@ namespace DS.Foundation.WebApi.Clients
                     var responseContent = t.Result.Content;
                     timeMeasure.Stop();
                     var duration = Convert.ToInt32(timeMeasure.Elapsed.TotalMilliseconds);
-                    context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = this.segment });
+                    context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = endpoint });
 
                     DoAfterExecute(t.Result);
 
@@ -149,16 +132,16 @@ namespace DS.Foundation.WebApi.Clients
                             {
 
 
-                                this.LogInformation(string.Format("{0}: respuesta recibida", api), duration, request, t.Result);
+                                this.LogInformation(string.Format("{0}: respuesta recibida", apiName), duration, request, t.Result);
                             }
                             else
                             {
                                 var errMsg = string.Format(
                                     "{0}: respuesta recibida,  {1}: {2}", 
-                                    api, 
+                                    apiName, 
                                     t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
                                 
-                                var error = new WebApiErrorMessage(LAYER, null, this.segment);
+                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
                                 error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
                                 context.WebApiMessages.Add(error);
                                 this.LogError(errMsg, null, duration, request, t.Result);
@@ -175,11 +158,11 @@ namespace DS.Foundation.WebApi.Clients
                             {
                                 var errMsg = string.Format(
                                     "{0}: respuesta con error {1} ({2})", 
-                                    api, 
+                                    apiName, 
                                     t.Result.Content,
                                     t.Result.ErrorMessage);
 
-                                var error = new WebApiErrorMessage(LAYER, null, this.segment);
+                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
                                 error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
                                 context.WebApiMessages.Add(error);
                                 this.LogError(errMsg, null, duration, request, t.Result);
@@ -188,9 +171,9 @@ namespace DS.Foundation.WebApi.Clients
                     }
                     catch (Exception ex)
                     {
-                        var msg = string.Format("error procesando respuesta {0}", api);
+                        var msg = string.Format("error procesando respuesta {0}", apiName);
                         var exMsg = string.Format("{0} | {1}", msg, ex.Message);
-                        var error = new WebApiErrorMessage(LAYER, ex, this.segment);
+                        var error = new WebApiErrorMessage(LAYER, ex, endpoint);
                         error.Message = exMsg;
                         context.WebApiMessages.Add(error);
                         this.LogError(msg, ex, duration, request, t.Result);
@@ -206,8 +189,8 @@ namespace DS.Foundation.WebApi.Clients
             }
             catch (Exception ex)
             {
-                var exMsg = string.Format("{0}: request error", api);
-                var error = new WebApiErrorMessage(LAYER, ex, this.segment);
+                var exMsg = string.Format("{0}: request error", apiName);
+                var error = new WebApiErrorMessage(LAYER, ex, endpoint);
                 error.Message = exMsg;
                 context.WebApiMessages.Add(error);
                 this.LogError(exMsg, ex);
