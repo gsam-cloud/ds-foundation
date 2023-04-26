@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>6.0.18</AssemblyVersion>
-    <FileVersion>6.0.18</FileVersion>
-    <Version>6.0.18</Version>
+    <AssemblyVersion>6.0.19</AssemblyVersion>
+    <FileVersion>6.0.19</FileVersion>
+    <Version>6.0.19</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

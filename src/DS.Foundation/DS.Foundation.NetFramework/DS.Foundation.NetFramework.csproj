@@ -136,6 +136,9 @@
     <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\ResponseContract.cs">
       <Link>WebApi\Surface\Contracts\ResponseContract.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\SearchContract.cs">
+      <Link>WebApi\Surface\Contracts\SearchContract.cs</Link>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

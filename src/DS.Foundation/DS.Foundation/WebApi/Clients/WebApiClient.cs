@@ -15,6 +15,18 @@ using DS.Foundation.WebApi.Surface.Contracts;
 
 namespace DS.Foundation.WebApi.Clients
 {
+
+    /// <summary>
+    /// Esta clase se utilliza para acceder a una webapi de forma genérica.
+    /// 
+    /// Debido al uso del tipo generérico TData, se ve limitada unicamente a ese tipo (utilizado como DTO)
+    /// por tal motivo funciona como un patrón repostory.
+    /// 
+    /// Una posible evolución de esta clase sería SimpleEndpointGroup,
+    /// para pasar a llamar WebApiClient a un factory de SismpleEndpointGroups
+    /// 
+    /// </summary>
+    /// <typeparam name="TData"></typeparam>
     public class WebApiClient<TData> : WebApiIntegrator
     {
         protected const string LAYER = "WebApiClient";
