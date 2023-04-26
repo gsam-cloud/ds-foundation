@@ -12,19 +12,54 @@ namespace DS.Foundation.WebApi.Surface.Contracts
     /// </summary>
     public class SearchContract
     {
-        public List<ParamContract> Parameters { get; set; } = new List<ParamContract>();
+
+        /// <summary>
+        /// Se utiliza para buscar un elemento por Id
+        /// </summary>
+        public string Id { get; set; }
+
+        /// <summary>
+        /// Se utiliza para buscar un elemento por Codigo
+        /// </summary>
+        public string Code { get; set; }
+
+        /// <summary>
+        /// Se utiliza para buscar un elemento por multiples campos considerados campos de texto principales de la entidad, puede ser razon social, contacto, propietario, calle de un cliente o proveedor por ejemplo.
+        /// </summary>
+        public string Text { get; set; }
+
+        /// <summary>
+        /// Conjunto de filtros de busqueda que serán aplicados como criterios a cumplir por todos los elementos esperados en el resultado de la busqueda.
+        /// </summary>
+        public List<SearchFilterContract> Filters { get; set; } = new List<SearchFilterContract>();
     }
 
-    public class ParamContract
+    public class SearchFilterContract
     {
+
+        /// <summary>
+        /// Nombre del atributo, campo o columna que contiene el valor
+        /// </summary>
         public string Field { get; set; }
 
         /// <summary>
-        /// =,<,>
+        /// operator to be applied, could be
+        /// = : igual
+        /// > : mayor
+        /// < : menor
+        /// => : igual o mayor
+        /// =< : igual o menor
+        /// 
         /// </summary>
         public string Operator { get; set; }
 
+
+        /// <summary>
+        /// any value in their string representation
+        /// </summary>
         public string Value { get; set; }
+
+        public string Type { get; set; }
 
         /// <summary>
         /// Distinguir minusculas y mayusculas, por defecto no.
