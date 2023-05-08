@@ -20,10 +20,10 @@ namespace DS.Foundation.WebApi.Clients
     /// Esta clase se utilliza para acceder a una webapi de forma genérica.
     /// 
     /// Debido al uso del tipo generérico TData, se ve limitada unicamente a ese tipo (utilizado como DTO)
-    /// por tal motivo funciona como un patrón repostory.
+    /// por tal motivo funciona como un patrón repository.
     /// 
     /// Una posible evolución de esta clase sería SimpleEndpointGroup,
-    /// para pasar a llamar WebApiClient a un factory de SismpleEndpointGroups
+    /// para pasar a llamar WebApiClient a un factory de SimpleEndpointGroups
     /// 
     /// </summary>
     /// <typeparam name="TData"></typeparam>
