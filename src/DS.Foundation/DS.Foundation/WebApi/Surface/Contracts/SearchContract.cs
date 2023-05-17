@@ -29,9 +29,26 @@ namespace DS.Foundation.WebApi.Surface.Contracts
         public string Text { get; set; }
 
         /// <summary>
+        /// Se utiliza para incluir en el resultado a los elementos archivados
+        /// </summary>
+        public bool IncludeArchived { get; set; }
+
+        /// <summary>
+        /// Se utiliza para incluir en el resultado a los elementos deshabilitados
+        /// </summary>
+        public bool IncludeDisabled { get; set; }
+
+        /// <summary>
+        /// Se utiliza para incluir en el resultado los elementos eliminados
+        /// </summary>
+        public bool IncludeDeleted { get; set; }
+
+        /// <summary>
         /// Conjunto de filtros de busqueda que serán aplicados como criterios a cumplir por todos los elementos esperados en el resultado de la busqueda.
         /// </summary>
         public List<SearchFilterContract> Filters { get; set; } = new List<SearchFilterContract>();
+
+
     }
 
     public class SearchFilterContract

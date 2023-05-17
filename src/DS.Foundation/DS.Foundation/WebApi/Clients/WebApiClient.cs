@@ -82,6 +82,15 @@ namespace DS.Foundation.WebApi.Clients
             return this.InternalSearch(endpoint, method, param);
         }
 
+        public virtual TData Get(string endpoint = "", Method method = Method.GET, object param = null)
+        {
+            var contract = InternalExecute(endpoint, method, param);
+            var datos = contract.Data;
+            var datosFiltrados = FiltrarDatos(datos);
+            var datosCurados = CurarDatos(datosFiltrados);
+            return datosCurados.FirstOrDefault();
+        }
+
         /// <summary>
         /// Este metodo implementa el consumo NO paginado de los endpoints
         /// </summary>
