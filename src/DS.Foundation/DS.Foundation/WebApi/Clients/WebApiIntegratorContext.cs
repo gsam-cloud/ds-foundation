@@ -9,10 +9,12 @@ namespace DS.Foundation.WebApi.Clients
 {
     public class WebApiIntegratorContext
     {
+        public string ApiName { get; set; }
         public string Usuario { get; set; }
         public bool ConsumirConPaginacion { get; set; }
 
         public string BaseUrl { get; set; }
+        public string AuthorizationKey { get; set; }
         public string AuthorizationString { get; set; }
 
         public bool HandleTooManyRequests { get; set; }

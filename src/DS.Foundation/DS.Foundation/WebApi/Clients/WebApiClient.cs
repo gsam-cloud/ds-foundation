@@ -27,44 +27,10 @@ namespace DS.Foundation.WebApi.Clients
     /// 
     /// </summary>
     /// <typeparam name="TData"></typeparam>
-    public class WebApiClient<TData> : WebApiIntegrator
+    public class WebApiClient<TData> : WebApiIntegrator<TData>
     {
-        protected const string LAYER = "WebApiClient";
-        protected WebApiIntegratorContext context;
-        protected string apiName;
-        protected string baseUrl;
-        protected string autorizationValue;
-        protected string autorizationKey = "X-Auth-Token"; //default for sigma
-        protected HttpStatusCode statusCodeResponse = HttpStatusCode.InternalServerError;
-        protected ResponseStatus ResponseStatus = ResponseStatus.Error;
-        protected string ResponseContent { get; private set; } = "";
-
-        public WebApiClient(WebApiIntegratorContext context, string apiName) : base(context)
+        public WebApiClient(WebApiIntegratorContext context) : base(context)
         {
-            this.context = context;
-            this.apiName = apiName;
-            this.baseUrl = context.BaseUrl;
-            this.autorizationValue = context.AuthorizationString;
-        }
-
-        protected virtual void DoInitialization()
-        {
-
-        }
-
-        protected virtual void DoBeforeExecute(IRestRequest req)
-        {
-
-        }
-
-        protected virtual void DoAfterExecute(IRestResponse<ResponseContract<List<TData>>> resp)
-        {
-
-        }
-
-        protected virtual void DoBeforeDeserialization(IRestResponse resp)
-        {
-
         }
 
         protected virtual List<TData> CurarDatos(List<TData> data)
@@ -105,121 +71,6 @@ namespace DS.Foundation.WebApi.Clients
             return datosCurados;
         }
 
-        protected ResponseContract<List<TData>> InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
-        {
-            var result = new ResponseContract<List<TData>>();
-
-            try
-            {
-                var client = new RestClient(this.baseUrl);
-                client.Timeout = context.ClientTimeOut * 1000;
-                var request = new RestRequest(endpoint, method);
-                if (!string.IsNullOrEmpty(this.autorizationKey))
-                {
-                    request.AddHeader(this.autorizationKey, this.autorizationValue);
-                }
-
-                if (param != null) request.AddJsonBody(param);
-
-                DoBeforeExecute(request);
-
-                request.OnBeforeDeserialization =
-                    resp =>
-                    {
-                        this.DoBeforeDeserialization(resp);
-                    };
-
-                var timeMeasure = new Stopwatch();
-                timeMeasure.Start();
-
-                var requestTask = client.ExecuteAsync<ResponseContract<List<TData>>>(request);
-                var responseTask = requestTask.ContinueWith((t) =>
-                {
-                    var statusCode = t.Result.StatusCode;
-                    var responseStatus = t.Result.ResponseStatus;
-                    var responseContent = t.Result.Content;
-                    timeMeasure.Stop();
-                    var duration = Convert.ToInt32(timeMeasure.Elapsed.TotalMilliseconds);
-                    context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = endpoint });
-
-                    DoAfterExecute(t.Result);
-
-                    try
-                    {
-                        result = t.Result.Data;
-                        if (statusCode == HttpStatusCode.OK)
-                        {
-                            if (t.Result.ResponseStatus == ResponseStatus.Completed)
-                            {
-
-
-                                this.LogInformation(string.Format("{0}: respuesta recibida", apiName), duration, request, t.Result);
-                            }
-                            else
-                            {
-                                var errMsg = string.Format(
-                                    "{0}: respuesta recibida,  {1}: {2}", 
-                                    apiName, 
-                                    t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
-                                
-                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
-                                error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
-                                context.WebApiMessages.Add(error);
-                                this.LogError(errMsg, null, duration, request, t.Result);
-                            }
-                        }
-                        else
-                        {
-                            if ((int)statusCode == 429 && context.HandleTooManyRequests)
-                            {
-                                //cuando el statucCode es 429 y la integracion maneja la respuesta de sigma
-                                //no mostrar error para evita que se llene el log.
-                            }
-                            else
-                            {
-                                var errMsg = string.Format(
-                                    "{0}: respuesta con error {1} ({2})", 
-                                    apiName, 
-                                    t.Result.Content,
-                                    t.Result.ErrorMessage);
-
-                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
-                                error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
-                                context.WebApiMessages.Add(error);
-                                this.LogError(errMsg, null, duration, request, t.Result);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        var msg = string.Format("error procesando respuesta {0}", apiName);
-                        var exMsg = string.Format("{0} | {1}", msg, ex.Message);
-                        var error = new WebApiErrorMessage(LAYER, ex, endpoint);
-                        error.Message = exMsg;
-                        context.WebApiMessages.Add(error);
-                        this.LogError(msg, ex, duration, request, t.Result);
-                    }
-
-                    this.statusCodeResponse = statusCode;
-                    this.ResponseStatus = responseStatus;
-                    this.ResponseContent = responseContent;
-
-                });
-
-                responseTask.Wait();
-            }
-            catch (Exception ex)
-            {
-                var exMsg = string.Format("{0}: request error", apiName);
-                var error = new WebApiErrorMessage(LAYER, ex, endpoint);
-                error.Message = exMsg;
-                context.WebApiMessages.Add(error);
-                this.LogError(exMsg, ex);
-                throw;
-            }
-
-            return result;
-        }
 
         /// <summary>
         /// Toma como origen un string al cual considera un JSON bien formado, realiza la deserializacion sobre 
