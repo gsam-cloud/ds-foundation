@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DS.Foundation" Version="6.0.20" />
+    <PackageReference Include="DS.Foundation" Version="6.0.22" />
     <PackageReference Include="FluentMigrator.Runner" Version="3.3.2" />
   </ItemGroup>
 
