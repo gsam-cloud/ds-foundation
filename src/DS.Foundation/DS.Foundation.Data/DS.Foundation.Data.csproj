@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyVersion>6.0.22</AssemblyVersion>
+    <FileVersion>6.0.22</FileVersion>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Version>$(AssemblyVersion)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DS.Foundation" Version="6.0.20" />
+    <PackageReference Include="FluentMigrator.Runner" Version="3.3.2" />
+  </ItemGroup>
+
+</Project>

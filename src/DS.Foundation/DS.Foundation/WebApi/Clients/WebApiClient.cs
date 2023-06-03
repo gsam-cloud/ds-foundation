@@ -33,6 +33,16 @@ namespace DS.Foundation.WebApi.Clients
         {
         }
 
+        protected override void DoBeforeExecute(IRestRequest req)
+        {
+            base.DoBeforeExecute(req);
+
+            if (this.context.AuthorizationClient != null)
+            {
+                this.context.AuthorizationClient.FillRequest(req);
+            }
+        }
+
         protected virtual List<TData> CurarDatos(List<TData> data)
         {
             return data;

@@ -88,8 +88,17 @@
     <Compile Include="..\DS.Foundation\WebApi\Clients\AdditionalLogInfo.cs">
       <Link>WebApi\Clients\AdditionalLogInfo.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Clients\IWebApiAuthorizationClient.cs">
+      <Link>WebApi\Clients\IWebApiAuthorizationClient.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Clients\JsonPathExpression.cs">
       <Link>WebApi\Clients\JsonPathExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Clients\WebApiAuthentication.cs">
+      <Link>WebApi\Clients\WebApiAuthentication.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Clients\WebApiAuthorization.cs">
+      <Link>WebApi\Clients\WebApiAuthorization.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Clients\WebApiClient.cs">
       <Link>WebApi\Clients\WebApiClient.cs</Link>

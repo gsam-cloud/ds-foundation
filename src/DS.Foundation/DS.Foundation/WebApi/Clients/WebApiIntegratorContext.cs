@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,6 +17,11 @@ namespace DS.Foundation.WebApi.Clients
         public string BaseUrl { get; set; }
         public string AuthorizationKey { get; set; }
         public string AuthorizationString { get; set; }
+
+        public WebApiAuthentication Authentication { get; set; }
+        public WebApiAuthorization Authorization { get; set; }
+
+        public IWebApiAuthorizationClient AuthorizationClient { get; set; }
 
         public bool HandleTooManyRequests { get; set; }
         public WebApiLogger Logger { get; set; }
