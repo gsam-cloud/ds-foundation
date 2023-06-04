@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Clients
+namespace DS.Foundation.WebApi.Client
 {
     /// <summary>
     /// Esta clase permite representar a una expresion que va a ser utilizada para filtrar elementos de una respuesta JSON

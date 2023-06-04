@@ -1,4 +1,5 @@
-﻿using DS.Foundation.WebApi.Surface.Contracts;
+﻿using DS.Foundation.WebApi.Client.Log;
+using DS.Foundation.WebApi.Surface.Contracts;
 using RestSharp;
 using System;
 using System.Collections.Generic;
@@ -9,9 +10,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace DS.Foundation.WebApi.Clients
+namespace DS.Foundation.WebApi.Client
 {
-    public abstract class WebApiIntegrator<TData>
+    public abstract class WebApiIntegrator<TResponse>
     {
         protected const string LAYER = "WebApiClient";
 
@@ -40,7 +41,7 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected virtual void DoAfterExecute(IRestResponse<ResponseContract<List<TData>>> resp)
+        protected virtual void DoAfterExecute(IRestResponse<TResponse> resp)
         {
 
         }
@@ -50,9 +51,9 @@ namespace DS.Foundation.WebApi.Clients
 
         }
 
-        protected ResponseContract<List<TData>> InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
+        protected TResponse InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            var result = new ResponseContract<List<TData>>();
+            TResponse response = default;
 
             try
             {
@@ -78,7 +79,7 @@ namespace DS.Foundation.WebApi.Clients
                 var timeMeasure = new Stopwatch();
                 timeMeasure.Start();
 
-                var requestTask = client.ExecuteAsync<ResponseContract<List<TData>>>(request);
+                var requestTask = client.ExecuteAsync<TResponse>(request);
                 var responseTask = requestTask.ContinueWith((t) =>
                 {
                     var statusCode = t.Result.StatusCode;
@@ -92,7 +93,7 @@ namespace DS.Foundation.WebApi.Clients
 
                     try
                     {
-                        result = t.Result.Data;
+                        response = t.Result.Data;
                         if (statusCode == HttpStatusCode.OK)
                         {
                             if (t.Result.ResponseStatus == ResponseStatus.Completed)
@@ -153,6 +154,7 @@ namespace DS.Foundation.WebApi.Clients
                 });
 
                 responseTask.Wait();
+                
             }
             catch (Exception ex)
             {
@@ -164,7 +166,8 @@ namespace DS.Foundation.WebApi.Clients
                 throw;
             }
 
-            return result;
+            return response;
+
         }
 
         public string[] GetWarnings()

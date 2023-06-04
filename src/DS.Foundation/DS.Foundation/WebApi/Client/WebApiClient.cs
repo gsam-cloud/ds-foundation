@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 using System.IO;
 using DS.Foundation.WebApi.Surface.Contracts;
 
-namespace DS.Foundation.WebApi.Clients
+namespace DS.Foundation.WebApi.Client
 {
 
     /// <summary>
@@ -27,7 +27,7 @@ namespace DS.Foundation.WebApi.Clients
     /// 
     /// </summary>
     /// <typeparam name="TData"></typeparam>
-    public class WebApiClient<TData> : WebApiIntegrator<TData>
+    public class WebApiClient<TData> : WebApiIntegrator<List<TData>>
     {
         public WebApiClient(WebApiIntegratorContext context) : base(context)
         {
@@ -60,11 +60,8 @@ namespace DS.Foundation.WebApi.Clients
 
         public virtual TData Get(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            var contract = InternalExecute(endpoint, method, param);
-            var datos = contract.Data;
-            var datosFiltrados = FiltrarDatos(datos);
-            var datosCurados = CurarDatos(datosFiltrados);
-            return datosCurados.FirstOrDefault();
+            var datos = this.InternalSearch(endpoint, method, param);
+            return datos.First();
         }
 
         /// <summary>
@@ -74,8 +71,7 @@ namespace DS.Foundation.WebApi.Clients
         /// <returns></returns>
         protected List<TData> InternalSearch(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            var contract = InternalExecute(endpoint, method, param);
-            var datos = contract.Data;
+            var datos = InternalExecute(endpoint, method, param);
             var datosFiltrados = FiltrarDatos(datos);
             var datosCurados = CurarDatos(datosFiltrados);
             return datosCurados;

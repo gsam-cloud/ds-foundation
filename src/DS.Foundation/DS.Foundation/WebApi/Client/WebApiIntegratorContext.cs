@@ -5,8 +5,10 @@ using System.Linq;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using DS.Foundation.WebApi.Client.Auth;
+using DS.Foundation.WebApi.Client.Log;
 
-namespace DS.Foundation.WebApi.Clients
+namespace DS.Foundation.WebApi.Client
 {
     public class WebApiIntegratorContext
     {

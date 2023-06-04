@@ -4,14 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Clients
+namespace DS.Foundation.WebApi.Client.Log
 {
-    public class WebApiWarningMessage : WebApiMessage
+    public class WebApiErrorMessage : WebApiMessage
     {
-        public WebApiWarningMessage(string layer, Exception ex, string endpoint) : base(ex)
+        public WebApiErrorMessage(string layer, Exception ex, string endpoint) : base(ex)
         {
             Layer = layer;
-            Level = "Warning";
+            Level = "Error";
             Endpoint = endpoint;
         }
     }
