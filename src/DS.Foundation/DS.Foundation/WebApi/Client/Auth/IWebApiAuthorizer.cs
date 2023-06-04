@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Client.Auth
 {
-    public interface IWebApiAuthorizationClient
+    public interface IWebApiAuthorizer
     {
         void FillRequest(IRestRequest req);
     }

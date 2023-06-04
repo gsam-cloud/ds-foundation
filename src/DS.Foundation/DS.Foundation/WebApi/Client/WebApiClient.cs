@@ -12,6 +12,8 @@ using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using System.IO;
 using DS.Foundation.WebApi.Surface.Contracts;
+using DS.Foundation.WebApi.Client.Auth;
+using DS.Foundation.WebApi.Client.Log;
 
 namespace DS.Foundation.WebApi.Client
 {
@@ -27,41 +29,194 @@ namespace DS.Foundation.WebApi.Client
     /// 
     /// </summary>
     /// <typeparam name="TData"></typeparam>
-    public class WebApiClient<TData> : WebApiIntegrator<List<TData>>
+    public class WebApiClient<TResponse>
     {
-        public WebApiClient(WebApiIntegratorContext context) : base(context)
+        protected const string LAYER = "WebApiClient";
+
+        protected WebApiClientContext context;
+        protected IWebApiAuthorizer authorizer;
+        protected HttpStatusCode ResponseStatusCode = HttpStatusCode.InternalServerError;
+        protected ResponseStatus ResponseStatus = ResponseStatus.Error;
+        protected string ResponseContent { get; private set; } = "";
+        protected List<string> warnings { get; set; } = new List<string>(0);
+        protected List<string> errors { get; set; } = new List<string>(0);
+
+        public WebApiClient(WebApiClientContext context)
         {
+            this.context = context;
+            this.authorizer = new WebApiNopAuthorizer();
         }
 
-        protected override void DoBeforeExecute(IRestRequest req)
+        public WebApiClient(WebApiClientContext context, IWebApiAuthorizer authorizer)
         {
-            base.DoBeforeExecute(req);
+            this.context = context;
+            this.authorizer = authorizer;
+        }
 
-            if (this.context.AuthorizationClient != null)
+        protected virtual void DoInitialization()
+        {
+
+        }
+
+        protected virtual void DoAfterExecute(IRestResponse<TResponse> resp)
+        {
+
+        }
+
+        protected virtual void DoBeforeDeserialization(IRestResponse resp)
+        {
+
+        }
+
+        protected TResponse InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
+        {
+            TResponse response = default;
+
+            try
             {
-                this.context.AuthorizationClient.FillRequest(req);
+                var client = new RestClient(this.context.BaseUrl);
+                client.Timeout = context.ClientTimeOut * 1000;
+
+                var request = new RestRequest(endpoint, method);
+                this.authorizer.FillRequest(request);
+                if (param != null) request.AddJsonBody(param);
+
+                DoBeforeExecute(request);
+
+                request.OnBeforeDeserialization =
+                    resp =>
+                    {
+                        this.DoBeforeDeserialization(resp);
+                    };
+
+                var timeMeasure = new Stopwatch();
+                timeMeasure.Start();
+
+                var requestTask = client.ExecuteAsync<TResponse>(request);
+                var responseTask = requestTask.ContinueWith((t) =>
+                {
+                    var statusCode = t.Result.StatusCode;
+                    var responseStatus = t.Result.ResponseStatus;
+                    var responseContent = t.Result.Content;
+                    timeMeasure.Stop();
+                    var duration = Convert.ToInt32(timeMeasure.Elapsed.TotalMilliseconds);
+                    context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = endpoint });
+
+                    DoAfterExecute(t.Result);
+
+                    try
+                    {
+                        response = t.Result.Data;
+                        if (statusCode == HttpStatusCode.OK)
+                        {
+                            if (t.Result.ResponseStatus == ResponseStatus.Completed)
+                            {
+
+
+                                this.LogInformation(string.Format("{0}: respuesta recibida", this.context.ApiName), duration, request, t.Result);
+                            }
+                            else
+                            {
+                                var errMsg = string.Format(
+                                    "{0}: respuesta recibida,  {1}: {2}",
+                                    this.context.ApiName,
+                                    t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
+
+                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
+                                error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
+                                context.WebApiMessages.Add(error);
+                                this.LogError(errMsg, null, duration, request, t.Result);
+                            }
+                        }
+                        else
+                        {
+                            if ((int)statusCode == 429 && context.HandleTooManyRequests)
+                            {
+                                //cuando el statucCode es 429 y la integracion maneja la respuesta de sigma
+                                //no mostrar error para evita que se llene el log.
+                            }
+                            else
+                            {
+                                var errMsg = string.Format(
+                                    "{0}: respuesta con error {1} ({2})",
+                                    this.context.ApiName,
+                                    t.Result.Content,
+                                    t.Result.ErrorMessage);
+
+                                var error = new WebApiErrorMessage(LAYER, null, endpoint);
+                                error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
+                                context.WebApiMessages.Add(error);
+                                this.LogError(errMsg, null, duration, request, t.Result);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        var msg = string.Format("error procesando respuesta {0}", this.context.ApiName);
+                        var exMsg = string.Format("{0} | {1}", msg, ex.Message);
+                        var error = new WebApiErrorMessage(LAYER, ex, endpoint);
+                        error.Message = exMsg;
+                        context.WebApiMessages.Add(error);
+                        this.LogError(msg, ex, duration, request, t.Result);
+                    }
+
+                    this.ResponseStatusCode = statusCode;
+                    this.ResponseStatus = responseStatus;
+                    this.ResponseContent = responseContent;
+
+                });
+
+                responseTask.Wait();
+
             }
+            catch (Exception ex)
+            {
+                var exMsg = string.Format("{0}: request error", this.context.ApiName);
+                var error = new WebApiErrorMessage(LAYER, ex, endpoint);
+                error.Message = exMsg;
+                context.WebApiMessages.Add(error);
+                this.LogError(exMsg, ex);
+                throw;
+            }
+
+            return response;
+
         }
 
-        protected virtual List<TData> CurarDatos(List<TData> data)
+        public string[] GetWarnings()
+        {
+            return warnings.ToArray();
+        }
+
+        public string[] GetErrors()
+        {
+            return errors.ToArray();
+        }
+
+        protected virtual void DoBeforeExecute(IRestRequest req)
+        {
+
+        }
+
+        protected virtual TResponse CurarDatos(TResponse data)
         {
             return data;
         }
 
-        protected virtual List<TData> FiltrarDatos(List<TData> data)
+        protected virtual TResponse FiltrarDatos(TResponse data)
         {
             return data;
         }
 
-        public virtual List<TData> Search(string endpoint = "", Method method = Method.GET, object param = null)
+        public virtual TResponse Search(string endpoint = "", Method method = Method.GET, object param = null)
         {
             return this.InternalSearch(endpoint, method, param);
         }
 
-        public virtual TData Get(string endpoint = "", Method method = Method.GET, object param = null)
+        public virtual TResponse Get(string endpoint = "", Method method = Method.GET, object param = null)
         {
-            var datos = this.InternalSearch(endpoint, method, param);
-            return datos.First();
+            var response = this.InternalSearch(endpoint, method, param);
+            return response;
         }
 
         /// <summary>
@@ -69,12 +224,137 @@ namespace DS.Foundation.WebApi.Client
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected List<TData> InternalSearch(string endpoint = "", Method method = Method.GET, object param = null)
+        protected TResponse InternalSearch(string endpoint = "", Method method = Method.GET, object param = null)
         {
             var datos = InternalExecute(endpoint, method, param);
             var datosFiltrados = FiltrarDatos(datos);
             var datosCurados = CurarDatos(datosFiltrados);
             return datosCurados;
+        }
+
+        protected void LogInformation(string message, int duration = 0, IRestRequest request = null, IRestResponse response = null, AdditionalLogInfo additionalLogInfo = null)
+        {
+            if (this.context.LogLevel > (int)WebApiLogLevelEnum.SinLogging)
+            {
+                var logMessage = CreateLogEvent(message, duration, request, response, additionalLogInfo);
+                this.context.Logger.Information(logMessage);
+            }
+        }
+
+        protected void LogError(string message, Exception ex = null, int duration = 0, IRestRequest request = null, IRestResponse response = null, AdditionalLogInfo additionalLogInfo = null)
+        {
+            if (this.context.LogLevel > (int)WebApiLogLevelEnum.SinLogging)
+            {
+                var logExceptionMessage = CreateLogEvent(message, duration, request, response, additionalLogInfo);
+                this.context.Logger.Error(logExceptionMessage, ex);
+            }
+        }
+
+        protected WebApiLogEvent CreateLogEvent(string message, int duration = 0, IRestRequest request = null, IRestResponse response = null, AdditionalLogInfo additionalLogInfo = null)
+        {
+            var logEvent = new WebApiLogEvent();
+
+            if (this.context.LogLevel >= (int)WebApiLogLevelEnum.DatosMinimos)
+            {
+                logEvent.CurrentLogLevel = this.context.LogLevel;
+                logEvent.Usuario = this.context.Usuario;
+                logEvent.Extremo = (request == null) ? "" : request.Resource;
+                logEvent.HttpResponseStatusCode = (response == null) ? 0 : (int)response.StatusCode;
+                logEvent.Duration = duration;
+                logEvent.Contenido = message;
+
+                if (additionalLogInfo != null)
+                {
+
+                }
+
+                if (this.context.LogLevel >= (int)WebApiLogLevelEnum.DatosExceptoPayload)
+                {
+                    //agregar datos nivel 2
+                    logEvent.Url = this.context.BaseUrl;
+
+                    if (request != null)
+                    {
+                        logEvent.HttpRequestMethod = request.Method.ToString();
+                        logEvent.HttpRequestHeader = string.Empty;
+                    }
+
+                    if (response != null)
+                    {
+                        logEvent.HttpResponseStatusDescription = response.StatusDescription;
+
+                        var header = response.Headers
+                            .Where(p => p.Type == ParameterType.HttpHeader)
+                            .Select(p => string.Format("{0}={1}", p.Name, p.Value))
+                            .ToArray();
+
+                        logEvent.HttpResponseHeader = string.Join(";", header);
+                    }
+
+                    if (this.context.LogLevel >= (int)WebApiLogLevelEnum.TodosLosDatos)
+                    {
+                        //agregar datos nivel 3
+
+                        if (request != null)
+                        {
+                            var body = request.Parameters
+                            .Where(p => p.Type == ParameterType.RequestBody)
+                            .Select(p => string.Format("{0}={1}", p.Name, p.Value))
+                            .ToArray();
+
+                            var requestContent = string.Join(";", body);
+                            logEvent.HttpRequestBody = requestContent;
+
+                            logEvent.HttpRequestBodySize = requestContent.Length;
+                        }
+
+                        if (response != null)
+                        {
+                            const int maxLength = 1024;
+                            var length = response.Content.Length;
+
+                            logEvent.HttpResponseBody =
+                                response.Content.Substring(0, length > maxLength ? maxLength : length);
+
+                            logEvent.HttpResponseBodySize = response.Content.Length;
+                        }
+
+
+                    }
+                }
+
+            }
+
+            return logEvent;
+        }
+
+        protected void HandleWebApiInformation(IRestClient restClient, IRestRequest request, IRestResponse response, AdditionalLogInfo additionalLogInfo)
+        {
+            var webApiInfo = WebApiInformationBuilder(restClient, request, response);
+
+            //todo: usar additionalLogInfo
+        }
+
+
+        private WebApiInformation WebApiInformationBuilder(IRestClient restClient, IRestRequest request, IRestResponse response)
+        {
+            var webApiInfo = new WebApiInformation();
+            webApiInfo.Url = restClient.BaseUrl.ToString() + request.Resource;
+
+            var body = request.Parameters
+                            .Where(p => p.Type == ParameterType.RequestBody)
+                            .Select(p => $"{p.Value}");
+
+            webApiInfo.RequestBody = string.Join(";", body);
+
+            if (response != null)
+            {
+                webApiInfo.Url = response.ResponseUri.ToString();
+                webApiInfo.ResponseStatusCode = $"{(int)response.StatusCode}: {response.StatusCode}";
+                webApiInfo.ResponseBody = response.Content;
+            }
+
+            return webApiInfo;
         }
 
 

@@ -8,16 +8,13 @@ namespace DS.Foundation.Test
         public void WebApiAuthorizationClientTest()
         {
 
-            var ctx = new Foundation.WebApi.Client.WebApiIntegratorContext();
-            ctx.ApiName = "iol";
-            ctx.BaseUrl = "https://api.invertironline.com/";
-            ctx.Authentication = new DS.Foundation.WebApi.Client.Auth.WebApiAuthentication();
-            ctx.Authentication.Username = "hcasado@gmail.com";
-            ctx.Authentication.Password = "Viktor$74PB";
-            ctx.AuthorizationClient = new WebApiAuthorizer(ctx);
+            var ctx = new Foundation.WebApi.Client.WebApiClientContext();
+            ctx.ApiName = "sigma";
+            ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
+            ctx.Authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
 
-            var client = new WebApi.Client.WebApiClient<object>(ctx);
-            var operaciones = client.Search("api/v2/operaciones", RestSharp.Method.GET);
+            var client = new WebApi.Client.Sigma.SigmaWebApiClient<object>(ctx);
+            var empresas = client.Search("api/v10/ExportEmpresas", RestSharp.Method.GET);
         }
     }
 }

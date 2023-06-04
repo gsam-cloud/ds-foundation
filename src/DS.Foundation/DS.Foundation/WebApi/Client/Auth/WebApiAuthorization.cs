@@ -21,6 +21,11 @@ namespace DS.Foundation.WebApi.Client.Auth
         /// <summary>
         /// value used in http header entry
         /// </summary>
-        public string Token { get; set; }
+        public string AccessToken { get; set; }
+
+        /// <summary>
+        /// used for refreshing expired access token
+        /// </summary>
+        public string RefreshToken { get; set; }
     }
 }

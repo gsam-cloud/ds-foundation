@@ -85,11 +85,20 @@
     <Compile Include="..\DS.Foundation\UI\ISelectableElement.cs">
       <Link>UI\ISelectableElement.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\IWebApiAuthorizationClient.cs">
-      <Link>WebApi\Client\Auth\IWebApiAuthorizationClient.cs</Link>
+    <Compile Include="..\DS.Foundation\WebApi\Client.DS\DsWebApiClient.cs">
+      <Link>WebApi\Client.DS\DsWebApiClient.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthDataDto.cs">
-      <Link>WebApi\Client\Auth\WebApiAuthDataDto.cs</Link>
+    <Compile Include="..\DS.Foundation\WebApi\Client.Sigma\SigmaWebApiAuthorizer.cs">
+      <Link>WebApi\Client.Sigma\SigmaWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Client.Sigma\SigmaWebApiClient.cs">
+      <Link>WebApi\Client.Sigma\SigmaWebApiClient.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\DsWebApiAuthorizer.cs">
+      <Link>WebApi\Client\Auth\DsWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\IWebApiAuthorizer.cs">
+      <Link>WebApi\Client\Auth\IWebApiAuthorizer.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthentication.cs">
       <Link>WebApi\Client\Auth\WebApiAuthentication.cs</Link>
@@ -97,8 +106,8 @@
     <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthorization.cs">
       <Link>WebApi\Client\Auth\WebApiAuthorization.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthorizer.cs">
-      <Link>WebApi\Client\Auth\WebApiAuthorizer.cs</Link>
+    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiNopAuthorizer.cs">
+      <Link>WebApi\Client\Auth\WebApiNopAuthorizer.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client\JsonPathExpression.cs">
       <Link>WebApi\Client\JsonPathExpression.cs</Link>
@@ -133,14 +142,11 @@
     <Compile Include="..\DS.Foundation\WebApi\Client\WebApiClient.cs">
       <Link>WebApi\Client\WebApiClient.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiIntegrator.cs">
-      <Link>WebApi\Client\WebApiIntegrator.cs</Link>
+    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiClientContext.cs">
+      <Link>WebApi\Client\WebApiClientContext.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiIntegratorContext.cs">
-      <Link>WebApi\Client\WebApiIntegratorContext.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\DsWebApiClient.cs">
-      <Link>WebApi\DsWebApiClient.cs</Link>
+    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiRequestFiller.cs">
+      <Link>WebApi\Client\WebApiRequestFiller.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseRequestContract.cs">
       <Link>WebApi\Surface\Contracts\BaseRequestContract.cs</Link>

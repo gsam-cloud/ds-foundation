@@ -10,20 +10,22 @@ using DS.Foundation.WebApi.Client.Log;
 
 namespace DS.Foundation.WebApi.Client
 {
-    public class WebApiIntegratorContext
+    public class WebApiClientContext
     {
         public string ApiName { get; set; }
         public string Usuario { get; set; }
         public bool ConsumirConPaginacion { get; set; }
 
         public string BaseUrl { get; set; }
+
+        [Obsolete("Utilizar las propiedades Authentication o Authorization según corresponda.")]
         public string AuthorizationKey { get; set; }
+
+        [Obsolete("Utilizar las propiedades Authentication o Authorization según corresponda.")]
         public string AuthorizationString { get; set; }
 
-        public WebApiAuthentication Authentication { get; set; }
-        public WebApiAuthorization Authorization { get; set; }
-
-        public IWebApiAuthorizationClient AuthorizationClient { get; set; }
+        public WebApiAuthentication Authentication { get; set; } = new WebApiAuthentication();
+        public WebApiAuthorization Authorization { get; set; } = new WebApiAuthorization();
 
         public bool HandleTooManyRequests { get; set; }
         public WebApiLogger Logger { get; set; }
@@ -34,9 +36,9 @@ namespace DS.Foundation.WebApi.Client
         public Dictionary<string, List<WebApiInformation>> WebApiInformationDic { get; set; } = new Dictionary<string, List<WebApiInformation>>();
         public List<WebApiMessage> WebApiMessages { get; set; } = new List<WebApiMessage>();
 
-        public WebApiIntegratorContext Clone()
+        public WebApiClientContext Clone()
         {
-            var clone = new WebApiIntegratorContext
+            var clone = new WebApiClientContext
             {
                 Usuario = this.Usuario,
                 BaseUrl = this.BaseUrl,

@@ -7,10 +7,14 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Client.Auth
 {
-    public class WebApiAuthorizer : WebApiIntegrator<Dictionary<string, string>>, IWebApiAuthorizationClient
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public class DsWebApiAuthorizer : WebApiClient<Dictionary<string, string>>, IWebApiAuthorizer
     {
         Dictionary<string, string> AuthDataRegistry;
-        public WebApiAuthorizer(WebApiIntegratorContext context) : base(context)
+        public DsWebApiAuthorizer(WebApiClientContext context) : base(context)
         {
         }
 
@@ -21,19 +25,19 @@ namespace DS.Foundation.WebApi.Client.Auth
             req.AddParameter("password", this.context.Authentication.Password);
             req.AddParameter("grant_type", "password");
         }
-        public Dictionary<string, string> GetAuthData()
+        public virtual Dictionary<string, string> GetAuthData(string segment = "token")
         {
             if (AuthDataRegistry != null)
             {
                 return AuthDataRegistry;
             } 
 
-            this.AuthDataRegistry = this.InternalExecute("token", RestSharp.Method.POST);
+            this.AuthDataRegistry = this.InternalExecute(segment, RestSharp.Method.POST);
 
             return this.AuthDataRegistry;
         }
 
-        public void FillRequest(IRestRequest req)
+        public virtual void FillRequest(IRestRequest req)
         {
             var registry = GetAuthData();
 
