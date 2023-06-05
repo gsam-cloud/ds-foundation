@@ -68,7 +68,7 @@ namespace DS.Foundation.WebApi.Client
 
         }
 
-        protected TResponse InternalExecute(string endpoint = "", Method method = Method.GET, object param = null)
+        protected TResponse InternalExecute(string endpoint, Method method = Method.GET, object param = null)
         {
             TResponse response = default;
 
@@ -208,12 +208,12 @@ namespace DS.Foundation.WebApi.Client
             return data;
         }
 
-        public virtual TResponse Search(string endpoint = "", Method method = Method.GET, object param = null)
+        public virtual TResponse Search(string endpoint, Method method = Method.GET, object param = null)
         {
             return this.InternalSearch(endpoint, method, param);
         }
 
-        public virtual TResponse Get(string endpoint = "", Method method = Method.GET, object param = null)
+        public virtual TResponse Get(string endpoint, Method method = Method.GET, object param = null)
         {
             var response = this.InternalSearch(endpoint, method, param);
             return response;
@@ -224,7 +224,7 @@ namespace DS.Foundation.WebApi.Client
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>
-        protected TResponse InternalSearch(string endpoint = "", Method method = Method.GET, object param = null)
+        protected TResponse InternalSearch(string endpoint, Method method = Method.GET, object param = null)
         {
             var datos = InternalExecute(endpoint, method, param);
             var datosFiltrados = FiltrarDatos(datos);

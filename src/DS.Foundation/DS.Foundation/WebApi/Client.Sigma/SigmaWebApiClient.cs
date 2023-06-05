@@ -18,7 +18,7 @@ namespace DS.Foundation.WebApi.Client.Sigma
 
         public virtual List<TData> Search(SearchContract search)
         {
-            return InternalExecute();
+            return InternalExecute("");
         }
     }
 }

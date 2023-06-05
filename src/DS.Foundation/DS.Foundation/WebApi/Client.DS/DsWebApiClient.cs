@@ -15,7 +15,7 @@ namespace DS.Foundation.WebApi.Client.DS
 
         public virtual ResponseContract<List<TData>> Search(SearchContract search)
         {
-            return this.InternalSearch();
+            return this.InternalSearch("");
         }
     }
 }
