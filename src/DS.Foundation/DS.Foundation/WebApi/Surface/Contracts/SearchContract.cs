@@ -16,17 +16,17 @@ namespace DS.Foundation.WebApi.Surface.Contracts
         /// <summary>
         /// Se utiliza para buscar un elemento por Id
         /// </summary>
-        public string Id { get; set; }
+        public string Id { get; set; } = "";
 
         /// <summary>
         /// Se utiliza para buscar un elemento por Codigo
         /// </summary>
-        public string Code { get; set; }
+        public string Code { get; set; } = "";
 
         /// <summary>
         /// Se utiliza para buscar un elemento por multiples campos considerados campos de texto principales de la entidad, puede ser razon social, contacto, propietario, calle de un cliente o proveedor por ejemplo.
         /// </summary>
-        public string Text { get; set; }
+        public string Text { get; set; } = "";
 
         /// <summary>
         /// Se utiliza para incluir en el resultado a los elementos archivados
