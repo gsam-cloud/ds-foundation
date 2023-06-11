@@ -1,3 +1,4 @@
+using DS.Foundation.WebApi.Client;
 using DS.Foundation.WebApi.Client.Auth;
 
 namespace DS.Foundation.Test
@@ -15,6 +16,17 @@ namespace DS.Foundation.Test
 
             var client = new WebApi.Client.Sigma.SigmaWebApiClient<object>(ctx);
             var empresas = client.Search("api/v10/ExportEmpresas", RestSharp.Method.GET);
+        }
+
+        [Fact]
+        public void WebApiAsHttpRequest()
+        {
+
+            var ctx = new Foundation.WebApi.Client.WebApiClientContext();
+            ctx.ApiName = "finviz";
+            ctx.BaseUrl = "https://finviz.com/screener.ashx?v=111&f=cap_mega";
+            var client = new WebApiClient<string>(ctx);
+            var http = client.Get("", RestSharp.Method.GET);
         }
     }
 }
