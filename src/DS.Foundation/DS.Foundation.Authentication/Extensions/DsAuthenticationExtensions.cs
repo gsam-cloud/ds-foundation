@@ -1,5 +1,5 @@
 ﻿using DS.Foundation.Configuration.Options.DS;
-using DS.Foundation.Security.Authentication.Cookie;
+using DS.Foundation.Authentication.Security.Cookie;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Extensions
+namespace DS.Foundation.Authentication.Extensions
 {
     public static class DsAuthenticationExtensions
     {

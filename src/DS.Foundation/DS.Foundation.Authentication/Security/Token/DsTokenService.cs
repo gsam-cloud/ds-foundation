@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.Extensions;
+using DS.Foundation.Authentication.Security;
 using DS.Foundation.Security.Cryptography;
 using System;
 using System.Collections.Generic;
@@ -7,7 +8,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Security.Authentication
+namespace DS.Foundation.Authentication.Security.Token
 {
     public class DsTokenService : IFoundationService
     {
@@ -29,7 +30,7 @@ namespace DS.Foundation.Security.Authentication
 
         public DsToken CreateFromCookie(string cookie)
         {
-            var tokenAsJson = this.cryptographyService.Decrypt(cookie);
+            var tokenAsJson = cryptographyService.Decrypt(cookie);
             var token = JsonSerializer.Deserialize<DsToken>(tokenAsJson)!;
             token.Verified = token.UserCode.Length == Convert.ToInt32(token.VerificationCode);
             return token!;
@@ -37,8 +38,8 @@ namespace DS.Foundation.Security.Authentication
 
         public string ConvertToCookie(DsToken token)
         {
-            var tokenAsJson = JsonSerializer.Serialize<DsToken>(token);
-            var cookie = this.cryptographyService.Encrypt(tokenAsJson);
+            var tokenAsJson = JsonSerializer.Serialize(token);
+            var cookie = cryptographyService.Encrypt(tokenAsJson);
             return cookie;
         }
 

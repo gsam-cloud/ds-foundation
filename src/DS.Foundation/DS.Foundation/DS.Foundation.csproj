@@ -5,8 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>6.0.27</AssemblyVersion>
-    <FileVersion>6.0.27</FileVersion>
+    <AssemblyVersion>6.0.28</AssemblyVersion>
+    <FileVersion>6.0.28</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 
@@ -21,12 +21,12 @@
 
   <ItemGroup>
     <PackageReference Include="Effortless.Net.Encryption" Version="4.0.0" />
-    <PackageReference Include="log4net" Version="2.0.15" />
     <PackageReference Include="Mapster" Version="7.3.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication" Version="2.1.2" />
-    <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.2.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="6.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="RestSharp" Version="106.15.0" />
   </ItemGroup>

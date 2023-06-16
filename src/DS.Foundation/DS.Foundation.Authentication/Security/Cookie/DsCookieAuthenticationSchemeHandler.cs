@@ -1,4 +1,5 @@
-﻿using DS.Foundation.Security.Cryptography;
+﻿using DS.Foundation.Authentication.Security.Token;
+using DS.Foundation.Security.Cryptography;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -11,7 +12,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Security.Authentication.Cookie
+namespace DS.Foundation.Authentication.Security.Cookie
 {
     /// <summary>
     /// 

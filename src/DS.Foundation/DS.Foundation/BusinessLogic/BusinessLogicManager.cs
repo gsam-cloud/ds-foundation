@@ -1,4 +1,4 @@
-﻿using log4net;
+﻿using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,14 +9,10 @@ namespace DS.Foundation.BusinessLogic
 {
     public class BusinessLogicManager : IBusinessLogicManager
     {
-        protected ILog Logger;
+        protected ILogger logger;
         protected Dictionary<string, string> paramRegistry = new Dictionary<string, string>();
 
-
-        public BusinessLogicManager()
-        {
-            this.Logger = LogManager.GetLogger(this.GetType());
-        }
+        public BusinessLogicManager(ILogger logger) => this.logger = logger;
 
         public void LoadParameters(List<KeyValuePair<string, string>> parameters)
         {

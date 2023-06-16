@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Security.Authentication.Cookie
+namespace DS.Foundation.Authentication.Security.Cookie
 {
     public static class DsCookieAuthenticationDefaults
     {
