@@ -10,5 +10,7 @@ namespace DS.Foundation.Configuration.Options.DS
     {
         public string? SignInUrl { get; set; }
         public string? CookieName { get; set; }
+        public int? CookieDomainDepth { get; set; }
+
     }
 }

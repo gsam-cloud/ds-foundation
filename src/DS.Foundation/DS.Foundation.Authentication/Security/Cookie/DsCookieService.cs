@@ -64,7 +64,18 @@ namespace DS.Foundation.Authentication.Security.Cookie
             var domain = arr[0];
             if (arr.Length > 1)
             {
-                arr = arr.Reverse().Take(arr.Length - 1).Reverse().ToArray();
+                var depth = this.identityOptions.CookieDomainDepth;
+
+                if (!depth.HasValue)
+                {
+                    depth = arr.Length - 1;
+                }
+
+                if (depth < arr.Length)
+                {
+                    arr = arr.Reverse().Take(depth.Value).Reverse().ToArray();
+                }
+                
                 domain = string.Format(".{0}", String.Join('.', arr));
             }
 
