@@ -4,8 +4,8 @@
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <FileVersion>6.0.28</FileVersion>
-    <AssemblyVersion>6.0.28</AssemblyVersion>
+    <FileVersion>6.0.29</FileVersion>
+    <AssemblyVersion>6.0.29</AssemblyVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
