@@ -43,7 +43,7 @@ namespace DS.Foundation.Authentication.Security.Cookie
         protected override Task HandleChallengeAsync(AuthenticationProperties properties)
         {
 
-            var return_url = $"{Request.Scheme}://{Request.Host}{Request.PathBase}";
+            var return_url = $"{Request.Scheme}://{Request.Host}{Request.Path}";
             var encrypted_return_url = this.cryptographyService.Encrypt(return_url);
             var signin_base_url = Options.SignInBaseUrl;
             var signin_url = signin_base_url + @"?r=" + this.UrlEncoder.Encode(encrypted_return_url);

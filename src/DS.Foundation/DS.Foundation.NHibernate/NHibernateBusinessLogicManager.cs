@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.BusinessLogic;
+using Microsoft.Extensions.Logging;
 using NHibernate;
 using System;
 using System.Collections.Generic;
@@ -20,7 +21,7 @@ namespace DS.Foundation.NHibernate
 
         public ISession GetSession() { return this.Session; }
 
-        public NHibernateBusinessLogicManager(ISession session) : base()
+        public NHibernateBusinessLogicManager(ISession session, ILogger logger) : base(logger)
         {
             this.Session = session;
             this.ConnectionString = this.Session.Connection.ConnectionString;
