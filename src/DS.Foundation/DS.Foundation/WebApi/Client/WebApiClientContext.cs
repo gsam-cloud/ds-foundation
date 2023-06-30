@@ -5,8 +5,8 @@ using System.Linq;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-using DS.Foundation.WebApi.Client.Auth;
-using DS.Foundation.WebApi.Client.Log;
+using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Log;
 
 namespace DS.Foundation.WebApi.Client
 {

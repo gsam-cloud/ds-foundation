@@ -1,11 +1,12 @@
-﻿using RestSharp;
+﻿using DS.Foundation.WebApi.Client;
+using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Client.Auth
+namespace DS.Foundation.WebApi.Auth
 {
 
     /// <summary>
@@ -21,8 +22,8 @@ namespace DS.Foundation.WebApi.Client.Auth
         protected override void DoBeforeExecute(IRestRequest req)
         {
             req.AddHeader("Content-Type", "application/x-www-form-urlencoded");
-            req.AddParameter("username", this.context.Authentication.Username);
-            req.AddParameter("password", this.context.Authentication.Password);
+            req.AddParameter("username", context.Authentication.Username);
+            req.AddParameter("password", context.Authentication.Password);
             req.AddParameter("grant_type", "password");
         }
         public virtual Dictionary<string, string> GetAuthData(string segment = "token")
@@ -30,11 +31,11 @@ namespace DS.Foundation.WebApi.Client.Auth
             if (AuthDataRegistry != null)
             {
                 return AuthDataRegistry;
-            } 
+            }
 
-            this.AuthDataRegistry = this.InternalExecute(segment, RestSharp.Method.POST);
+            AuthDataRegistry = InternalExecute(segment, Method.POST);
 
-            return this.AuthDataRegistry;
+            return AuthDataRegistry;
         }
 
         public virtual void FillRequest(IRestRequest req)

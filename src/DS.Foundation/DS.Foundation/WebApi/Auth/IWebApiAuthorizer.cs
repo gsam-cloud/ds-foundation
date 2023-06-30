@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Client.Auth
+namespace DS.Foundation.WebApi.Auth
 {
     public interface IWebApiAuthorizer
     {

@@ -85,6 +85,21 @@
     <Compile Include="..\DS.Foundation\UI\ISelectableElement.cs">
       <Link>UI\ISelectableElement.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Auth\DsWebApiAuthorizer.cs">
+      <Link>WebApi\Auth\DsWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Auth\IWebApiAuthorizer.cs">
+      <Link>WebApi\Auth\IWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiAuthentication.cs">
+      <Link>WebApi\Auth\WebApiAuthentication.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiAuthorization.cs">
+      <Link>WebApi\Auth\WebApiAuthorization.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiNopAuthorizer.cs">
+      <Link>WebApi\Auth\WebApiNopAuthorizer.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client.DS\DsWebApiClient.cs">
       <Link>WebApi\Client.DS\DsWebApiClient.cs</Link>
     </Compile>
@@ -94,50 +109,8 @@
     <Compile Include="..\DS.Foundation\WebApi\Client.Sigma\SigmaWebApiClient.cs">
       <Link>WebApi\Client.Sigma\SigmaWebApiClient.cs</Link>
     </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\DsWebApiAuthorizer.cs">
-      <Link>WebApi\Client\Auth\DsWebApiAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\IWebApiAuthorizer.cs">
-      <Link>WebApi\Client\Auth\IWebApiAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthentication.cs">
-      <Link>WebApi\Client\Auth\WebApiAuthentication.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiAuthorization.cs">
-      <Link>WebApi\Client\Auth\WebApiAuthorization.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Auth\WebApiNopAuthorizer.cs">
-      <Link>WebApi\Client\Auth\WebApiNopAuthorizer.cs</Link>
-    </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client\JsonPathExpression.cs">
       <Link>WebApi\Client\JsonPathExpression.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\AdditionalLogInfo.cs">
-      <Link>WebApi\Client\Log\AdditionalLogInfo.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiErrorMessage.cs">
-      <Link>WebApi\Client\Log\WebApiErrorMessage.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiInformation.cs">
-      <Link>WebApi\Client\Log\WebApiInformation.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiLogEvent.cs">
-      <Link>WebApi\Client\Log\WebApiLogEvent.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiLogger.cs">
-      <Link>WebApi\Client\Log\WebApiLogger.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiLogLevelEnum.cs">
-      <Link>WebApi\Client\Log\WebApiLogLevelEnum.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiMessage.cs">
-      <Link>WebApi\Client\Log\WebApiMessage.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiStatistic.cs">
-      <Link>WebApi\Client\Log\WebApiStatistic.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\Log\WebApiWarningMessage.cs">
-      <Link>WebApi\Client\Log\WebApiWarningMessage.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client\WebApiClient.cs">
       <Link>WebApi\Client\WebApiClient.cs</Link>
@@ -147,6 +120,33 @@
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Client\WebApiRequestFiller.cs">
       <Link>WebApi\Client\WebApiRequestFiller.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\AdditionalLogInfo.cs">
+      <Link>WebApi\Log\AdditionalLogInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiErrorMessage.cs">
+      <Link>WebApi\Log\WebApiErrorMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiInformation.cs">
+      <Link>WebApi\Log\WebApiInformation.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogEvent.cs">
+      <Link>WebApi\Log\WebApiLogEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogger.cs">
+      <Link>WebApi\Log\WebApiLogger.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogLevelEnum.cs">
+      <Link>WebApi\Log\WebApiLogLevelEnum.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiMessage.cs">
+      <Link>WebApi\Log\WebApiMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiStatistic.cs">
+      <Link>WebApi\Log\WebApiStatistic.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiWarningMessage.cs">
+      <Link>WebApi\Log\WebApiWarningMessage.cs</Link>
     </Compile>
     <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseRequestContract.cs">
       <Link>WebApi\Surface\Contracts\BaseRequestContract.cs</Link>

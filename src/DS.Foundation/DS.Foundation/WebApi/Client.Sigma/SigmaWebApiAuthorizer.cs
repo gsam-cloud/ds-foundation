@@ -1,4 +1,4 @@
-﻿using DS.Foundation.WebApi.Client.Auth;
+﻿using DS.Foundation.WebApi.Auth;
 using RestSharp;
 using System;
 using System.Collections.Generic;

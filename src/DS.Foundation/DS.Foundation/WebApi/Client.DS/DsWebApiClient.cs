@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.WebApi.Surface.Contracts;
+using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,9 +14,16 @@ namespace DS.Foundation.WebApi.Client.DS
         {
         }
 
-        public virtual ResponseContract<List<TData>> Search(SearchContract search)
+        public virtual List<TData> Search(string segment, SearchContract search)
         {
-            return this.InternalSearch("");
+            var response = this.Execute(segment, RestSharp.Method.POST, search);
+            return response.Data;
+        }
+
+        public virtual TData Get(string endpoint, SearchContract search)
+        {
+            var response = this.Execute(endpoint, RestSharp.Method.POST, search);
+            return response.Data.First();
         }
     }
 }

@@ -12,8 +12,8 @@ using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using System.IO;
 using DS.Foundation.WebApi.Surface.Contracts;
-using DS.Foundation.WebApi.Client.Auth;
-using DS.Foundation.WebApi.Client.Log;
+using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Log;
 
 namespace DS.Foundation.WebApi.Client
 {
@@ -66,6 +66,14 @@ namespace DS.Foundation.WebApi.Client
         protected virtual void DoBeforeDeserialization(IRestResponse resp)
         {
 
+        }
+
+        public TResponse Execute(string endpoint, Method method = Method.GET, object param = null)
+        {
+            var datos = InternalExecute(endpoint, method, param);
+            var datosFiltrados = FiltrarDatos(datos);
+            var datosCurados = CurarDatos(datosFiltrados);
+            return datosCurados;
         }
 
         protected TResponse InternalExecute(string endpoint, Method method = Method.GET, object param = null)
@@ -206,30 +214,6 @@ namespace DS.Foundation.WebApi.Client
         protected virtual TResponse FiltrarDatos(TResponse data)
         {
             return data;
-        }
-
-        public virtual TResponse Search(string endpoint, Method method = Method.GET, object param = null)
-        {
-            return this.InternalSearch(endpoint, method, param);
-        }
-
-        public virtual TResponse Get(string endpoint, Method method = Method.GET, object param = null)
-        {
-            var response = this.InternalSearch(endpoint, method, param);
-            return response;
-        }
-
-        /// <summary>
-        /// Este metodo implementa el consumo NO paginado de los endpoints
-        /// </summary>
-        /// <param name="method"></param>
-        /// <returns></returns>
-        protected TResponse InternalSearch(string endpoint, Method method = Method.GET, object param = null)
-        {
-            var datos = InternalExecute(endpoint, method, param);
-            var datosFiltrados = FiltrarDatos(datos);
-            var datosCurados = CurarDatos(datosFiltrados);
-            return datosCurados;
         }
 
         protected void LogInformation(string message, int duration = 0, IRestRequest request = null, IRestResponse response = null, AdditionalLogInfo additionalLogInfo = null)

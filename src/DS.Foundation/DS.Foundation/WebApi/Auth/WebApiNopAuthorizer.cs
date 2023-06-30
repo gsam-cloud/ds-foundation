@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Client.Auth
+namespace DS.Foundation.WebApi.Auth
 {
 
     /// <summary>
@@ -15,7 +15,7 @@ namespace DS.Foundation.WebApi.Client.Auth
     {
         public void FillRequest(IRestRequest req)
         {
-            
+
         }
     }
 }
