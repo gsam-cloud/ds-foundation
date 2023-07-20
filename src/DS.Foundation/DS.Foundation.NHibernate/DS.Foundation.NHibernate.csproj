@@ -6,8 +6,8 @@
     <Nullable>disable</Nullable>
     <Version>$(VersionVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>6.0.14</AssemblyVersion>
-    <FileVersion>6.0.14</FileVersion>
+    <AssemblyVersion>6.0.30</AssemblyVersion>
+    <FileVersion>6.0.30</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DS.Foundation.Data\DS.Foundation.Data.csproj" />
     <ProjectReference Include="..\DS.Foundation\DS.Foundation.csproj" />
   </ItemGroup>
 
