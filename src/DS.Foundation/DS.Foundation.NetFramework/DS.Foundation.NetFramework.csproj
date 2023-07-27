@@ -79,6 +79,9 @@
     <Compile Include="..\DS.Foundation\DateTimeManipulation\DateTimeRange.cs">
       <Link>DateTimeManipulation\DateTimeRange.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\DsConvert.cs">
+      <Link>DsConvert.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\Threading\BufferProductorConsumidor.cs">
       <Link>Threading\BufferProductorConsumidor.cs</Link>
     </Compile>
