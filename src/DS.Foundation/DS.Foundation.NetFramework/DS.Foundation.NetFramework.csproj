@@ -31,8 +31,8 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.7.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -55,11 +55,11 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
-    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Text.Encodings.Web.6.0.0\lib\net461\System.Text.Encodings.Web.dll</HintPath>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
     </Reference>
-    <Reference Include="System.Text.Json, Version=6.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Text.Json.6.0.8\lib\net461\System.Text.Json.dll</HintPath>
+    <Reference Include="System.Text.Json, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.1\lib\net462\System.Text.Json.dll</HintPath>
     </Reference>
     <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
@@ -87,84 +87,6 @@
     </Compile>
     <Compile Include="..\DS.Foundation\UI\ISelectableElement.cs">
       <Link>UI\ISelectableElement.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Auth\DsWebApiAuthorizer.cs">
-      <Link>WebApi\Auth\DsWebApiAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Auth\IWebApiAuthorizer.cs">
-      <Link>WebApi\Auth\IWebApiAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiAuthentication.cs">
-      <Link>WebApi\Auth\WebApiAuthentication.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiAuthorization.cs">
-      <Link>WebApi\Auth\WebApiAuthorization.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Auth\WebApiNopAuthorizer.cs">
-      <Link>WebApi\Auth\WebApiNopAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client.DS\DsWebApiClient.cs">
-      <Link>WebApi\Client.DS\DsWebApiClient.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client.Sigma\SigmaWebApiAuthorizer.cs">
-      <Link>WebApi\Client.Sigma\SigmaWebApiAuthorizer.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client.Sigma\SigmaWebApiClient.cs">
-      <Link>WebApi\Client.Sigma\SigmaWebApiClient.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\JsonPathExpression.cs">
-      <Link>WebApi\Client\JsonPathExpression.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiClient.cs">
-      <Link>WebApi\Client\WebApiClient.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiClientContext.cs">
-      <Link>WebApi\Client\WebApiClientContext.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Client\WebApiRequestFiller.cs">
-      <Link>WebApi\Client\WebApiRequestFiller.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\AdditionalLogInfo.cs">
-      <Link>WebApi\Log\AdditionalLogInfo.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiErrorMessage.cs">
-      <Link>WebApi\Log\WebApiErrorMessage.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiInformation.cs">
-      <Link>WebApi\Log\WebApiInformation.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogEvent.cs">
-      <Link>WebApi\Log\WebApiLogEvent.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogger.cs">
-      <Link>WebApi\Log\WebApiLogger.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiLogLevelEnum.cs">
-      <Link>WebApi\Log\WebApiLogLevelEnum.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiMessage.cs">
-      <Link>WebApi\Log\WebApiMessage.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiStatistic.cs">
-      <Link>WebApi\Log\WebApiStatistic.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Log\WebApiWarningMessage.cs">
-      <Link>WebApi\Log\WebApiWarningMessage.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseRequestContract.cs">
-      <Link>WebApi\Surface\Contracts\BaseRequestContract.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\BaseResponseContract.cs">
-      <Link>WebApi\Surface\Contracts\BaseResponseContract.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\RequestContract.cs">
-      <Link>WebApi\Surface\Contracts\RequestContract.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\ResponseContract.cs">
-      <Link>WebApi\Surface\Contracts\ResponseContract.cs</Link>
-    </Compile>
-    <Compile Include="..\DS.Foundation\WebApi\Surface\Contracts\SearchContract.cs">
-      <Link>WebApi\Surface\Contracts\SearchContract.cs</Link>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
