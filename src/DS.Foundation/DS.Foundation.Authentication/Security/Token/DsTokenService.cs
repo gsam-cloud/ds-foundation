@@ -7,6 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization.Metadata;
+using System.Text.Json.Serialization;
+using System.Numerics;
 
 namespace DS.Foundation.Authentication.Security.Token
 {
@@ -31,17 +34,20 @@ namespace DS.Foundation.Authentication.Security.Token
         public DsToken CreateFromCookie(string cookie)
         {
             var tokenAsJson = cryptographyService.Decrypt(cookie);
-            var token = JsonSerializer.Deserialize<DsToken>(tokenAsJson)!;
+            var token = JsonSerializer.Deserialize(tokenAsJson, DsTokenJsonSerializerContext.Default.DsToken);
             token.Verified = token.UserCode.Length == Convert.ToInt32(token.VerificationCode);
             return token!;
         }
 
         public string ConvertToCookie(DsToken token)
         {
-            var tokenAsJson = JsonSerializer.Serialize(token);
+            var tokenAsJson = JsonSerializer.Serialize(token, DsTokenJsonSerializerContext.Default.DsToken);
             var cookie = cryptographyService.Encrypt(tokenAsJson);
             return cookie;
         }
 
     }
+
+    [JsonSerializable(typeof(DsToken))]
+    public partial class DsTokenJsonSerializerContext : JsonSerializerContext { }
 }
