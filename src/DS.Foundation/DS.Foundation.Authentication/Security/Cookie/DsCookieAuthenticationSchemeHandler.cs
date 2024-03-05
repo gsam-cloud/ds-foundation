@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -72,7 +73,7 @@ namespace DS.Foundation.Authentication.Security.Cookie
             }
 
             var tokenService = this.Context.RequestServices.GetRequiredService<DsTokenService>();
-            var token = tokenService.CreateFromCookie(cookie);
+            var token = tokenService.CreateTokenFromCookie(cookie);
 
             if (!token.Verified)
             {
