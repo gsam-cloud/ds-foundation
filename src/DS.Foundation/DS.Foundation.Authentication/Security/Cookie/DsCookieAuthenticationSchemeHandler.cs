@@ -1,9 +1,7 @@
-﻿using DS.Foundation.Authentication.Security.Token;
-using DS.Foundation.Security.Cryptography;
+﻿using DS.Foundation.Security.Cryptography;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;

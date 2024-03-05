@@ -19,11 +19,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="5.0.0" />
-    <PackageReference Include="FluentMigrator.Runner.Core" Version="5.0.0" />
-    <PackageReference Include="FluentMigrator.Runner.Postgres" Version="5.0.0" />
-    <PackageReference Include="FluentMigrator.Runner.SQLite" Version="5.0.0" />
-    <PackageReference Include="FluentMigrator.Runner.SqlServer" Version="5.0.0" />
+    <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="5.1.0" />
+    <PackageReference Include="FluentMigrator.Runner.Core" Version="5.1.0" />
+    <PackageReference Include="FluentMigrator.Runner.Postgres" Version="5.1.0" />
+    <PackageReference Include="FluentMigrator.Runner.SQLite" Version="5.1.0" />
+    <PackageReference Include="FluentMigrator.Runner.SqlServer" Version="5.1.0" />
   </ItemGroup>
 
 </Project>
