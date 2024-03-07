@@ -1,4 +1,7 @@
+using DS.Foundation.Extensions;
 using DS.Foundation.WebApi.Client;
+using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace DS.Foundation.Test
 {
@@ -16,5 +19,19 @@ namespace DS.Foundation.Test
             var client = new WebApi.Client.Sigma.SigmaWebApiClient<object>(ctx);
             var empresas = client.Execute("api/v10/ExportEmpresas", RestSharp.Method.GET);
         }
+
+
+        [Fact]
+        public void GetFoundationServices()
+        {
+            var serviceCollection = new ServiceCollection();
+
+            serviceCollection.AddFoundationServices(new IServiceRepository[]
+            { 
+                new DS.Foundation.ServiceRepository(),
+                new DS.Foundation.Authentication.ServiceRepository() 
+            });
+        }
+
     }
 }

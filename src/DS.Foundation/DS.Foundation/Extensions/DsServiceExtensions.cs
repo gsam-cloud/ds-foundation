@@ -7,15 +7,35 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Extensions
 {
-    public interface IApplicationService
-    {
-    }
 
     public interface IFoundationService
     {
     }
+
+    public interface IApplicationService
+    {
+    }
+
     public static class DsServiceExtensions
     {
+        public static IServiceCollection AddFoundationServices(
+            this IServiceCollection services,
+            IServiceRepository[] repositories)
+        {
+            var type = typeof(IFoundationService);
+            var assemblies = from r in repositories select r.GetType().Assembly;
+
+            var applicationServices = assemblies.SelectMany(s => s.GetTypes())
+                                        .Where(p => type.IsAssignableFrom(p) && p.IsClass);
+
+            foreach (var appSvc in applicationServices)
+            {
+                services.AddScoped(appSvc);
+            }
+
+            return services;
+        }
+
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             var type = typeof(IApplicationService);
@@ -31,19 +51,5 @@ namespace DS.Foundation.Extensions
             return services;
         }
 
-        public static IServiceCollection AddFoundationServices(this IServiceCollection services)
-        {
-            var type = typeof(IFoundationService);
-            var applicationServices = AppDomain.CurrentDomain.GetAssemblies()
-                                .SelectMany(s => s.GetTypes())
-                                .Where(p => type.IsAssignableFrom(p) && p.IsClass);
-
-            foreach (var appSvc in applicationServices)
-            {
-                services.AddScoped(appSvc);
-            }
-
-            return services;
-        }
     }
 }

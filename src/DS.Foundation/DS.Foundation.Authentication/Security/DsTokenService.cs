@@ -12,8 +12,11 @@ namespace DS.Foundation.Authentication.Security
 {
     public class DsTokenService : IFoundationService
     {
-        JsonWebTokenHandler JsonWebTokenHandler = new JsonWebTokenHandler();
-        public DsTokenService() { }
+        JsonWebTokenHandler _jsonWebTokenHandler;
+        public DsTokenService()
+        {
+            _jsonWebTokenHandler = new JsonWebTokenHandler();
+        }
         public string CreateJwtFromUser(DsToken token)
         {
             var descriptor = new Microsoft.IdentityModel.Tokens.SecurityTokenDescriptor();
@@ -26,14 +29,14 @@ namespace DS.Foundation.Authentication.Security
                     });
 
 
-            var jwt = this.JsonWebTokenHandler.CreateToken(descriptor);
+            var jwt = _jsonWebTokenHandler.CreateToken(descriptor);
 
             return jwt.ToString();
         }
 
         public DsToken CreateTokenFromCookie(string cookie)
         {
-            var token = this.JsonWebTokenHandler.ReadJsonWebToken(cookie);
+            var token = _jsonWebTokenHandler.ReadJsonWebToken(cookie);
             var dsToken = new DsToken();
             dsToken.UserCode = token.GetClaim(ClaimTypes.NameIdentifier).Value;
             dsToken.RoleCode = token.GetClaim(ClaimTypes.Role).Value;
