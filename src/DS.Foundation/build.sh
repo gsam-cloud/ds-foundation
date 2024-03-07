@@ -1,1 +1,1 @@
-dotnet build -c Release
+dotnet build -c Release --property WarningLevel=1
