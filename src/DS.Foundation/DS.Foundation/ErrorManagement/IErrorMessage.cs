@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DS.Foundation.ErrorManagement
+{
+    public interface IErrorMessage
+    {
+        string Code { get; set; }
+        string Description { get; set; }
+    }
+}
