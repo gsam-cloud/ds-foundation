@@ -5,8 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.0.10</AssemblyVersion>
-    <FileVersion>8.0.10</FileVersion>
+    <AssemblyVersion>8.0.11</AssemblyVersion>
+    <FileVersion>8.0.11</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 

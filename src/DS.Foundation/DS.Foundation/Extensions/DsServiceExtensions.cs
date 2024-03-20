@@ -25,27 +25,30 @@ namespace DS.Foundation.Extensions
             var type = typeof(IFoundationService);
             var assemblies = from r in repositories select r.GetType().Assembly;
 
-            var applicationServices = assemblies.SelectMany(s => s.GetTypes())
+            var types = assemblies.SelectMany(s => s.GetTypes())
                                         .Where(p => type.IsAssignableFrom(p) && p.IsClass);
 
-            foreach (var appSvc in applicationServices)
+            foreach (var t in types)
             {
-                services.AddScoped(appSvc);
+                services.AddScoped(t);
             }
 
             return services;
         }
 
-        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        public static IServiceCollection AddApplicationServices(
+            this IServiceCollection services,
+            IServiceRepository[] repositories)
         {
             var type = typeof(IApplicationService);
-            var applicationServices = AppDomain.CurrentDomain.GetAssemblies()
-                                .SelectMany(s => s.GetTypes())
-                                .Where(p => type.IsAssignableFrom(p) && p.IsClass);
+            var assemblies = from r in repositories select r.GetType().Assembly;
 
-            foreach (var appSvc in applicationServices)
+            var types = assemblies.SelectMany(s => s.GetTypes())
+                                        .Where(p => type.IsAssignableFrom(p) && p.IsClass);
+
+            foreach (var t in types)
             {
-                services.AddScoped(appSvc);
+                services.AddScoped(t);
             }
 
             return services;
