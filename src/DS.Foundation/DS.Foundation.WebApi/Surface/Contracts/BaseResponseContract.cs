@@ -10,7 +10,7 @@ namespace DS.Foundation.WebApi.Surface.Contracts
     public class BaseResponseContract
     {
         public bool Success { get; set; }
-        public required string Message { get; set; }
+        public string Message { get; set; }
         public List<ErrorContract> Errors { get; private set; } = new List<ErrorContract>();
 
         public void LoadFromEventError(ErrorEvent ee)
