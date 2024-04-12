@@ -8,7 +8,7 @@ namespace DS.Foundation.Data.ORM
 {
     public abstract class AgnosticEntity<T>
     {
-        public virtual T Id { get; set; }
+        public virtual T Id { get; set; } = default(T);
 
         public override bool Equals(object obj)
         {
@@ -28,7 +28,7 @@ namespace DS.Foundation.Data.ORM
             }
 
             // Compare transient instances.
-            return Id.Equals(((AgnosticEntity<T>)other).Id);
+            return this.Id.Equals(((AgnosticEntity<T>)other).Id);
 
         }
 

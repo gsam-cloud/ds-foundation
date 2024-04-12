@@ -3,6 +3,15 @@ using DS.Foundation.WebApi.Auth;
 
 namespace DS.Foundation.WebApi.Consumer
 {
+    /// <summary>
+    /// WebApiConsumer es una clase especializada en consumir endpoints utilizando la clase HttpClient de .Net
+    /// No utiliza ninguna libreria (en contraposición con WebApiClient que usa RestSharp)
+    /// No realiza deserialización de los datos recibidos, en caso de ser necesario se deberá implementar en una subclase.
+    /// 
+    /// TODO: que un solo objeto httpclient mantenga abierta la conexión a en endpoint (https enhancement) para ser utilizado en varias interacciónes de datos
+    /// 
+    /// </summary>
+    /// <see cref="https://learn.microsoft.com/es-es/dotnet/fundamentals/runtime-libraries/system-net-http-httpclient"/>
     public class WebApiConsumer
     {
         protected WebApiConsumerContext context;
