@@ -22,10 +22,11 @@ namespace DS.Foundation.Authentication.Security
             var descriptor = new Microsoft.IdentityModel.Tokens.SecurityTokenDescriptor();
             descriptor.Subject = new ClaimsIdentity(new Claim[]
                     {
-                        new Claim(ClaimTypes.NameIdentifier, token.UserCode),
-                        new Claim(ClaimTypes.Role, token.RoleCode),
-                        new Claim(ClaimTypes.Authentication, token.Authenticated.ToString()),
-                        new Claim(ClaimTypes.AuthorizationDecision, token.Verified.ToString()),
+                        new Claim(DsClaimTypes.UserCode, token.UserCode),
+                        new Claim(DsClaimTypes.TenantCode, token.TenantCode),
+                        new Claim(DsClaimTypes.Roles, string.Join("|", token.Roles)),
+                        new Claim(DsClaimTypes.TokenVerificationCode, token.TokenVerificationCode.ToString()),
+                        new Claim(DsClaimTypes.TenantVerificationCode, token.TenantVerificationCode.ToString()),
                     });
 
 
@@ -34,15 +35,17 @@ namespace DS.Foundation.Authentication.Security
             return jwt.ToString();
         }
 
-        public DsToken CreateTokenFromCookie(string cookie)
+        public DsToken CreateTokenFromCookie(string jwt)
         {
-            var token = _jsonWebTokenHandler.ReadJsonWebToken(cookie);
-            var dsToken = new DsToken();
-            dsToken.UserCode = token.GetClaim(ClaimTypes.NameIdentifier).Value;
-            dsToken.RoleCode = token.GetClaim(ClaimTypes.Role).Value;
-            dsToken.Authenticated = bool.Parse(token.GetClaim(ClaimTypes.Authentication).Value);
-            dsToken.Verified = bool.Parse(token.GetClaim(ClaimTypes.AuthorizationDecision).Value);
+            var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
 
+            var dsToken = new DsToken();
+            dsToken.UserCode = token.GetClaim(DsClaimTypes.UserCode).Value;
+            dsToken.TenantCode = token.GetClaim(DsClaimTypes.TenantCode).Value;
+            dsToken.Roles = token.GetClaim(DsClaimTypes.Roles).Value.Split("|").ToList();
+            dsToken.TokenVerificationCode = token.GetClaim(DsClaimTypes.TokenVerificationCode).Value;
+            dsToken.TenantVerificationCode = token.GetClaim(DsClaimTypes.TenantVerificationCode).Value;
+            
             return dsToken;
         }
 

@@ -9,9 +9,10 @@ namespace DS.Foundation.Authentication.Security
     public class DsToken
     {
         public string UserCode { get; set; } = string.Empty;
-        public string RoleCode { get; set; } = string.Empty;
-        public bool Authenticated { get; set; } = false;
-        public string VerificationCode { get; set; } = string.Empty;
-        public bool Verified { get; set; } = false;
+        public string TenantCode { get; set; } = string.Empty;
+        public List<string> Roles { get; set; } = new List<string>(0);
+        public string TokenVerificationCode { get; set; } = string.Empty;
+        public string TenantVerificationCode { get; set; } = string.Empty;
+
     }
 }
