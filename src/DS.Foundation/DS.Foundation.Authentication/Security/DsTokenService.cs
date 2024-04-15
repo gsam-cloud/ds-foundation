@@ -29,9 +29,11 @@ namespace DS.Foundation.Authentication.Security
                         new Claim(DsClaimTypes.TenantVerificationCode, token.TenantVerificationCode.ToString()),
                     });
 
+            descriptor.Issuer = "System"; //TODO: issuer should be system name or application url
+            descriptor.IssuedAt = DateTime.UtcNow;
+            descriptor.Expires = DateTime.UtcNow.AddDays(5);
 
             var jwt = _jsonWebTokenHandler.CreateToken(descriptor);
-
             return jwt.ToString();
         }
 
