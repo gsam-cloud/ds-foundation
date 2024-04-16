@@ -1,0 +1,43 @@
+﻿using DS.Foundation.Extensions;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DS.Foundation.Test
+{
+    public class ServiceContainerFixture : IDisposable
+    {
+        private readonly IServiceScope _scope;
+        public ServiceContainerFixture()
+        {
+            var services = new ServiceCollection();
+
+            var configuration = new ConfigurationBuilder()
+                                    .SetBasePath(Directory.GetCurrentDirectory())
+                                    .AddJsonFile("appsettings.json")
+                                    .Build();
+
+            services.AddFoundationServices(new IServiceRepository[]
+            {
+                new DS.Foundation.ServiceRepository(),
+                new DS.Foundation.Authentication.ServiceRepository()
+            });
+
+            var serviceProvider = services.BuildServiceProvider();
+            
+            _scope = serviceProvider.CreateScope();
+        }
+        public void Dispose()
+        {
+            _scope.Dispose();
+        }
+        public T GetService<T>() where T : notnull
+        {
+            return _scope.ServiceProvider.GetRequiredService<T>();
+        }
+    }
+}

@@ -8,15 +8,13 @@ namespace DS.Foundation.Security.Cryptography
 
     public class DsCryptographyService : IFoundationService
     {
-        private IConfiguration configuration;
-        private CryptographyOptions options;
+        private readonly CryptographyOptions _options = new CryptographyOptions();
 
         public DsCryptographyService(IConfiguration configuration)
         {
-            this.configuration = configuration;
-            this.options = this.configuration
-                .GetSection(CryptographyOptions.Cryptography)
-                .Get<CryptographyOptions>();
+            _options = configuration
+                .GetRequiredSection(CryptographyOptions.Cryptography)
+                .Get<CryptographyOptions>()!;
 
             //usar para generar nueva clave y vector
             //byte[] key = Bytes.GenerateKey();
@@ -32,16 +30,16 @@ namespace DS.Foundation.Security.Cryptography
         {
             return Strings.Encrypt(
                     text,
-                    Bytes.HexToByteArray(options.Key),
-                    Bytes.HexToByteArray(options.InitializationVector));
+                    Bytes.HexToByteArray(_options.Key),
+                    Bytes.HexToByteArray(_options.InitializationVector));
         }
 
         public string Decrypt(string text)
         {
             return Strings.Decrypt(
                     text,
-                    Bytes.HexToByteArray(options.Key),
-                    Bytes.HexToByteArray(options.InitializationVector));
+                    Bytes.HexToByteArray(_options.Key),
+                    Bytes.HexToByteArray(_options.InitializationVector));
         }
     }
 }

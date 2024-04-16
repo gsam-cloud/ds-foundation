@@ -1,37 +1,44 @@
 ﻿using DS.Foundation.Extensions;
+using DS.Foundation.Security.Cryptography;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.Authentication.Security
 {
-    public class DsTokenService : IFoundationService
+    public class DsTokenService(DsCryptographyService _dsCryptographyService) : IFoundationService
     {
-        JsonWebTokenHandler _jsonWebTokenHandler;
-        public DsTokenService()
-        {
-            _jsonWebTokenHandler = new JsonWebTokenHandler();
-        }
+        private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
+
+        private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
         public string CreateJwtFromUser(DsToken token)
         {
-            var descriptor = new Microsoft.IdentityModel.Tokens.SecurityTokenDescriptor();
-            descriptor.Subject = new ClaimsIdentity(new Claim[]
-                    {
-                        new Claim(DsClaimTypes.UserCode, token.UserCode),
-                        new Claim(DsClaimTypes.TenantCode, token.TenantCode),
-                        new Claim(DsClaimTypes.Roles, string.Join("|", token.Roles)),
-                        new Claim(DsClaimTypes.TokenVerificationCode, token.TokenVerificationCode.ToString()),
-                        new Claim(DsClaimTypes.TenantVerificationCode, token.TenantVerificationCode.ToString()),
-                    });
+            var data = JsonSerializer.Serialize(
+                token,
+                typeof(DsToken),
+                DsTokenJsonSerializerContext.Default);
 
-            descriptor.Issuer = "System"; //TODO: issuer should be system name or application url
+            var descriptor = new SecurityTokenDescriptor();
+            descriptor.Subject = new ClaimsIdentity(
+                new Claim[] { 
+                    new Claim(DsClaimTypes.SystemPayloadData, 
+                    _dsCryptographyService.Encrypt(data)) });
+
+            descriptor.Issuer = "system"; //TODO: issuer should be system name or application url
             descriptor.IssuedAt = DateTime.UtcNow;
+            descriptor.Audience = "";
             descriptor.Expires = DateTime.UtcNow.AddDays(5);
+
+            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
+            descriptor.SigningCredentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
 
             var jwt = _jsonWebTokenHandler.CreateToken(descriptor);
             return jwt.ToString();
@@ -40,15 +47,15 @@ namespace DS.Foundation.Authentication.Security
         public DsToken CreateTokenFromCookie(string jwt)
         {
             var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
+            var encrypted = token.GetClaim(DsClaimTypes.SystemPayloadData).Value;
+            var data = _dsCryptographyService.Decrypt(encrypted);
 
-            var dsToken = new DsToken();
-            dsToken.UserCode = token.GetClaim(DsClaimTypes.UserCode).Value;
-            dsToken.TenantCode = token.GetClaim(DsClaimTypes.TenantCode).Value;
-            dsToken.Roles = token.GetClaim(DsClaimTypes.Roles).Value.Split("|").ToList();
-            dsToken.TokenVerificationCode = token.GetClaim(DsClaimTypes.TokenVerificationCode).Value;
-            dsToken.TenantVerificationCode = token.GetClaim(DsClaimTypes.TenantVerificationCode).Value;
-            
-            return dsToken;
+            var dsToken = JsonSerializer.Deserialize(
+                data,
+                typeof(DsToken),
+                DsTokenJsonSerializerContext.Default);
+
+            return (DsToken)dsToken!;
         }
 
 
