@@ -17,8 +17,8 @@ namespace DS.Foundation.Authentication.JwtAuthentication
                 var token = dsTokenService.CreateTokenFromJwt(jwt);
                 if (token != null)
                 {
-                    context.Items["TenantCode"] = token.User;
-                    context.Items["UserCode"] = token.Tenant;
+                    context.Items["UserCode"] = token.User;
+                    context.Items["TenantCode"] = token.Tenant;
                     context.Items["UserRoles"] = token.Roles.GroupBy(x=>x).Select(x=>x.Key).ToHashSet();
                 }
                 else
