@@ -8,7 +8,7 @@ namespace DS.Foundation.Configuration.Options
 {
     public class CryptographyOptions
     {
-        public const string Cryptography = "Cryptography";
+        public const string Cryptography = "System:Cryptography";
 
         public string? Key { get; set; }
 

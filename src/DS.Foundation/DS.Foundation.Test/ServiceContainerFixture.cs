@@ -18,9 +18,10 @@ namespace DS.Foundation.Test
 
             var configuration = new ConfigurationBuilder()
                                     .SetBasePath(Directory.GetCurrentDirectory())
-                                    .AddJsonFile("appsettings.json")
+                                    .AddJsonFile("appsettings.json", false)
                                     .Build();
 
+            services.AddSingleton<IConfiguration>(configuration);
             services.AddFoundationServices(new IServiceRepository[]
             {
                 new DS.Foundation.ServiceRepository(),
@@ -28,7 +29,6 @@ namespace DS.Foundation.Test
             });
 
             var serviceProvider = services.BuildServiceProvider();
-            
             _scope = serviceProvider.CreateScope();
         }
         public void Dispose()

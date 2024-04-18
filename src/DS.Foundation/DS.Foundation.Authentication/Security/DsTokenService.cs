@@ -19,7 +19,7 @@ namespace DS.Foundation.Authentication.Security
         private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
 
         private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
-        public string CreateJwtFromUser(DsToken token)
+        public string CreateJwtFromToken(DsToken token)
         {
             var data = JsonSerializer.Serialize(
                 token,
@@ -44,7 +44,7 @@ namespace DS.Foundation.Authentication.Security
             return jwt.ToString();
         }
 
-        public DsToken CreateTokenFromCookie(string jwt)
+        public DsToken CreateTokenFromJwt(string jwt)
         {
             var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
             var encrypted = token.GetClaim(DsClaimTypes.SystemPayloadData).Value;
