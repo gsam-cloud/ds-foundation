@@ -16,9 +16,6 @@ namespace DS.Foundation.Authentication.Security
 {
     public class DsTokenService(DsCryptographyService _dsCryptographyService) : IFoundationService
     {
-        private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
-
-        private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
         public string CreateJwtFromToken(DsToken token)
         {
             var data = JsonSerializer.Serialize(
@@ -26,29 +23,13 @@ namespace DS.Foundation.Authentication.Security
                 typeof(DsToken),
                 DsTokenJsonSerializerContext.Default);
 
-            var descriptor = new SecurityTokenDescriptor();
-            descriptor.Subject = new ClaimsIdentity(
-                new Claim[] { 
-                    new Claim(DsClaimTypes.SystemPayloadData, 
-                    _dsCryptographyService.Encrypt(data)) });
-
-            descriptor.Issuer = "system"; //TODO: issuer should be system name or application url
-            descriptor.IssuedAt = DateTime.UtcNow;
-            descriptor.Audience = "";
-            descriptor.Expires = DateTime.UtcNow.AddDays(5);
-
-            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
-            descriptor.SigningCredentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
-
-            var jwt = _jsonWebTokenHandler.CreateToken(descriptor);
+            var jwt = _dsCryptographyService.Encrypt(data);
             return jwt.ToString();
         }
 
         public DsToken CreateTokenFromJwt(string jwt)
         {
-            var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
-            var encrypted = token.GetClaim(DsClaimTypes.SystemPayloadData).Value;
-            var data = _dsCryptographyService.Decrypt(encrypted);
+            var data = _dsCryptographyService.Decrypt(jwt);
 
             var dsToken = JsonSerializer.Deserialize(
                 data,
