@@ -18,8 +18,7 @@ namespace DS.Foundation.Authentication.JwtAuthentication
                 var token = dsTokenService.CreateTokenFromJwt(jwt);
                 if (token != null)
                 {
-                    context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey] 
-                        = JsonSerializer.Serialize(token, typeof(DsToken), DsTokenJsonSerializerContext.Default);
+                    context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey] = token;
                 }
                 else
                 {
