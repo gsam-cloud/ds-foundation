@@ -1,6 +1,7 @@
-﻿
-using DS.Foundation.Authentication.Security;
+﻿using DS.Foundation.Authentication.Security;
 using Microsoft.AspNetCore.Http;
+using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DS.Foundation.Authentication.JwtAuthentication
 {
@@ -17,9 +18,8 @@ namespace DS.Foundation.Authentication.JwtAuthentication
                 var token = dsTokenService.CreateTokenFromJwt(jwt);
                 if (token != null)
                 {
-                    context.Items["UserCode"] = token.User;
-                    context.Items["TenantCode"] = token.Tenant;
-                    context.Items["UserRoles"] = token.Roles.GroupBy(x=>x).Select(x=>x.Key).ToHashSet();
+                    context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey] 
+                        = JsonSerializer.Serialize(token, typeof(DsToken), DsTokenJsonSerializerContext.Default);
                 }
                 else
                 {
