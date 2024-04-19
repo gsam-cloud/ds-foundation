@@ -18,18 +18,23 @@ namespace DS.Foundation.Authentication.Security
     {
         public string CreateJwtFromToken(DsToken token)
         {
-            var data = JsonSerializer.Serialize(
+            var serialized = JsonSerializer.Serialize(
                 token,
                 typeof(DsToken),
                 DsTokenJsonSerializerContext.Default);
 
-            var jwt = _dsCryptographyService.Encrypt(data);
+            var encrypted = _dsCryptographyService.Encrypt(serialized);
+            var encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes(encrypted));
+
+            var jwt = encoded;
             return jwt.ToString();
         }
 
         public DsToken CreateTokenFromJwt(string jwt)
         {
-            var data = _dsCryptographyService.Decrypt(jwt);
+            var encoded = jwt;
+            var encrypted = Encoding.UTF8.GetString(Convert.FromBase64String(encoded));
+            var data = _dsCryptographyService.Decrypt(encrypted);
 
             var dsToken = JsonSerializer.Deserialize(
                 data,
