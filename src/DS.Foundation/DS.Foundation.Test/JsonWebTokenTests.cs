@@ -17,16 +17,16 @@ namespace DS.Foundation.Test
             var service = _serviceContainer.GetService<DsTokenService>();
             var jwt = service.CreateJwtFromToken(new DsToken()
             {
-                User = "UserCode",
-                Tenant = "TenantCode",
+                Username = "UserCode",
+                TenantCode = "TenantCode",
                 Roles = new List<string>() { "A", "B", "C" }
             });
 
 
             var token = service.CreateTokenFromJwt(jwt);
             Assert.NotNull(token);
-            Assert.Equal("UserCode", token.User);
-            Assert.Equal("TenantCode", token.Tenant);
+            Assert.Equal("UserCode", token.Username);
+            Assert.Equal("TenantCode", token.TenantCode);
             Assert.Equal("A", token.Roles[0]);
             Assert.Equal("B", token.Roles[1]);
             Assert.Equal("C", token.Roles[2]);

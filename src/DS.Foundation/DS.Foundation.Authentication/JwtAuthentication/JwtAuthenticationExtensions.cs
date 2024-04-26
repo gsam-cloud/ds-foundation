@@ -1,11 +1,10 @@
 ﻿using DS.Foundation.Authentication.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
-using Microsoft.IdentityModel.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -15,43 +14,38 @@ namespace DS.Foundation.Authentication.JwtAuthentication
     {
         public static void AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
         {
+            services
+                .AddAuthentication()
+                .AddJwtBearer(cfg =>
+            {
+                cfg.RequireHttpsMetadata = false;
+                cfg.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateLifetime = false,
+                    ValidateAudience = false,
+                    ValidateIssuer = false,
+                    ValidateIssuerSigningKey = false,
+                    SignatureValidator = delegate (string token, TokenValidationParameters parameters)
+                    {
+                        var jwt = new JsonWebToken(token);
 
+                        return jwt;
+                    },
+                };
+            });
+
+            //convert authenticated token into a context item
             services.AddScoped<JwtAuthenticationMiddleware>();
 
-            services.AddAuthentication(x =>
-                    {
-                        x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-                        x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-                        x.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-                    });
 
-                //.AddJwtBearer(c =>
-                //{
-                //    c.UseSecurityTokenValidators = false;
-                //    c.TokenValidationParameters = new TokenValidationParameters
-                //    {
-                //        ValidIssuer = "system",
-                //        ValidAudience = "system",
-                //        IssuerSigningKey = new SymmetricSecurityKey(
-                //            Encoding.UTF8.GetBytes("jArxMFEPHYfF9SGx49hAI1l2fWFexVsz")),
-                //        ValidateIssuer = true,
-                //        ValidateAudience = true,
-                //        ValidateLifetime = true,
-                //        ValidateIssuerSigningKey = true,
-                //        //SignatureValidator = (token, _) => new JsonWebToken(token),
-                //        RequireExpirationTime = true,
-                //        ClockSkew = TimeSpan.Zero,
-                //        RequireSignedTokens = true,
-                //    };
-                //});
-
-            services.AddAuthorization(x =>
+            //convert context item into an injectable object
+            services.AddScoped<DsToken>(sp =>
             {
-                x.DefaultPolicy = new AuthorizationPolicyBuilder()
-                    .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
-                    .RequireAuthenticatedUser()
-                    .Build();
+                var context = sp.GetRequiredService<IHttpContextAccessor>().HttpContext!;
+                var token = context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey];
+                return (DsToken)token!;
             });
+
         }
     }
 }

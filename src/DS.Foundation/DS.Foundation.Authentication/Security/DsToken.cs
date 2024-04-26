@@ -12,13 +12,27 @@ namespace DS.Foundation.Authentication.Security
         public static readonly object JwtAuthenticationMiddlewareObjectKey = new();
 
         [JsonPropertyName("T")]
-        public string Tenant { get; set; } = string.Empty;
+        public string TenantCode { get; set; } = string.Empty;
 
         [JsonPropertyName("U")]
-        public string User { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
 
         [JsonPropertyName("R")]
         public List<string> Roles { get; set; } = new List<string>(0);
+
+        public string GetRolesAsString()
+        {
+            if (this.Roles == null) return "";
+
+            return string.Join("|", this.Roles);
+        }
+
+        public void SetRolesAsString(string roles)
+        {
+            if (string.IsNullOrEmpty(roles)) return;
+            var array = roles.Split("|");
+            this.Roles = new List<string>(array);
+        }
 
     }
 

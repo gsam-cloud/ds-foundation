@@ -1,34 +1,52 @@
 ﻿using DS.Foundation.Authentication.Security;
 using Microsoft.AspNetCore.Http;
-using System.Text.Json;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DS.Foundation.Authentication.JwtAuthentication
 {
-    public class JwtAuthenticationMiddleware(DsTokenService dsTokenService) : IMiddleware
+    public class JwtAuthenticationMiddleware(
+    //ILogger<JwtAuthenticationMiddleware> logger,
+    DsTokenService dsTokenService) : IMiddleware
     {
         public async Task InvokeAsync(HttpContext context, RequestDelegate next)
         {
-            // Get the token from the Authorization header
-            var bearer = context.Request.Headers["Authorization"].ToString();
-            var jwt = bearer.Replace("Bearer ", string.Empty);
+            //logger.LogDebug("JwtAuthenticationMiddleware invoked async.");
 
-            if (!string.IsNullOrEmpty(jwt))
+            if (context.Request.Headers.ContainsKey("Authorization"))
             {
-                var token = dsTokenService.CreateTokenFromJwt(jwt);
-                if (token != null)
+                // Get the token from the Authorization header
+                var authorizationString = context.Request.Headers["Authorization"].ToString();
+
+                var authorizationArray = authorizationString.Split(" ");
+                if (authorizationArray.Length > 0)
                 {
-                    context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey] = token;
-                }
-                else
-                {
-                    // If token or userId are invalid, send 401 Unauthorized status
-                    context.Response.StatusCode = 401;
+                    if (authorizationArray[0].ToLowerInvariant() == "bearer")
+                    {
+                        if (authorizationArray.Length > 1)
+                        {
+                            var jwt = authorizationArray[1];
+
+                            if (!string.IsNullOrEmpty(jwt))
+                            {
+                                var token = dsTokenService.CreateTokenFromJwt(jwt);
+                                if (token != null)
+                                {
+                                    context.Items[DsToken.JwtAuthenticationMiddlewareObjectKey] = token;
+                                }
+                                else
+                                {
+                                    // If token or userId are invalid, send 401 Unauthorized status
+                                    context.Response.StatusCode = 401;
+                                }
+                            }
+                        }
+
+                    }
                 }
             }
 
             // Continue processing the request
             await next(context);
+
         }
     }
 }
