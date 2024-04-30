@@ -17,6 +17,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Authenticatio
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.WebApi", "DS.Foundation.WebApi\DS.Foundation.WebApi.csproj", "{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.WebApi.NetFramework", "DS.Foundation.WebApi.NetFramework\DS.Foundation.WebApi.NetFramework.csproj", "{7C573107-D4B1-4924-9CEB-FAD525B01794}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -50,6 +52,10 @@ Global
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C573107-D4B1-4924-9CEB-FAD525B01794}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C573107-D4B1-4924-9CEB-FAD525B01794}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C573107-D4B1-4924-9CEB-FAD525B01794}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C573107-D4B1-4924-9CEB-FAD525B01794}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

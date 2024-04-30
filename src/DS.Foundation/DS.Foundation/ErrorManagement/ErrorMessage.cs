@@ -8,7 +8,7 @@ namespace DS.Foundation.ErrorManagement
 {
     public class ErrorMessage : IErrorMessage
     {
-        public required string Code { get; set; }
-        public required string Description { get; set; }
+        public string Code { get; set; }
+        public string Description { get; set; }
     }
 }

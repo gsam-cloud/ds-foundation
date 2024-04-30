@@ -82,6 +82,21 @@
     <Compile Include="..\DS.Foundation\DsConvert.cs">
       <Link>DsConvert.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\ErrorManagement\ErrorEvent.cs">
+      <Link>ErrorManagement\ErrorEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\ErrorManagement\ErrorMessage.cs">
+      <Link>ErrorManagement\ErrorMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\ErrorManagement\ErrorMessageRepository.cs">
+      <Link>ErrorManagement\ErrorMessageRepository.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\ErrorManagement\IErrorMessage.cs">
+      <Link>ErrorManagement\IErrorMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\ErrorManagement\IErrorMessageSource.cs">
+      <Link>ErrorManagement\IErrorMessageSource.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\Threading\BufferProductorConsumidor.cs">
       <Link>Threading\BufferProductorConsumidor.cs</Link>
     </Compile>
