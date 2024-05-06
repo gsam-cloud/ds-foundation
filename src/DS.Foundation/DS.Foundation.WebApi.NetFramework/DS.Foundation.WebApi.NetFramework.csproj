@@ -31,8 +31,15 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.15.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.15.0\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -41,6 +48,63 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\DS.Foundation.WebApi\Auth\DsWebApiAuthorizer.cs">
+      <Link>Auth\DsWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Auth\IWebApiAuthorizer.cs">
+      <Link>Auth\IWebApiAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Auth\WebApiAuthentication.cs">
+      <Link>Auth\WebApiAuthentication.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Auth\WebApiAuthorization.cs">
+      <Link>Auth\WebApiAuthorization.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Auth\WebApiNopAuthorizer.cs">
+      <Link>Auth\WebApiNopAuthorizer.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Client.DS\DsWebApiClient.cs">
+      <Link>Client.DS\DsWebApiClient.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Client\JsonPathExpression.cs">
+      <Link>Client\JsonPathExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Client\WebApiClient.cs">
+      <Link>Client\WebApiClient.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Client\WebApiClientContext.cs">
+      <Link>Client\WebApiClientContext.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Client\WebApiRequestFiller.cs">
+      <Link>Client\WebApiRequestFiller.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\AdditionalLogInfo.cs">
+      <Link>Logging\AdditionalLogInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiErrorMessage.cs">
+      <Link>Logging\WebApiErrorMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiInformation.cs">
+      <Link>Logging\WebApiInformation.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiLogEvent.cs">
+      <Link>Logging\WebApiLogEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiLogger.cs">
+      <Link>Logging\WebApiLogger.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiLogLevelEnum.cs">
+      <Link>Logging\WebApiLogLevelEnum.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiMessage.cs">
+      <Link>Logging\WebApiMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiStatistic.cs">
+      <Link>Logging\WebApiStatistic.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Logging\WebApiWarningMessage.cs">
+      <Link>Logging\WebApiWarningMessage.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation.WebApi\Surface\Contracts\BaseRequestContract.cs">
       <Link>Surface\Contracts\BaseRequestContract.cs</Link>
     </Compile>
@@ -66,6 +130,10 @@
       <Project>{f0d7da0a-627d-49dd-acbc-87c80edd7346}</Project>
       <Name>DS.Foundation.NetFramework</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

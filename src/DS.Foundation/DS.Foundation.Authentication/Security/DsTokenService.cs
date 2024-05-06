@@ -18,6 +18,7 @@ namespace DS.Foundation.Authentication.Security
     {
         private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
         private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
+        
         public string CreateJwtFromToken(DsToken token)
         {
             var descriptor = new SecurityTokenDescriptor();

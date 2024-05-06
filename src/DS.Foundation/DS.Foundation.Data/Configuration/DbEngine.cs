@@ -10,6 +10,7 @@ namespace DS.Foundation.Configuration
     {
         SqlServer = 1,
         Postgres = 2,
-        SQLite = 3,
+        MySql = 3,
+        SQLite = 4,
     }
 }

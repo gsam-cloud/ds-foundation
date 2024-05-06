@@ -97,6 +97,9 @@
     <Compile Include="..\DS.Foundation\ErrorManagement\IErrorMessageSource.cs">
       <Link>ErrorManagement\IErrorMessageSource.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\Security\Cryptography\Cryptography.cs">
+      <Link>Security\Cryptography\Cryptography.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\Threading\BufferProductorConsumidor.cs">
       <Link>Threading\BufferProductorConsumidor.cs</Link>
     </Compile>

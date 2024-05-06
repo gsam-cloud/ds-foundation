@@ -4,10 +4,10 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>8.0.7</AssemblyVersion>
+    <AssemblyVersion>8.0.8</AssemblyVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
-    <FileVersion>8.0.7</FileVersion>
+    <FileVersion>8.0.8</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -19,8 +19,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FluentMigrator.Extensions.MySql" Version="5.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="5.2.0" />
     <PackageReference Include="FluentMigrator.Runner.Core" Version="5.2.0" />
+    <PackageReference Include="FluentMigrator.Runner.MySql" Version="5.2.0" />
     <PackageReference Include="FluentMigrator.Runner.Postgres" Version="5.2.0" />
     <PackageReference Include="FluentMigrator.Runner.SQLite" Version="5.2.0" />
     <PackageReference Include="FluentMigrator.Runner.SqlServer" Version="5.2.0" />
