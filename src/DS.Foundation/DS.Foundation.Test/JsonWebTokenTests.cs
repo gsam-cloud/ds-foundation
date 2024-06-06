@@ -1,4 +1,5 @@
 using DS.Foundation.Authentication.Security;
+using DS.Foundation.Authentication.Services;
 using DS.Foundation.Extensions;
 using DS.Foundation.WebApi.Client;
 using Microsoft.Extensions.DependencyInjection;

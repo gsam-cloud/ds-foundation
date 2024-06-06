@@ -1,38 +1,31 @@
 ﻿using DS.Foundation.Extensions;
-using DS.Foundation.Security.Cryptography;
-using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata;
 using System.Security.Claims;
 using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 
-namespace DS.Foundation.Authentication.Security
+namespace DS.Foundation.Authentication.Services
 {
-    public class DsTokenService : IFoundationService
+    public class JsonWebTokenService : IFoundationService
     {
+        private const string _systemCode = "7CBDE";
         private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
         private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
-        
-        public string CreateJwtFromToken(DsToken token)
+
+        public string CreateJwtFromToken(UserToken token)
         {
             var descriptor = new SecurityTokenDescriptor();
             descriptor.Subject = new ClaimsIdentity(new Claim[]
                     {
+                        new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
                         new Claim(ClaimTypes.Name, token.Username),
-                        new Claim(ClaimTypes.GroupSid, token.TenantCode),
                         new Claim(ClaimTypes.Role, token.GetRolesAsString()),
                     });
 
-
-            descriptor.Issuer = "system"; //TODO: issuer should be system name or application url
+            //TODO: get system code from appsettings
+            descriptor.Issuer = _systemCode; 
             descriptor.IssuedAt = DateTime.UtcNow;
-            descriptor.Audience = "";
+            descriptor.Audience = _systemCode;
             descriptor.Expires = DateTime.UtcNow.AddDays(5);
 
             var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
@@ -42,16 +35,16 @@ namespace DS.Foundation.Authentication.Security
             return jwt.ToString();
         }
 
-        public DsToken CreateTokenFromJwt(string jwt)
+        public UserToken CreateTokenFromJwt(string jwt)
         {
             var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
 
-            var dsToken = new DsToken();
-            dsToken.Username = token.GetClaim(ClaimTypes.Name).Value;
-            dsToken.TenantCode = token.GetClaim(ClaimTypes.GroupSid).Value;
-            dsToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role).Value);
+            var userToken = new UserToken();
+            userToken.UserId = Convert.ToInt32(token.GetClaim(ClaimTypes.NameIdentifier).Value);
+            userToken.Username = token.GetClaim(ClaimTypes.Name).Value;
+            userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role).Value);
 
-            return dsToken;
+            return userToken;
         }
     }
 }
