@@ -12,7 +12,7 @@ namespace DS.Foundation.Authentication.ApiKeyAuthentication
 {
     public static class ApiKeyAuthenticationExtensions
     {
-        public static void AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
+        public static void AddApiKeyAuthentication(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddScoped<ApiKeyAuthorizationFilter>();
             services.AddScoped<IApiKeyValidator, ApiKeyValidator>();
