@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.Extensions.Configuration;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,13 +15,17 @@ namespace DS.Foundation.Authentication.ApiKeyAuthentication
 
     public class ApiKeyValidator : IApiKeyValidator
     {
-        private readonly string[] _apiKeyList =
-            [
-                "TON4latn1X3PYuzFEEtliEtwhx3sdePI",
-                "WqTzxE0CasxeWKW6XQDJJ4vUjNfCyD7F",
-                "NjhXtKQSkxG67uCjqL2plkIpM3eJvPOE",
-                "06mCFNphV5G62EPqa1x0xZifslK8AzvQ",
-            ];
+        private readonly List<string> _apiKeyList = [];
+
+        public ApiKeyValidator(IConfiguration configuration)
+        {
+            var apiKey = configuration.GetValue<string>("System:ApiKey");
+            if (!string.IsNullOrEmpty(apiKey) )
+            {
+                _apiKeyList.Add(apiKey);
+            }
+        }
+
         public bool IsValid(string apiKey)
         {
             return _apiKeyList.Any(x => x == apiKey);

@@ -1,6 +1,4 @@
-﻿using DS.Foundation.Authentication.JwtAuthentication;
-using DS.Foundation.Authentication.Security;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -12,10 +10,15 @@ namespace DS.Foundation.Authentication.ApiKeyAuthentication
 {
     public static class ApiKeyAuthenticationExtensions
     {
-        public static void AddApiKeyAuthentication(this IServiceCollection services, IConfiguration configuration)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="services"></param>
+        /// <param name="configuration"></param>
+        public static void AddApiKeyAuthentication(this IServiceCollection services)
         {
-            services.AddScoped<ApiKeyAuthorizationFilter>();
-            services.AddScoped<IApiKeyValidator, ApiKeyValidator>();
+            services.AddSingleton<ApiKeyAuthorizationFilter>();
+            services.AddSingleton<IApiKeyValidator, ApiKeyValidator>();
         }
 
     }

@@ -11,7 +11,7 @@ namespace DS.Foundation.Authentication.ApiKeyAuthentication
 {
     public class ApiKeyAuthorizationFilter : IAuthorizationFilter
     {
-        private const string ApiKeyHeaderName = "X-API-Key";
+        private const string ApiKeyHeaderName = "X-Api-Key";
 
         private readonly IApiKeyValidator _apiKeyValidator;
 
@@ -22,7 +22,7 @@ namespace DS.Foundation.Authentication.ApiKeyAuthentication
 
         public void OnAuthorization(AuthorizationFilterContext context)
         {
-            var apiKeyValues = context.HttpContext.Response.Headers[ApiKeyHeaderName];
+            var apiKeyValues = context.HttpContext.Request.Headers[ApiKeyHeaderName];
             if (StringValues.IsNullOrEmpty(apiKeyValues))
             {
                 context.Result = new UnauthorizedResult();
