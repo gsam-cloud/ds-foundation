@@ -20,6 +20,7 @@ namespace DS.Foundation.Authentication.Services
                         new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
                         new Claim(ClaimTypes.Name, token.Username),
                         new Claim(ClaimTypes.Role, token.GetRolesAsString()),
+                        new Claim(ClaimTypes.GroupSid, token.TenantCode),
                     });
 
             //TODO: get system code from appsettings
@@ -42,6 +43,7 @@ namespace DS.Foundation.Authentication.Services
             var userToken = new UserToken();
             userToken.UserId = Convert.ToInt32(token.GetClaim(ClaimTypes.NameIdentifier).Value);
             userToken.Username = token.GetClaim(ClaimTypes.Name).Value;
+            userToken.TenantCode = token.GetClaim(ClaimTypes.GroupSid).Value;
             userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role).Value);
 
             return userToken;
