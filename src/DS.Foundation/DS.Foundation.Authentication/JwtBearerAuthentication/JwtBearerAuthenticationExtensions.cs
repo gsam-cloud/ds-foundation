@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
@@ -38,8 +40,27 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
             services.AddScoped<UserToken>(sp =>
             {
                 var context = sp.GetRequiredService<IHttpContextAccessor>().HttpContext!;
-                var token = context.Items[UserToken.AuthenticationObjectKey];
-                return (UserToken)token!;
+                if (context.Items.ContainsKey(UserToken.AuthenticationObjectKey))
+                {
+                    var token = context.Items[UserToken.AuthenticationObjectKey];
+                    return (UserToken)token!;
+                }
+                else
+                {
+                    var env = sp.GetRequiredService<IWebHostEnvironment>();
+                    if (env.IsDevelopment())
+                    {
+                        var token = new UserToken();
+                        token.Username = "NOUSER";
+                        token.TenantCode = "NOTENANT";
+                        token.Roles.Add("SYS");
+                        token.Roles.Add("OWN");
+                        token.Roles.Add("USR");
+                        return token;
+                    }
+
+                    return default!;
+                }
             });
 
         }
