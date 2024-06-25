@@ -47,22 +47,24 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
                 }
                 else
                 {
-                    var env = sp.GetRequiredService<IWebHostEnvironment>();
-                    if (env.IsDevelopment())
+                    var section = configuration.GetSection("System:Security:Enabled");
+                    if (section != null)
                     {
-                        var token = new UserToken();
-                        token.Username = "NOUSER";
-                        token.TenantCode = "NOTENANT";
-                        token.Roles.Add("SYS");
-                        token.Roles.Add("OWN");
-                        token.Roles.Add("USR");
-                        return token;
+                        var enabled = configuration.GetValue<bool>("System:Security:Enabled");
+                        if (!enabled)
+                        {
+                            var token = new UserToken();
+                            token.Username = "NOUSER";
+                            token.TenantCode = "NOTENANT";
+                            token.Roles.Add("SYS");
+                            token.Roles.Add("OWN");
+                            token.Roles.Add("USR");
+                            return token;
+                        }
                     }
-
                     return default!;
                 }
             });
-
         }
     }
 }
