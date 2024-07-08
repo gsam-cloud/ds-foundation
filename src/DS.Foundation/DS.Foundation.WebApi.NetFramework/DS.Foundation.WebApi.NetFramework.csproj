@@ -123,6 +123,9 @@
     <Compile Include="..\DS.Foundation.WebApi\Surface\Contracts\SearchContract.cs">
       <Link>Surface\Contracts\SearchContract.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation.WebApi\Surface\Contracts\UserMessageContract.cs">
+      <Link>Surface\Contracts\UserMessageContract.cs</Link>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

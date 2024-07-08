@@ -106,6 +106,15 @@
     <Compile Include="..\DS.Foundation\UI\ISelectableElement.cs">
       <Link>UI\ISelectableElement.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\UserMessage\IUserMessage.cs">
+      <Link>UserMessage\IUserMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\UserMessage\IUserMessageSource.cs">
+      <Link>UserMessage\IUserMessageSource.cs</Link>
+    </Compile>
+    <Compile Include="..\DS.Foundation\UserMessage\UserMessageRepository.cs">
+      <Link>UserMessage\UserMessageRepository.cs</Link>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
