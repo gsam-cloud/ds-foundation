@@ -4,8 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>8.0.8</AssemblyVersion>
-    <FileVersion>8.0.8</FileVersion>
+    <AssemblyVersion>8.1.0</AssemblyVersion>
+    <FileVersion>8.1.0</FileVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="RestSharp" Version="106.15.0" />
   </ItemGroup>
 
   <ItemGroup>
