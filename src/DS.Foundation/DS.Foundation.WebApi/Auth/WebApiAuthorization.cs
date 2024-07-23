@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Auth
 {
+
+    /// <summary>
+    /// Esto representa el acceso a un microservicio mediante ApiKey
+    /// </summary>
     public class WebApiAuthorization
     {
         /// <summary>

@@ -1,0 +1,208 @@
+﻿using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Log;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DS.Foundation.WebApi.Client
+{
+    public class WebApiClient<TResponse>
+    {
+        private readonly WebApiClientContext context;
+        public WebApiClient(WebApiClientContext context)
+        {
+            this.context = context;
+
+            DoInitialization();
+        }
+
+
+        /// <summary>
+        /// Se ejecuta al inicializar el webapi client despues del constructor y antes del execute
+        /// </summary>
+        protected virtual void DoInitialization()
+        {
+
+        }
+
+        protected virtual void DoBeforeExecute(HttpRequestMessage req)
+        {
+
+        }
+        protected virtual void DoBeforeDeserialization(HttpResponseMessage resp)
+        {
+
+        }
+
+        protected virtual void DoAfterDeserialization(TResponse data)
+        {
+
+        }
+
+        protected virtual void DoAfterExecute(TResponse data)
+        {
+
+        }
+
+        protected virtual TResponse CurarDatos(TResponse data)
+        {
+            return data;
+        }
+
+        protected virtual TResponse FiltrarDatos(TResponse data)
+        {
+            return data;
+        }
+
+        public TResponse Execute(string endpoint, string method = "POST", object param = null!)
+        {
+            var datos = InternalExecute(endpoint, method, param);
+            var datosFiltrados = FiltrarDatos(datos);
+            var datosCurados = CurarDatos(datosFiltrados);
+
+            //DoAfterExecute;
+
+            return datosCurados;
+        }
+
+        protected TResponse InternalExecute(string endpoint, string method, object param = null!)
+        {
+            TResponse response = default!;
+
+            try
+            {
+
+                //var client = new RestClient(this.context.BaseUrl);
+                //client.Timeout = context.ClientTimeOut * 1000;
+                //var request = new RestRequest(endpoint, method);
+
+                var endpointFullname = this.context.BaseUrl + endpoint;
+                var request = new HttpRequestMessage(HttpMethod.Get, endpointFullname);
+
+
+                //SIN AUTORIZER, LO HACEMOS INLINE
+                if (this.context.Authorization != null)
+                {
+                    //uso datos de Authorization para agregar al header "Authorization"
+                }
+                else if (this.context.Authentication != null)
+                {
+                    //hago login y uso respuesta para agregar header "Authorization"
+                }
+                else
+                {
+                    
+                       
+                }
+
+
+                //    if (param != null) request.AddJsonBody(param);
+
+                //    DoBeforeExecute(request);
+
+                //    request.OnBeforeDeserialization =
+                //        resp =>
+                //        {
+                //            this.DoBeforeDeserialization(resp);
+                //        };
+
+                //    var timeMeasure = new Stopwatch();
+                //    timeMeasure.Start();
+
+                //    var requestTask = client.ExecuteAsync<TResponse>(request);
+                //    var responseTask = requestTask.ContinueWith((t) =>
+                //    {
+                //        var statusCode = t.Result.StatusCode;
+                //        var responseStatus = t.Result.ResponseStatus;
+                //        var responseContent = t.Result.Content;
+                //        timeMeasure.Stop();
+                //        var duration = Convert.ToInt32(timeMeasure.Elapsed.TotalMilliseconds);
+                //        context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = endpoint });
+
+                //        DoAfterExecute(t.Result);
+
+                //        try
+                //        {
+                //            response = t.Result.Data;
+                //            if (statusCode == HttpStatusCode.OK)
+                //            {
+                //                if (t.Result.ResponseStatus == ResponseStatus.Completed)
+                //                {
+
+
+                //                    this.LogInformation(string.Format("{0}: respuesta recibida", this.context.ApiName), duration, request, t.Result);
+                //                }
+                //                else
+                //                {
+                //                    var errMsg = string.Format(
+                //                        "{0}: respuesta recibida,  {1}: {2}",
+                //                        this.context.ApiName,
+                //                        t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
+
+                //                    var error = new WebApiErrorMessage(LAYER, null, endpoint);
+                //                    error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
+                //                    context.WebApiMessages.Add(error);
+                //                    this.LogError(errMsg, null, duration, request, t.Result);
+                //                }
+                //            }
+                //            else
+                //            {
+                //                if ((int)statusCode == 429 && context.HandleTooManyRequests)
+                //                {
+                //                    //cuando el statucCode es 429 y la integracion maneja la respuesta de sigma
+                //                    //no mostrar error para evita que se llene el log.
+                //                }
+                //                else
+                //                {
+                //                    var errMsg = string.Format(
+                //                        "{0}: respuesta con error {1} ({2})",
+                //                        this.context.ApiName,
+                //                        t.Result.Content,
+                //                        t.Result.ErrorMessage);
+
+                //                    var error = new WebApiErrorMessage(LAYER, null, endpoint);
+                //                    error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
+                //                    context.WebApiMessages.Add(error);
+                //                    this.LogError(errMsg, null, duration, request, t.Result);
+                //                }
+                //            }
+                //        }
+                //        catch (Exception ex)
+                //        {
+                //            var msg = string.Format("error procesando respuesta {0}", this.context.ApiName);
+                //            var exMsg = string.Format("{0} | {1}", msg, ex.Message);
+                //            var error = new WebApiErrorMessage(LAYER, ex, endpoint);
+                //            error.Message = exMsg;
+                //            context.WebApiMessages.Add(error);
+                //            this.LogError(msg, ex, duration, request, t.Result);
+                //        }
+
+                //        this.ResponseStatusCode = statusCode;
+                //        this.ResponseStatus = responseStatus;
+                //        this.ResponseContent = responseContent;
+
+                //    });
+
+                //responseTask.Wait();
+
+            }
+            catch (Exception ex)
+            {
+                //    var exMsg = string.Format("{0}: request error", this.context.ApiName);
+                //    var error = new WebApiErrorMessage(LAYER, ex, endpoint);
+                //    error.Message = exMsg;
+                //    context.WebApiMessages.Add(error);
+                //    this.LogError(exMsg, ex);
+                //    throw;
+            }
+
+            return response;
+
+        }
+
+    }
+}

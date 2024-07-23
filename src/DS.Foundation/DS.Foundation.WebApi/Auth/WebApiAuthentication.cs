@@ -8,7 +8,7 @@ namespace DS.Foundation.WebApi.Auth
 {
 
     /// <summary>
-    /// user for request access token
+    /// Creadenciales para obtener un access token (y adicionalmente un refresh token)
     /// </summary>
     public class WebApiAuthentication
     {

@@ -54,6 +54,12 @@ namespace DS.Foundation.WebApi.Consumer
             
             var response = client.Send(request);
 
+            //seguiente hipotetico paso: deserializar la respuesta con JsonSerializer.Deserialize()
+            //evento before
+            //do
+            //event after
+
+
             this.context.BagContainer.Add(segment, response);
 
             return response;

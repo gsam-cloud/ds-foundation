@@ -6,15 +6,56 @@ namespace DS.Foundation.WebApi.Consumer
 {
     public class WebApiConsumerContext
     {
-        public string ApiName { get; set; }
-        public string BaseUrl { get; set; }
-        public int ClientTimeOut { get; set; }
+        /// <summary>
+        /// Sirve para que se loguee cual es la api que se está accediendo
+        /// ej: DS.Security, CRM, Sigma, Digip, SAP, Salesforce, etc
+        /// </summary>
+        public string ApiName { get; set; } = "";
+
+        /// <summary>
+        /// Url base del microservicio al que se está accediendo
+        /// </summary>
+        public string BaseUrl { get; set; } = "";
+
+        /// <summary>
+        /// Establece el tiempo de espera antes de abortar la conexión
+        /// </summary>
+        public long ClientTimeOutInTicks { get; set; }
+
+        /// <summary>
+        /// Especifica el metodo de autenticación contra el microservico
+        /// </summary>
         public WebApiAuthentication Authentication { get; set; } = new WebApiAuthentication();
+
+        /// <summary>
+        /// Especifica el metodo de autorización contra el microservicio
+        /// </summary>
         public WebApiAuthorization Authorization { get; set; } = new WebApiAuthorization();
-        public WebApiLogger Logger { get; set; }
+
+        /// <summary>
+        /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos
+        /// </summary>
+        public WebApiLogger Logger { get; set; } = null!;
+
+        /// <summary>
+        /// Especifica el nivel de log a partir del cual loggea información
+        /// </summary>
         public int LogLevel { get; set; }
+
+        /// <summary>
+        /// Bolsa donde se guardan las respuestas de las llamadas a los endpoints, 
+        /// tambien sirve para almacenar información adicional
+        /// </summary>
         public Dictionary<string, object> BagContainer { get; set; } = new Dictionary<string, object>();
+
+        /// <summary>
+        /// Almacena estadisticas de ejecución de las llamadas a los endpoints.
+        /// </summary>
         public List<WebApiStatistic> WebApiStatistics { get; set; } = new List<WebApiStatistic>();
+
+        /// <summary>
+        /// Esto contiene información para el usuario.
+        /// </summary>
         public List<WebApiMessage> WebApiMessages { get; set; } = new List<WebApiMessage>();
 
     }
