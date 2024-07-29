@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Auth
 {
-    public class WebApiNopAuthorizer : IWebApiAuthorizer
+    public interface IWebApiAuthorizer
     {
+        string Authorize(string username, string password);
     }
 }

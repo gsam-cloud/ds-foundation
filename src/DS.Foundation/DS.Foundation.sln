@@ -5,8 +5,6 @@ VisualStudioVersion = 17.3.32929.385
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation", "DS.Foundation\DS.Foundation.csproj", "{9567DA6D-AE48-46DC-A57C-0184C17FEE96}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.NHibernate", "DS.Foundation.NHibernate\DS.Foundation.NHibernate.csproj", "{EB69E8E3-B479-4E7C-AF1A-8CE185C5068D}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Data", "DS.Foundation.Data\DS.Foundation.Data.csproj", "{832CFAEB-8E5C-4105-8AB5-F60F2E674156}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Test", "DS.Foundation.Test\DS.Foundation.Test.csproj", "{BFA895F0-149C-4C6C-A75B-98F753FD164A}"
@@ -14,8 +12,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Authentication", "DS.Foundation.Authentication\DS.Foundation.Authentication.csproj", "{D35BFD4D-4166-487C-805A-3951882DCB6A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.WebApi", "DS.Foundation.WebApi\DS.Foundation.WebApi.csproj", "{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.WebApi.Client", "DS.Foundation.WebApi.Client\DS.Foundation.WebApi.Client.csproj", "{304992C2-4AF3-4E36-BF87-97713610E7FA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,10 +23,6 @@ Global
 		{9567DA6D-AE48-46DC-A57C-0184C17FEE96}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9567DA6D-AE48-46DC-A57C-0184C17FEE96}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9567DA6D-AE48-46DC-A57C-0184C17FEE96}.Release|Any CPU.Build.0 = Release|Any CPU
-		{EB69E8E3-B479-4E7C-AF1A-8CE185C5068D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{EB69E8E3-B479-4E7C-AF1A-8CE185C5068D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EB69E8E3-B479-4E7C-AF1A-8CE185C5068D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{EB69E8E3-B479-4E7C-AF1A-8CE185C5068D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{832CFAEB-8E5C-4105-8AB5-F60F2E674156}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{832CFAEB-8E5C-4105-8AB5-F60F2E674156}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{832CFAEB-8E5C-4105-8AB5-F60F2E674156}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -47,10 +39,6 @@ Global
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{304992C2-4AF3-4E36-BF87-97713610E7FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{304992C2-4AF3-4E36-BF87-97713610E7FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{304992C2-4AF3-4E36-BF87-97713610E7FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{304992C2-4AF3-4E36-BF87-97713610E7FA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

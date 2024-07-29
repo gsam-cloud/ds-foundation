@@ -1,5 +1,4 @@
-﻿using DS.Foundation.UserMessage;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Surface.Contracts
 {
-    public class UserMessageContract : IUserMessage
+    public class UserMessageContract
     {
         public string Code { get; set; } = "";
         public string Type { get; set; } = "";

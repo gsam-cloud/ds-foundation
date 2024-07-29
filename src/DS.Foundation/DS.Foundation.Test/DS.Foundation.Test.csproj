@@ -7,7 +7,7 @@
 
     <IsPackable>false</IsPackable>
 
-    <PublishAot>True</PublishAot>
+    <PublishAot>False</PublishAot>
 
     <FileVersion>8.1.0</FileVersion>
 

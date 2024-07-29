@@ -1,6 +1,5 @@
-﻿
-using DS.Foundation.WebApi.Auth;
-using DS.Foundation.WebApi.Log;
+﻿using DS.Foundation.WebApi.Log;
+using DS.Foundation.WebApi.Security;
 
 namespace DS.Foundation.WebApi.Consumer
 {
@@ -18,19 +17,24 @@ namespace DS.Foundation.WebApi.Consumer
         public string BaseUrl { get; set; } = "";
 
         /// <summary>
+        /// Url base del microservicio de seguridad
+        /// </summary>
+        public string SecuryBaseUrl { get; set; } = "";
+
+        /// <summary>
         /// Establece el tiempo de espera antes de abortar la conexión
         /// </summary>
-        public long ClientTimeOutInTicks { get; set; }
+        public long ClientTimeOutInTicks { get; set; } = 30 * 10000000;
 
         /// <summary>
         /// Especifica el metodo de autenticación contra el microservico
         /// </summary>
-        public WebApiAuthentication Authentication { get; set; } = new WebApiAuthentication();
+        public WebApiAuthentication Authentication { get; set; } = null!;
 
         /// <summary>
         /// Especifica el metodo de autorización contra el microservicio
         /// </summary>
-        public WebApiAuthorization Authorization { get; set; } = new WebApiAuthorization();
+        public WebApiAuthorization Authorization { get; set; } = null!;
 
         /// <summary>
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos

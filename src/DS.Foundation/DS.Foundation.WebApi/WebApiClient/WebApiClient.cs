@@ -1,11 +1,14 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Log;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection.Emit;
+using System.Reflection.Metadata;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Client
@@ -58,9 +61,21 @@ namespace DS.Foundation.WebApi.Client
             return data;
         }
 
-        public TResponse Execute(string endpoint, string method = "POST", object param = null!)
+        protected virtual void FillAuthorization(HttpRequestMessage request)
         {
-            var datos = InternalExecute(endpoint, method, param);
+            if (this.context.Authorization.Type.ToUpperInvariant() == "BEARER")
+            {
+                request.Headers.Add("Authorization", "Bearer " + this.context.Authorization.AccessToken);
+            }
+            else
+            {
+                request.Headers.Add(this.context.Authorization.Key, this.context.Authorization.AccessToken);
+            }
+        }
+
+        public TResponse Execute(string endpoint, string method = "POST", object body = null!)
+        {
+            var datos = InternalExecute(endpoint, method, body);
             var datosFiltrados = FiltrarDatos(datos);
             var datosCurados = CurarDatos(datosFiltrados);
 
@@ -68,6 +83,8 @@ namespace DS.Foundation.WebApi.Client
 
             return datosCurados;
         }
+
+
 
         protected TResponse InternalExecute(string endpoint, string method, object param = null!)
         {
@@ -78,29 +95,61 @@ namespace DS.Foundation.WebApi.Client
 
                 //var client = new RestClient(this.context.BaseUrl);
                 //client.Timeout = context.ClientTimeOut * 1000;
-                //var request = new RestRequest(endpoint, method);
-
+                //var request = new RestRequest(endpoint, method
+                
+                var client = new HttpClient();
                 var endpointFullname = this.context.BaseUrl + endpoint;
-                var request = new HttpRequestMessage(HttpMethod.Get, endpointFullname);
+                //TODO: interpretar el string method y hacer que sea el parametro
+                var httpRequest = new HttpRequestMessage(HttpMethod.Post, endpointFullname);
 
 
-                //SIN AUTORIZER, LO HACEMOS INLINE
+                //si tengo los datos de autorizacion los uso en el request actual
                 if (this.context.Authorization != null)
                 {
-                    //uso datos de Authorization para agregar al header "Authorization"
-                }
-                else if (this.context.Authentication != null)
-                {
-                    //hago login y uso respuesta para agregar header "Authorization"
+                    FillAuthorization(httpRequest);
                 }
                 else
                 {
-                    
-                       
+                    //si tengo los datos de autenticacion, entonces genero los de authorizacion
+                    if (this.context.Authentication != null)
+                    {
+                        var securityContext = new WebApiClientContext();
+                        securityContext.ApiName = "security";
+                        securityContext.BaseUrl = this.context.SecuryBaseUrl;
+
+                        var authorizer = new DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer(securityContext);
+                        var token = authorizer.Authorize(
+                            this.context.Authentication.Username, 
+                            this.context.Authentication.Password);
+
+                        this.context.Authorization = new Security.WebApiAuthorization();
+                        this.context.Authorization.Key = "Authentication";
+                        this.context.Authorization.Type = "Bearer";
+                        this.context.Authorization.AccessToken = token;
+                        this.context.Authorization.RefreshToken = "";
+
+                        FillAuthorization(httpRequest);
+                    }
                 }
 
+                if (param != null)
+                {
+                    var json = JsonSerializer.Serialize(param);
+                    httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+                }
 
-                //    if (param != null) request.AddJsonBody(param);
+                var httpResponse = client.Send(httpRequest);
+
+                //seguiente hipotetico paso: deserializar la respuesta con JsonSerializer.Deserialize()
+                //evento before
+                //do
+                //event after
+
+                this.context.BagContainer.Add(endpoint, httpResponse);
+                var context = httpResponse.Content.ReadAsStringAsync().Result;
+                response = JsonSerializer.Deserialize<TResponse>(context)!;
+
+                return response;
 
                 //    DoBeforeExecute(request);
 

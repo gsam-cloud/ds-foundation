@@ -1,4 +1,6 @@
 using DS.Foundation.Extensions;
+using DS.Foundation.WebApi.Client;
+using DS.Foundation.WebApi.Surface.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -26,11 +28,34 @@ namespace DS.Foundation.Test
             var serviceCollection = new ServiceCollection();
 
             serviceCollection.AddFoundationServices(new IServiceRepository[]
-            { 
+            {
                 new DS.Foundation.ServiceRepository(),
-                new DS.Foundation.Authentication.ServiceRepository() 
+                new DS.Foundation.Authentication.ServiceRepository()
             });
         }
 
+        [Fact]
+        public void CrmTest()
+        {
+            var ctx = new WebApiClientContext();
+            ctx.ApiName = "CRM";
+            //ctx.BaseUrl = "https://crm.api.server.hqs.com.ar";
+            ctx.BaseUrl = "https://localhost:7249";
+            ctx.SecuryBaseUrl = "https://security.api.server.hqs.com.ar";
+            ctx.Authentication = new WebApi.Security.WebApiAuthentication();
+            ctx.Authentication.Username = "admin@email.com";
+            ctx.Authentication.Password = "StartMeUp#2024";
+            var client = new WebApiClient<ResponseContract<List<PipelineDto>>>(ctx);
+            var response = client.Execute("/api/pipeline/search", "POST", new { Text = "" });
+            var productos = response.Data;
+        }
+
+    }
+
+    public class PipelineDto 
+    {
+        public int Id { get; set; }
+        public string Code { get; set; }
+        public string Nombre { get; set; }
     }
 }

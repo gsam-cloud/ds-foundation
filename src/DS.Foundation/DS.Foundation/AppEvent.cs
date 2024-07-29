@@ -24,5 +24,20 @@ namespace DS.Foundation
             return new object[] { this.Username, this.UserMessage.Code, this.UserMessage.Text, ExceptionMessage };
         }
 
+        public void Fill(IUserMessage userMessage)
+        {
+            //this.Success = false;
+
+            //userMessage = this.UserMessage . UserMessage.ToUserMessage();
+            userMessage.Code = this.UserMessage.Code;
+            userMessage.Caption = this.UserMessage.Caption;
+            userMessage.Text = this.UserMessage.Text;
+            if (!string.IsNullOrEmpty(this.ExceptionMessage))
+            {
+                userMessage.Text += this.ExceptionMessage;
+            }
+
+        }
+
     }
 }

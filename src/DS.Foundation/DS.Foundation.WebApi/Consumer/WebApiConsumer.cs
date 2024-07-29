@@ -38,8 +38,8 @@ namespace DS.Foundation.WebApi.Consumer
         protected HttpResponseMessage InternalExecute(
             string segment, 
             string method, 
-            string? body = null, 
-            string? mediaType = "application/json")
+            string body = null!, 
+            string mediaType = "application/json")
         {
             var client = new HttpClient();
             var request = new HttpRequestMessage(

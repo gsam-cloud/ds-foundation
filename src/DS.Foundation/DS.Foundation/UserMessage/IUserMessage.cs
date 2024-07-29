@@ -8,9 +8,9 @@ namespace DS.Foundation.UserMessage
 {
     public interface IUserMessage
     {
-        string Code { get; }
-        string Type { get; }
-        string Caption { get; }
-        string Text { get; }
+        string Code { get; set; }
+        string Type { get; set; }
+        string Caption { get; set; }
+        string Text { get; set; }
     }
 }
