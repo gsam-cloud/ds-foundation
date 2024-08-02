@@ -26,9 +26,6 @@ namespace DS.Foundation
 
         public void Fill(IUserMessage userMessage)
         {
-            //this.Success = false;
-
-            //userMessage = this.UserMessage . UserMessage.ToUserMessage();
             userMessage.Code = this.UserMessage.Code;
             userMessage.Caption = this.UserMessage.Caption;
             userMessage.Text = this.UserMessage.Text;
@@ -36,8 +33,6 @@ namespace DS.Foundation
             {
                 userMessage.Text += this.ExceptionMessage;
             }
-
         }
-
     }
 }
