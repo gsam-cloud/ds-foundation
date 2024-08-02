@@ -92,15 +92,31 @@ namespace DS.Foundation.WebApi.Client
 
             try
             {
-
                 //var client = new RestClient(this.context.BaseUrl);
                 //client.Timeout = context.ClientTimeOut * 1000;
                 //var request = new RestRequest(endpoint, method
-                
                 var client = new HttpClient();
                 var endpointFullname = this.context.BaseUrl + endpoint;
-                //TODO: interpretar el string method y hacer que sea el parametro
-                var httpRequest = new HttpRequestMessage(HttpMethod.Post, endpointFullname);
+                HttpMethod httpMethod;
+
+                switch (method.ToUpperInvariant())
+                {
+                    case "GET":
+                        httpMethod = HttpMethod.Get;
+                        break;
+                    case "POST":
+                        httpMethod = HttpMethod.Post;
+                        break;
+                    case "PUT":
+                        httpMethod = HttpMethod.Put;
+                        break;
+                    case "DELETE":
+                        httpMethod = HttpMethod.Delete;
+                        break;
+                    default:
+                        throw new ArgumentException($"HTTP method '{method.ToUpperInvariant()}' is not supported");
+                }
+                var httpRequest = new HttpRequestMessage(httpMethod, endpointFullname);
 
 
                 //si tengo los datos de autorizacion los uso en el request actual
