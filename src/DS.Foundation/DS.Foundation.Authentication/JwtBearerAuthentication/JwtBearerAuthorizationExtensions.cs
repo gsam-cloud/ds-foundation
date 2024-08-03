@@ -23,24 +23,7 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
         {
             app.UseAuthorization();
             app.UseMiddleware<JwtBearerAuthenticationMiddleware>();
-
-            var section = configuration.GetSection("System:Security:Enabled");
-            if (section != null)
-            {
-                var enabled = configuration.GetValue<bool>("System:Security:Enabled");
-                if (!enabled)
-                {
-                    app.MapControllers();
-                }
-                else
-                {
-                    app.MapControllers().RequireAuthorization();
-                }
-            }
-            else
-            {
-                app.MapControllers().RequireAuthorization();
-            }
+            app.MapControllers().RequireAuthorization();
         }
     }
 }

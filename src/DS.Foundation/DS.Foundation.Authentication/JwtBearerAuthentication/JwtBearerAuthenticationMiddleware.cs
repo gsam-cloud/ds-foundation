@@ -17,7 +17,7 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
                 var authorizationArray = authorizationString.Split(" ");
                 if (authorizationArray.Length > 0)
                 {
-                    if (authorizationArray[0].ToLowerInvariant() == "bearer")
+                    if (authorizationArray[0].ToUpperInvariant() == "BEARER")
                     {
                         if (authorizationArray.Length > 1)
                         {

@@ -35,7 +35,6 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
             //convert authenticated token into a context item
             services.AddScoped<JwtBearerAuthenticationMiddleware>();
 
-
             //convert context item into an injectable object
             services.AddScoped<UserToken>(sp =>
             {
@@ -45,25 +44,7 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
                     var token = context.Items[UserToken.AuthenticationObjectKey];
                     return (UserToken)token!;
                 }
-                else
-                {
-                    var section = configuration.GetSection("System:Security:Enabled");
-                    if (section != null)
-                    {
-                        var enabled = configuration.GetValue<bool>("System:Security:Enabled");
-                        if (!enabled)
-                        {
-                            var token = new UserToken();
-                            token.Username = "NOUSER";
-                            token.TenantCode = "NOTENANT";
-                            token.Roles.Add("SYS");
-                            token.Roles.Add("OWN");
-                            token.Roles.Add("USR");
-                            return token;
-                        }
-                    }
-                    return default!;
-                }
+                return default!;
             });
         }
     }

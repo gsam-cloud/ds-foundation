@@ -1,4 +1,3 @@
-using DS.Foundation.Authentication.Security;
 using DS.Foundation.Authentication.Services;
 using DS.Foundation.Extensions;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,8 +13,8 @@ namespace DS.Foundation.Test
         public void JsonWebTokenTest_Encode_Decode()
         {
 
-            var service = _serviceContainer.GetService<DsTokenService>();
-            var jwt = service.CreateJwtFromToken(new DsToken()
+            var service = _serviceContainer.GetService<JsonWebTokenService>();
+            var jwt = service.CreateJwtFromToken(new Authentication.UserToken()
             {
                 Username = "UserCode",
                 TenantCode = "TenantCode",
