@@ -32,10 +32,20 @@ namespace DS.Foundation.WebApi.Client
 
         }
 
+        /// <summary>
+        /// Sirve para modificar un encabezado estandard por uno custom en caso que sea necesario. 
+        /// Tambien se podría modificar la url agregando querystring
+        /// </summary>
+        /// <param name="req"></param>
         protected virtual void DoBeforeExecute(HttpRequestMessage req)
         {
 
         }
+
+        /// <summary>
+        /// Sirve para corregir irregularidades en el json para que se pueda deserializar correctamente.
+        /// </summary>
+        /// <param name="resp"></param>
         protected virtual void DoBeforeDeserialization(HttpResponseMessage resp)
         {
 
@@ -166,6 +176,8 @@ namespace DS.Foundation.WebApi.Client
                 response = JsonSerializer.Deserialize<TResponse>(context)!;
 
                 return response;
+
+                //          
 
                 //    DoBeforeExecute(request);
 
