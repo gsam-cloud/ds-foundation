@@ -17,6 +17,23 @@ namespace DS.Foundation.WebApi.Consumer
         public string BaseUrl { get; set; } = "";
 
         /// <summary>
+        /// Permite indicar qué métodos HTTP pueden ser ejecutados, y agregar métodos custom si se desea
+        /// </summary>
+        // https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpmethod?view=net-8.0
+        // es un hash set para que no haya duplicados, ignore case
+        public HashSet<string> SupportedHttpMethods = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+            HttpMethod.Get.Method,
+            HttpMethod.Post.Method,
+            HttpMethod.Put.Method,
+            HttpMethod.Delete.Method,
+            HttpMethod.Patch.Method,
+            HttpMethod.Trace.Method,
+            HttpMethod.Head.Method,
+            HttpMethod.Connect.Method,
+            HttpMethod.Options.Method,
+        };
+        
+        /// <summary>
         /// Url base del microservicio de seguridad
         /// </summary>
         public string SecuryBaseUrl { get; set; } = "";

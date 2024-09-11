@@ -34,13 +34,20 @@ namespace DS.Foundation.Test
             });
         }
 
+
+        public class PipelineDto 
+        {
+            public int Id { get; set; }
+            public string Code { get; set; }
+            public string Nombre { get; set; }
+        };
         [Fact]
         public void CrmTest()
         {
             var ctx = new WebApiClientContext();
             ctx.ApiName = "CRM";
-            //ctx.BaseUrl = "https://crm.api.server.hqs.com.ar";
-            ctx.BaseUrl = "https://localhost:7249";
+            ctx.BaseUrl = "https://crm.api.server.hqs.com.ar";
+            //ctx.BaseUrl = "https://localhost:7249";
             ctx.SecuryBaseUrl = "https://security.api.server.hqs.com.ar";
             ctx.Authentication = new WebApi.Security.WebApiAuthentication();
             ctx.Authentication.Username = "admin@email.com";
@@ -50,12 +57,42 @@ namespace DS.Foundation.Test
             var productos = response.Data;
         }
 
-    }
 
-    public class PipelineDto 
-    {
-        public int Id { get; set; }
-        public string Code { get; set; }
-        public string Nombre { get; set; }
+        [Fact]
+        public void SupportedHttpMethodsTest()
+        {
+            var ctx = new WebApiClientContext();
+            string[] defaultMethods = { 
+                "get",
+                "POst",
+                "PUT",
+                "DeLeTe",
+                "patCh",
+                "Trace",
+                "HeaD",
+                "CoNNect",
+                "oPTIONs",
+            };
+
+            foreach (var i in defaultMethods) {
+                if (!ctx.SupportedHttpMethods.Contains(i)) {
+                    throw new Exception($"FAIL: default method {i} is not supported, or char case was not ignored");
+                }
+            }
+
+            if (ctx.SupportedHttpMethods.Add("GEt")) {
+                throw new Exception("FAIL: added an already supported method");
+            }
+
+            string newMethod = "newMethod";
+            ctx.SupportedHttpMethods.Add(newMethod);
+            if (!ctx.SupportedHttpMethods.Contains(newMethod)) {
+                throw new Exception("FAIL: custom method was not added");
+            }
+
+            if (!ctx.SupportedHttpMethods.Remove(newMethod)) {
+                throw new Exception("FAIL: custom method was not removed");
+            }
+        }
     }
 }

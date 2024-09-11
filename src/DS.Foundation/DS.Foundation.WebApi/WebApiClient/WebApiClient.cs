@@ -85,7 +85,16 @@ namespace DS.Foundation.WebApi.Client
 
         public TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
-            var datos = InternalExecute(endpoint, method, body);
+            if (!this.context.SupportedHttpMethods.Contains(method)) {
+                throw new ArgumentException(
+                    $"HTTP request method '{method}' is not supported."
+                    + "\nTo implement a custom HTTP method, use context.SupportedHttpMethods.Add()"
+                );
+            }
+
+            HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
+
+            var datos = InternalExecute(endpoint, httpMethod, body);
             var datosFiltrados = FiltrarDatos(datos);
             var datosCurados = CurarDatos(datosFiltrados);
 
@@ -96,7 +105,7 @@ namespace DS.Foundation.WebApi.Client
 
 
 
-        protected TResponse InternalExecute(string endpoint, string method, object param = null!)
+        protected TResponse InternalExecute(string endpoint, HttpMethod method, object param = null!)
         {
             TResponse response = default!;
 
@@ -107,27 +116,8 @@ namespace DS.Foundation.WebApi.Client
                 //var request = new RestRequest(endpoint, method
                 var client = new HttpClient();
                 var endpointFullname = this.context.BaseUrl + endpoint;
-                HttpMethod httpMethod;
 
-                switch (method.ToUpperInvariant())
-                {
-                    case "GET":
-                        httpMethod = HttpMethod.Get;
-                        break;
-                    case "POST":
-                        httpMethod = HttpMethod.Post;
-                        break;
-                    case "PUT":
-                        httpMethod = HttpMethod.Put;
-                        break;
-                    case "DELETE":
-                        httpMethod = HttpMethod.Delete;
-                        break;
-                    default:
-                        throw new ArgumentException($"HTTP method '{method.ToUpperInvariant()}' is not supported");
-                }
-                var httpRequest = new HttpRequestMessage(httpMethod, endpointFullname);
-
+                var httpRequest = new HttpRequestMessage(method, endpointFullname);
 
                 //si tengo los datos de autorizacion los uso en el request actual
                 if (this.context.Authorization != null)
@@ -275,10 +265,8 @@ namespace DS.Foundation.WebApi.Client
                 //    context.WebApiMessages.Add(error);
                 //    this.LogError(exMsg, ex);
                 //    throw;
+                return response;
             }
-
-            return response;
-
         }
 
     }
