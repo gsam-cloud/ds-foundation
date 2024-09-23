@@ -1,4 +1,5 @@
-﻿using DS.Foundation.WebApi.Log;
+﻿using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Log;
 using DS.Foundation.WebApi.Security;
 
 namespace DS.Foundation.WebApi.Consumer
@@ -52,6 +53,11 @@ namespace DS.Foundation.WebApi.Consumer
         /// Especifica el metodo de autorización contra el microservicio
         /// </summary>
         public WebApiAuthorization Authorization { get; set; } = null!;
+
+        /// <summary>
+        /// WebApiAuthorizer que sabe cómo interpretar los datos de Autenticación para generar los datos de Autorización.
+        /// </summary>
+        public IWebApiAuthorizer Authorizer { get; set; } = null!;
 
         /// <summary>
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos

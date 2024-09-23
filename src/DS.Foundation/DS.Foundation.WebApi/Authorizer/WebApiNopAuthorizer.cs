@@ -8,9 +8,9 @@ namespace DS.Foundation.WebApi.Auth
 {
     public class WebApiNopAuthorizer : IWebApiAuthorizer
     {
-        public string Authorize(string username, string password)
+        public WebApiAuthData Authorize(string username, string password)
         {
-            return "";
+            return new WebApiAuthData();
         }
     }
 }

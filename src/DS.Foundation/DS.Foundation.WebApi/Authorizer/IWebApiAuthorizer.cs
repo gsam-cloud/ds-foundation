@@ -8,6 +8,6 @@ namespace DS.Foundation.WebApi.Auth
 {
     public interface IWebApiAuthorizer
     {
-        string Authorize(string username, string password);
+        WebApiAuthData Authorize(string username, string password);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Log;
+using DS.Foundation.WebApi.Security;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -129,20 +130,15 @@ namespace DS.Foundation.WebApi.Client
                     //si tengo los datos de autenticacion, entonces genero los de authorizacion
                     if (this.context.Authentication != null)
                     {
-                        var securityContext = new WebApiClientContext();
-                        securityContext.ApiName = "security";
-                        securityContext.BaseUrl = this.context.SecurityBaseUrl;
-
-                        var authorizer = new DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer(securityContext);
-                        var token = authorizer.Authorize(
+                        var authData = this.context.Authorizer.Authorize(
                             this.context.Authentication.Username, 
                             this.context.Authentication.Password);
 
                         this.context.Authorization = new Security.WebApiAuthorization();
                         this.context.Authorization.Key = "Authentication";
                         this.context.Authorization.Type = "Bearer";
-                        this.context.Authorization.AccessToken = token;
-                        this.context.Authorization.RefreshToken = "";
+                        this.context.Authorization.AccessToken = authData.AccessToken;
+                        this.context.Authorization.RefreshToken = authData.RefreshToken;
 
                         FillAuthorization(httpRequest);
                     }
