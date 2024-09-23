@@ -11,6 +11,7 @@ using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DS.Foundation.WebApi.Client
 {
@@ -47,7 +48,7 @@ namespace DS.Foundation.WebApi.Client
         /// Sirve para corregir irregularidades en el json para que se pueda deserializar correctamente.
         /// </summary>
         /// <param name="resp"></param>
-        protected virtual void DoBeforeDeserialization(HttpResponseMessage resp)
+        protected virtual void DoBeforeDeserialization(HttpResponseMessage httpResponse)
         {
 
         }
@@ -57,7 +58,7 @@ namespace DS.Foundation.WebApi.Client
 
         }
 
-        protected virtual void DoAfterExecute(TResponse data)
+        protected virtual void DoAfterExecute(HttpResponseMessage httpResponse)
         {
 
         }
@@ -150,16 +151,21 @@ namespace DS.Foundation.WebApi.Client
                     httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
                 }
 
+
+                DoBeforeExecute(httpRequest);
+
+                //TODO: Metrics
                 var httpResponse = client.Send(httpRequest);
 
-                //seguiente hipotetico paso: deserializar la respuesta con JsonSerializer.Deserialize()
-                //evento before
-                //do
-                //event after
+                DoAfterExecute(httpResponse);
 
-                this.context.BagContainer.Add(endpoint, httpResponse);
+                var ticks = DateTime.UtcNow.Ticks;
+                var bagItemKey = $"{ticks}|{endpoint}";
+                this.context.BagContainer.Add(bagItemKey, httpResponse);
                 var context = httpResponse.Content.ReadAsStringAsync().Result;
                 response = JsonSerializer.Deserialize<TResponse>(context)!;
+
+                DoAfterDeserialization(response);
 
                 return response;
 
