@@ -131,7 +131,7 @@ namespace DS.Foundation.WebApi.Client
                     {
                         var securityContext = new WebApiClientContext();
                         securityContext.ApiName = "security";
-                        securityContext.BaseUrl = this.context.SecuryBaseUrl;
+                        securityContext.BaseUrl = this.context.SecurityBaseUrl;
 
                         var authorizer = new DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer(securityContext);
                         var token = authorizer.Authorize(

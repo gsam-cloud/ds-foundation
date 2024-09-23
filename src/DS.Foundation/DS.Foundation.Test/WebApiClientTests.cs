@@ -48,7 +48,7 @@ namespace DS.Foundation.Test
             ctx.ApiName = "CRM";
             ctx.BaseUrl = "https://crm.api.server.hqs.com.ar";
             //ctx.BaseUrl = "https://localhost:7249";
-            ctx.SecuryBaseUrl = "https://security.api.server.hqs.com.ar";
+            ctx.SecurityBaseUrl = "https://security.api.server.hqs.com.ar";
             ctx.Authentication = new WebApi.Security.WebApiAuthentication();
             ctx.Authentication.Username = "admin@email.com";
             ctx.Authentication.Password = "StartMeUp#2024";

@@ -16,6 +16,7 @@ namespace DS.Foundation.WebApi.Client
         //public bool ConsumirConPaginacion { get; set; }
         //public string Usuario { get; set; } = "";
         //public Dictionary<string, List<WebApiInformation>> WebApiInformationDic { get; set; } = new Dictionary<string, List<WebApiInformation>>();
+
         public HttpClient Client { get; set; } = new HttpClient();
 
         public WebApiClientContext()

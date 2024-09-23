@@ -36,7 +36,7 @@ namespace DS.Foundation.WebApi.Consumer
         /// <summary>
         /// Url base del microservicio de seguridad
         /// </summary>
-        public string SecuryBaseUrl { get; set; } = "";
+        public string SecurityBaseUrl { get; set; } = "";
 
         /// <summary>
         /// Establece el tiempo de espera antes de abortar la conexión
