@@ -20,16 +20,18 @@ namespace DS.Foundation.WebApi.Authorizer
     {
         private WebApiClient<ResponseContract<string>> client { get; set; }
         private WebApiClientContext context { get; set; }
-        public WebApiBearerAuthorizer(WebApiClientContext context)
+        private string endpoint { get; set; }
+        public WebApiBearerAuthorizer(WebApiClientContext context, string endpoint = "/api/identity/sign-in")
         {
             this.context = context;
             this.client = new WebApiClient<ResponseContract<string>>(context);
+            this.endpoint = endpoint;
         }
 
         public string Authorize(string username, string password)
         {
             var dto = new SignInDto { Username = username, Password = password };
-            var response = this.client.Execute("/api/identity/sign-in", "POST", dto);
+            var response = this.client.Execute(endpoint, "POST", dto);
             if (response.Success)
             {                
                 return response.Data;
