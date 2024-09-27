@@ -96,20 +96,21 @@ namespace DS.Foundation.WebApi.Client
 
             HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
 
-            var datos = InternalExecute(endpoint, httpMethod, body);
-            var datosFiltrados = FiltrarDatos(datos);
-            var datosCurados = CurarDatos(datosFiltrados);
+            var content = InternalExecute(endpoint, httpMethod, body);
+            var response = JsonSerializer.Deserialize<TResponse>(content)!;
 
-            //DoAfterExecute;
+            DoAfterDeserialization(response);
+
+            var datosFiltrados = FiltrarDatos(response);
+            var datosCurados = CurarDatos(datosFiltrados);
 
             return datosCurados;
         }
 
 
-
-        protected TResponse InternalExecute(string endpoint, HttpMethod method, object param = null!)
+        protected string InternalExecute(string endpoint, HttpMethod method, object param = null!)
         {
-            TResponse response = default!;
+            string content = null!;
 
             try
             {
@@ -162,12 +163,10 @@ namespace DS.Foundation.WebApi.Client
                 var ticks = DateTime.UtcNow.Ticks;
                 var bagItemKey = $"{ticks}|{endpoint}";
                 this.context.BagContainer.Add(bagItemKey, httpResponse);
-                var context = httpResponse.Content.ReadAsStringAsync().Result;
-                response = JsonSerializer.Deserialize<TResponse>(context)!;
+                content = httpResponse.Content.ReadAsStringAsync().Result;
 
-                DoAfterDeserialization(response);
+                return content;
 
-                return response;
 
                 //          
 
@@ -262,12 +261,12 @@ namespace DS.Foundation.WebApi.Client
             catch (Exception ex)
             {
                 //    var exMsg = string.Format("{0}: request error", this.context.ApiName);
-                //    var error = new WebApiErrorMessage(LAYER, ex, endpoint);
+                var error = new WebApiErrorMessage("RestApi", ex, endpoint);
                 //    error.Message = exMsg;
-                //    context.WebApiMessages.Add(error);
-                //    this.LogError(exMsg, ex);
+                context.WebApiMessages.Add(error);
+                //this.LogError(exMsg, ex);
                 //    throw;
-                return response;
+                return content;
             }
         }
 

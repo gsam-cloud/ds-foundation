@@ -38,8 +38,8 @@ namespace DS.Foundation.Test
         public class PipelineDto 
         {
             public int Id { get; set; }
-            public string Code { get; set; }
-            public string Nombre { get; set; }
+            public string Code { get; set; } = "";
+            public string Nombre { get; set; } = "";
         };
         [Fact]
         public void CrmTest()
