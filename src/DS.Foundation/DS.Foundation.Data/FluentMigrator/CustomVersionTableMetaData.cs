@@ -12,8 +12,7 @@ namespace DS.Foundation.Data.FluentMigrator
 
         public virtual string ColumnName => "version";
 
-        public virtual string UniqueIndexName => "uq_version";
-
+        public virtual string UniqueIndexName => "uq_version_number";
         public virtual string AppliedOnColumnName => "applied_on";
 
         public virtual string DescriptionColumnName => "description";
