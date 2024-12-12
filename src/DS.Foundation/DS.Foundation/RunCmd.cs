@@ -13,8 +13,8 @@ namespace DS.Foundation
     /// </summary>
     public class RunCmd : IDisposable
     {
-        private ProcessStartInfo info;
-        private Process process;
+        private ProcessStartInfo info = null;
+        private Process process = null;
         private string output;
 
 
