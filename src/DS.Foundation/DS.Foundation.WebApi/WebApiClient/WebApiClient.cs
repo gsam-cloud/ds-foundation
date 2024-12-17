@@ -85,7 +85,7 @@ namespace DS.Foundation.WebApi.Client
             }
         }
 
-        public TResponse Execute(string endpoint, string method = "POST", object body = null!)
+        public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
             if (!this.context.SupportedHttpMethods.Contains(method)) {
                 throw new ArgumentException(
@@ -108,7 +108,7 @@ namespace DS.Foundation.WebApi.Client
         }
 
 
-        protected string InternalExecute(string endpoint, HttpMethod method, object param = null!)
+        protected string InternalExecute(string endpoint, HttpMethod method, object param = null!, string content_type = "application/json")
         {
             string content = null!;
 
@@ -149,7 +149,7 @@ namespace DS.Foundation.WebApi.Client
                 if (param != null)
                 {
                     var json = JsonSerializer.Serialize(param);
-                    httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+                    httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
                 }
 
 

@@ -4,8 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>8.1.9</AssemblyVersion>
-    <FileVersion>8.1.9</FileVersion>
+    <AssemblyVersion>8.1.10</AssemblyVersion>
+    <FileVersion>8.1.10</FileVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
