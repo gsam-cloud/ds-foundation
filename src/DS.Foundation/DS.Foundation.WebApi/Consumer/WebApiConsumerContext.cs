@@ -1,5 +1,6 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Log;
+using DS.Foundation.WebApi.Logging.Loggers;
 using DS.Foundation.WebApi.Security;
 
 namespace DS.Foundation.WebApi.Consumer
@@ -62,7 +63,7 @@ namespace DS.Foundation.WebApi.Consumer
         /// <summary>
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos
         /// </summary>
-        public WebApiLogger Logger { get; set; } = null!;
+        public IWebApiLogger Logger { get; set; } = new NopWebApiLogger();
 
         /// <summary>
         /// Especifica el nivel de log a partir del cual loggea información
