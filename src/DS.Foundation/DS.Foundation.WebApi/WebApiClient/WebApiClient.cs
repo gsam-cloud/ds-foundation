@@ -148,8 +148,7 @@ namespace DS.Foundation.WebApi.Client
 
                 if (param != null)
                 {
-                    var json = JsonSerializer.Serialize(param);
-                    httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
+                    SetContent(httpRequest, param, content_type);
                 }
 
 
@@ -270,5 +269,10 @@ namespace DS.Foundation.WebApi.Client
             }
         }
 
+        protected virtual void SetContent(HttpRequestMessage httpRequest, object param, string content_type)
+        {
+            var json = JsonSerializer.Serialize(param);
+            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
+        }
     }
 }
