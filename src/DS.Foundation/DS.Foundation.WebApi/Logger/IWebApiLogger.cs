@@ -1,6 +1,6 @@
-﻿using DS.Foundation.WebApi.Log;
+﻿using DS.Foundation.WebApi.Logging;
 
-namespace DS.Foundation.WebApi.Logging.Loggers
+namespace DS.Foundation.WebApi.Logger
 {
     public interface IWebApiLogger
     {

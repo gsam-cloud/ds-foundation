@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.WebApi.Log
+namespace DS.Foundation.WebApi.Logging
 {
     public class WebApiLogEvent
     {
-
+        public DateTime Timestamp { get; set; } = DateTime.UtcNow;
         public int CurrentLogLevel { get; set; }
 
         //atributos que se registran en nivel 1

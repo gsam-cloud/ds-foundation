@@ -1,6 +1,6 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Log;
-using DS.Foundation.WebApi.Logging.Loggers;
+using DS.Foundation.WebApi.Logger;
 using DS.Foundation.WebApi.Security;
 
 namespace DS.Foundation.WebApi.Consumer

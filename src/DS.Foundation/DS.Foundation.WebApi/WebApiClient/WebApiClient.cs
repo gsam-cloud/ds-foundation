@@ -1,5 +1,6 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Log;
+using DS.Foundation.WebApi.Logging;
 using DS.Foundation.WebApi.Security;
 using Newtonsoft.Json.Linq;
 using System;
@@ -85,6 +86,12 @@ namespace DS.Foundation.WebApi.Client
             }
         }
 
+        protected virtual void SetContent(HttpRequestMessage httpRequest, object param, string content_type)
+        {
+            var json = JsonSerializer.Serialize(param);
+            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
+        }
+
         public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
             if (!this.context.SupportedHttpMethods.Contains(method)) {
@@ -111,6 +118,7 @@ namespace DS.Foundation.WebApi.Client
         protected string InternalExecute(string endpoint, HttpMethod method, object param = null!, string content_type = "application/json")
         {
             string content = null!;
+            var evento = new WebApiLogEvent();
 
             try
             {
@@ -119,7 +127,6 @@ namespace DS.Foundation.WebApi.Client
                 //var request = new RestRequest(endpoint, method
                 var client = new HttpClient();
                 var endpointFullname = this.context.BaseUrl + endpoint;
-
                 var httpRequest = new HttpRequestMessage(method, endpointFullname);
 
                 //si tengo los datos de autorizacion los uso en el request actual
@@ -151,10 +158,17 @@ namespace DS.Foundation.WebApi.Client
                     SetContent(httpRequest, param, content_type);
                 }
 
-
                 DoBeforeExecute(httpRequest);
 
                 //TODO: Metrics
+
+                //Loading event data
+                evento.Url = this.context.BaseUrl;
+                evento.Extremo = endpoint;
+                evento.HttpRequestMethod = method.ToString();
+                evento.HttpRequestHeader = httpRequest.Headers.ToString();
+                evento.HttpRequestBody = httpRequest.Content?.ToString()!;
+
                 var httpResponse = client.Send(httpRequest);
 
                 DoAfterExecute(httpResponse);
@@ -163,6 +177,12 @@ namespace DS.Foundation.WebApi.Client
                 var bagItemKey = $"{ticks}|{endpoint}";
                 this.context.BagContainer.Add(bagItemKey, httpResponse);
                 content = httpResponse.Content.ReadAsStringAsync().Result;
+                
+                evento.HttpResponseHeader = httpResponse.Headers.ToString();
+                evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
+                evento.HttpResponseStatusDescription = httpResponse.StatusCode.ToString();
+                evento.HttpResponseBody = content;
+                this.context.Logger.Information(evento);
 
                 return content;
 
@@ -259,20 +279,10 @@ namespace DS.Foundation.WebApi.Client
             }
             catch (Exception ex)
             {
-                //    var exMsg = string.Format("{0}: request error", this.context.ApiName);
-                var error = new WebApiErrorMessage("RestApi", ex, endpoint);
-                //    error.Message = exMsg;
-                context.WebApiMessages.Add(error);
-                //this.LogError(exMsg, ex);
-                //    throw;
+                this.context.Logger.Error(evento, ex);
                 return content;
             }
         }
 
-        protected virtual void SetContent(HttpRequestMessage httpRequest, object param, string content_type)
-        {
-            var json = JsonSerializer.Serialize(param);
-            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
-        }
     }
 }
