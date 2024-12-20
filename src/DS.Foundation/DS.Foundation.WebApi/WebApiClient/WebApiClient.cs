@@ -18,7 +18,7 @@ namespace DS.Foundation.WebApi.Client
 {
     public class WebApiClient<TResponse>
     {
-        private readonly WebApiClientContext context;
+        protected readonly WebApiClientContext context;
         public WebApiClient(WebApiClientContext context)
         {
             this.context = context;
