@@ -1,4 +1,5 @@
 using DS.Foundation.Extensions;
+using DS.Foundation.WebApi.Authorizer;
 using DS.Foundation.WebApi.Client;
 using DS.Foundation.WebApi.Surface.Contracts;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,7 @@ namespace DS.Foundation.Test
             var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext();
             ctx.ApiName = "sigma";
             ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
+            ctx.Authorization = new WebApi.Security.WebApiAuthorization();
             ctx.Authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
 
             var client = new WebApi.Consumer.WebApiConsumer(ctx);
@@ -52,6 +54,7 @@ namespace DS.Foundation.Test
             ctx.Authentication = new WebApi.Security.WebApiAuthentication();
             ctx.Authentication.Username = "admin@email.com";
             ctx.Authentication.Password = "StartMeUp#2024";
+            ctx.Authorizer = new WebApiSimpleAuthorizer(ctx);
             var client = new WebApiClient<ResponseContract<List<PipelineDto>>>(ctx);
             var response = client.Execute("/api/pipeline/search", "POST", new { Text = "" });
             var productos = response.Data;

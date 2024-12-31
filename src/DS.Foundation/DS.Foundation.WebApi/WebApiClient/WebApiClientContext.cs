@@ -1,5 +1,6 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Consumer;
+using DS.Foundation.WebApi.Http;
 using DS.Foundation.WebApi.Log;
 using System;
 using System.Collections;
@@ -17,7 +18,7 @@ namespace DS.Foundation.WebApi.Client
         //public string Usuario { get; set; } = "";
         //public Dictionary<string, List<WebApiInformation>> WebApiInformationDic { get; set; } = new Dictionary<string, List<WebApiInformation>>();
 
-        public HttpClient Client { get; set; } = new HttpClient();
+        public IHttpClient Client { get; set; } = new SmartHttpClient();
 
         public WebApiClientContext()
         {
@@ -28,13 +29,19 @@ namespace DS.Foundation.WebApi.Client
         {
             var clone = new WebApiClientContext
             {
-                //Usuario = this.Usuario,
+                Client = this.Client,
                 BaseUrl = this.BaseUrl,
                 Authentication = this.Authentication,
                 Authorization = this.Authorization,
+                Authorizer = this.Authorizer,
                 Logger = this.Logger,
                 LogLevel = this.LogLevel,
-                ClientTimeOutInTicks = this.ClientTimeOutInTicks
+                ClientTimeOutInTicks = this.ClientTimeOutInTicks,
+                ApiName = this.ApiName, 
+                BagContainer = this.BagContainer,
+                SecurityBaseUrl = this.SecurityBaseUrl,
+                WebApiMessages = this.WebApiMessages,
+                WebApiStatistics = this.WebApiStatistics,               
             };
 
             return clone;

@@ -124,7 +124,7 @@ namespace DS.Foundation.WebApi.Client
                 //var client = new RestClient(this.context.BaseUrl);
                 //client.Timeout = context.ClientTimeOut * 1000;
                 //var request = new RestRequest(endpoint, method
-                var client = new HttpClient();
+                var client = this.context.Client;
                 var endpointFullname = this.context.BaseUrl + endpoint;
                 var httpRequest = new HttpRequestMessage(method, endpointFullname);
 

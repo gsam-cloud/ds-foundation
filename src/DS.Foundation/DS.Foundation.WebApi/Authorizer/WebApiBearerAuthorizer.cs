@@ -11,20 +11,21 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Authorizer
 {
-    public class SignInDto
-    {
-        public string Username { get; set; } = "";
-        public string Password { get; set; } = "";
-    }
     public class WebApiBearerAuthorizer : IWebApiAuthorizer
     {
         private WebApiClient<ResponseContract<WebApiAuthData>> client { get; set; }
-        private WebApiClientContext context { get; set; }
+        //private WebApiClientContext context { get; set; }
         private string endpoint { get; set; }
         public WebApiBearerAuthorizer(WebApiClientContext context, string endpoint = "/api/identity/sign-in")
         {
-            this.context = context;
-            this.client = new WebApiClient<ResponseContract<WebApiAuthData>>(context);
+            var newContext = context.Clone();
+
+            //clean authentication and authorization because will use an anonymous endpoint
+            newContext.Authentication = null!;
+            newContext.Authorization = null!;
+            newContext.BaseUrl = context.SecurityBaseUrl; //very important !!!
+
+            this.client = new WebApiClient<ResponseContract<WebApiAuthData>>(newContext);
             this.endpoint = endpoint;
         }
 
