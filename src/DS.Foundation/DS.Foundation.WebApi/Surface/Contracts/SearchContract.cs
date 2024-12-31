@@ -57,7 +57,7 @@ namespace DS.Foundation.WebApi.Surface.Contracts
         /// <summary>
         /// Nombre del atributo, campo o columna que contiene el valor
         /// </summary>
-        public string Field { get; set; }
+        public string Field { get; set; } = "";
 
         /// <summary>
         /// operator to be applied, could be
@@ -68,15 +68,15 @@ namespace DS.Foundation.WebApi.Surface.Contracts
         /// =< : igual o menor
         /// 
         /// </summary>
-        public string Operator { get; set; }
+        public string Operator { get; set; } = "";
 
 
         /// <summary>
         /// any value in their string representation
         /// </summary>
-        public string Value { get; set; }
+        public string Value { get; set; } = "";
 
-        public string Type { get; set; }
+        public string Type { get; set; } = "";
 
         /// <summary>
         /// Distinguir minusculas y mayusculas, por defecto no.

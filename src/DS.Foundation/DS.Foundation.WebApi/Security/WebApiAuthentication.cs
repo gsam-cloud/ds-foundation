@@ -12,8 +12,8 @@ namespace DS.Foundation.WebApi.Security
     /// </summary>
     public class WebApiAuthentication
     {
-        public string Username { get; set; }
+        public string Username { get; set; } = "";
 
-        public string Password { get; set; }
+        public string Password { get; set; } = "";
     }
 }

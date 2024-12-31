@@ -8,7 +8,7 @@ namespace DS.Foundation.Data.ORM
 {
     public abstract class AgnosticEntity<T>
     {
-        public virtual T Id { get; set; } = default(T);
+        public virtual T Id { get; set; } = default!;
 
         public override bool Equals(object obj)
         {
