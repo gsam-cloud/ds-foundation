@@ -25,6 +25,7 @@ namespace DS.Foundation
             info.UseShellExecute = false;
             info.RedirectStandardInput = true;
             info.RedirectStandardOutput = true;
+            info.RedirectStandardError = true;
             info.CreateNoWindow = true;
         }
 
