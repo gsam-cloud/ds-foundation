@@ -1,68 +1,65 @@
 ﻿
 using DS.Foundation.WebApi.Auth;
+using System.Net.Mime;
+using System.Text.Json;
+using System.Threading;
 
 namespace DS.Foundation.WebApi.Consumer
 {
     /// <summary>
-    /// WebApiConsumer es una clase especializada en consumir endpoints utilizando la clase HttpClient de .Net
-    /// No utiliza ninguna libreria (en contraposición con WebApiClient que usa RestSharp)
-    /// No realiza deserialización de los datos recibidos, en caso de ser necesario se deberá implementar en una subclase.
-    /// 
-    /// TODO: que un solo objeto httpclient mantenga abierta la conexión a en endpoint (https enhancement) para ser utilizado en varias interacciónes de datos
-    /// 
+    /// WebApiConsumer es una clase especializada en consumir endpoints utilizando la interfaz IHttpClient
     /// </summary>
+    /// <remarks>
+    /// No realiza serializacion de los datos a enviar, en caso de ser necesario se deberá implementar en una subclase.
+    /// No realiza deserialización de los datos recibidos, en caso de ser necesario se deberá implementar en una subclase.
+    /// </remarks>
     /// <see cref="https://learn.microsoft.com/es-es/dotnet/fundamentals/runtime-libraries/system-net-http-httpclient"/>
     public class WebApiConsumer
     {
         protected WebApiConsumerContext context;
-        protected IWebApiAuthorizer authorizer;
 
         public WebApiConsumer(WebApiConsumerContext context)
         {
             this.context = context;
-            this.authorizer = new WebApiNopAuthorizer();
         }
 
-        public WebApiConsumer(WebApiConsumerContext context, IWebApiAuthorizer authorizer)
+        public SendRecord Send(WebApiRequest request)
         {
-            this.context = context;
-            this.authorizer = authorizer;
+            return this.SendAsync(request, new CancellationToken()).Result;
         }
 
-        public System.Net.HttpStatusCode Execute(string segment, string method)
+        public async Task<SendRecord> SendAsync(
+            WebApiRequest request,
+            CancellationToken cancellation)
         {
-            var response = this.InternalExecute(segment, method);
-            return response.StatusCode;
-        }
+            var httpRequest = new HttpRequestMessage(
+                new HttpMethod(request.Method),
+                string.Format("{0}{1}", this.context.BaseUrl, request.Segment));
 
-        protected HttpResponseMessage InternalExecute(
-            string segment, 
-            string method, 
-            string body = null!, 
-            string mediaType = "application/json")
-        {
-            var client = new HttpClient();
-            var request = new HttpRequestMessage(
-                new HttpMethod(method),
-                string.Format("{0}{1}", this.context.BaseUrl, segment));
-
-            if (!string.IsNullOrEmpty(body))
+            if (request.Data != null)
             {
-                var content = new StringContent(body, null, mediaType);
-                request.Content = content;
+                SetContent(httpRequest, request.Data, request.MediaType);
             }
-            
-            var response = client.Send(request);
 
-            //seguiente hipotetico paso: deserializar la respuesta con JsonSerializer.Deserialize()
-            //evento before
-            //do
-            //event after
+            var httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation);
 
+            var id = this.context.GetNextSendId();
+            var record = new SendRecord() { Key = $"SR-{id}" };
+            record.HttRequest = httpRequest;
+            record.HttpResponse = httpResponse;
 
-            this.context.BagContainer.Add(segment, response);
+            if (this.context.KeepSendRecords)
+            {
+                this.context.BagContainer.Add(record.Key, record);
+            }
 
-            return response;
+            return record;
+        }
+
+        protected virtual void SetContent(HttpRequestMessage httpRequest, object data, string mediaType)
+        {
+            var json = JsonSerializer.Serialize(data);
+            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, mediaType);
         }
     }
 }

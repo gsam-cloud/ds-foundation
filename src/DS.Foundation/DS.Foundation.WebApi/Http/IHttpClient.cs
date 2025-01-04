@@ -9,6 +9,7 @@ namespace DS.Foundation.WebApi.Http
     public interface IHttpClient
     {
         public HttpResponseMessage Send(HttpRequestMessage request);
+        public Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken);
         public TimeSpan Timeout { get; set; }
     }
 }

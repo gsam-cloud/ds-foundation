@@ -9,5 +9,10 @@ namespace DS.Foundation.WebApi.Http
     public class SmartHttpClient : HttpClient, IHttpClient
     {
         public SmartHttpClient() { }
+
+        public override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            return base.SendAsync(request, cancellationToken);
+        }
     }
 }

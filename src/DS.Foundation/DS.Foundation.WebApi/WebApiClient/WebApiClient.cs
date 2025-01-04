@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Consumer;
 using DS.Foundation.WebApi.Log;
 using DS.Foundation.WebApi.Logging;
 using DS.Foundation.WebApi.Security;
@@ -15,16 +16,17 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DS.Foundation.WebApi.Client
 {
-    public class WebApiClient<TResponse>
+    public class WebApiClient<TResponse> : WebApiConsumer<TResponse>
     {
-        protected readonly WebApiClientContext context;
-        public WebApiClient(WebApiClientContext context)
+        public WebApiClient(WebApiClientContext context) : base(context)
         {
-            this.context = context;
-
             DoInitialization();
         }
 
+        protected WebApiClientContext GetContext()
+        {
+            return (WebApiClientContext)this.context;
+        }
 
         /// <summary>
         /// Se ejecuta al inicializar el webapi client despues del constructor y antes del execute
@@ -85,21 +87,13 @@ namespace DS.Foundation.WebApi.Client
             }
         }
 
-        protected virtual void SetContent(HttpRequestMessage httpRequest, object param, string content_type)
-        {
-            var json = JsonSerializer.Serialize(param);
-            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, content_type);
-        }
-
         public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
-            if (!this.context.SupportedHttpMethods.Contains(method)) {
-                throw new ArgumentException(
-                    $"HTTP request method '{method}' is not supported."
-                    + "\nTo implement a custom HTTP method, use context.SupportedHttpMethods.Add()"
-                );
-            }
+            return Send(endpoint, method, body);
+        }
 
+        public override TResponse Send(string endpoint, string method = "GET", object body = null)
+        {
             HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
 
             var content = InternalExecute(endpoint, httpMethod, body);
@@ -118,6 +112,7 @@ namespace DS.Foundation.WebApi.Client
         {
             string content = null!;
             var evento = new WebApiLogEvent();
+            var context = GetContext();
 
             try
             {
@@ -136,17 +131,17 @@ namespace DS.Foundation.WebApi.Client
                 else
                 {
                     //si tengo los datos de autenticacion, entonces genero los de authorizacion
-                    if (this.context.Authentication != null)
+                    if (context.Authentication != null)
                     {
-                        var authData = this.context.Authorizer.Authorize(
-                            this.context.Authentication.Username, 
-                            this.context.Authentication.Password);
+                        var authData = context.Authorizer.Authorize(
+                            context.Authentication.Username,
+                            context.Authentication.Password);
 
-                        this.context.Authorization = new Security.WebApiAuthorization();
-                        this.context.Authorization.Key = "Authentication";
-                        this.context.Authorization.Type = "Bearer";
-                        this.context.Authorization.AccessToken = authData.AccessToken;
-                        this.context.Authorization.RefreshToken = authData.RefreshToken;
+                        context.Authorization = new Security.WebApiAuthorization();
+                        context.Authorization.Key = "Authentication";
+                        context.Authorization.Type = "Bearer";
+                        context.Authorization.AccessToken = authData.AccessToken;
+                        context.Authorization.RefreshToken = authData.RefreshToken;
 
                         FillAuthorization(httpRequest);
                     }
@@ -176,7 +171,7 @@ namespace DS.Foundation.WebApi.Client
                 var bagItemKey = $"{ticks}|{endpoint}";
                 this.context.BagContainer.Add(bagItemKey, httpResponse);
                 content = httpResponse.Content.ReadAsStringAsync().Result;
-                
+
                 evento.HttpResponseHeader = httpResponse.Headers.ToString();
                 evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
                 evento.HttpResponseStatusDescription = httpResponse.StatusCode.ToString();
