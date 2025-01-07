@@ -75,18 +75,6 @@ namespace DS.Foundation.WebApi.Client
             return data;
         }
 
-        protected virtual void FillAuthorization(HttpRequestMessage request)
-        {
-            if (this.context.Authorization.Type.ToUpperInvariant() == "BEARER")
-            {
-                request.Headers.Add("Authorization", "Bearer " + this.context.Authorization.AccessToken);
-            }
-            else
-            {
-                request.Headers.Add(this.context.Authorization.Key, this.context.Authorization.AccessToken);
-            }
-        }
-
         public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
             return Send(endpoint, method, body);

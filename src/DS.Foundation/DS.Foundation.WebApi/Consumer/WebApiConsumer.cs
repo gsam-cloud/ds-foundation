@@ -36,6 +36,11 @@ namespace DS.Foundation.WebApi.Consumer
                 new HttpMethod(request.Method),
                 string.Format("{0}{1}", this.context.BaseUrl, request.Segment));
 
+            if (this.context.Authorization != null)
+            {
+                FillAuthorization(httpRequest);
+            }
+
             if (request.Data != null)
             {
                 SetContent(httpRequest, request.Data, request.MediaType);
@@ -56,6 +61,17 @@ namespace DS.Foundation.WebApi.Consumer
             return record;
         }
 
+        protected virtual void FillAuthorization(HttpRequestMessage request)
+        {
+            if (this.context.Authorization.Type.ToUpperInvariant() == "BEARER")
+            {
+                request.Headers.Add("Authorization", "Bearer " + this.context.Authorization.AccessToken);
+            }
+            else
+            {
+                request.Headers.Add(this.context.Authorization.Key, this.context.Authorization.AccessToken);
+            }
+        }
         protected virtual void SetContent(HttpRequestMessage httpRequest, object data, string mediaType)
         {
             var json = JsonSerializer.Serialize(data);
