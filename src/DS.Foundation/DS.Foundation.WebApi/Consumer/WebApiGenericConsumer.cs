@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DS.Foundation.WebApi.Surface.Contracts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,12 +19,45 @@ namespace DS.Foundation.WebApi.Consumer
 
         }
 
-        public virtual T Send(string endpoint, string method = "GET", object body = null!)
+        public virtual T SendAsJson(string endpoint, string method = "GET", object body = null!)
         {
-            var record = base.Send(new WebApiRequest(endpoint, method, body));
+            return this.SendAsJson(new WebApiRequest(endpoint, method, body));
+        }
+
+        public virtual T SendAsJson(WebApiRequest webApiRequest)
+        {
+            var record = base.Send(webApiRequest);
             var content = record.HttpResponse.Content.ReadAsStringAsync().Result;
             var response = JsonSerializer.Deserialize<T>(content)!;
             return response;
         }
+
+        /// <summary>
+        /// Llamada asincronica que devuelve una respuesta de tipo T deserealizada a partir del json contenido en la respuesta http
+        /// </summary>
+        /// <param name="webApiRequest"></param>
+        /// <param name="cancellation"></param>
+        /// <returns></returns>
+        public virtual async Task<T> SendAsJsonAsync(
+            WebApiRequest webApiRequest,
+            CancellationToken cancellation)
+        {
+            var sendRecord = await this.SendAsync(webApiRequest, cancellation);
+            var content = await sendRecord.HttpResponse.Content.ReadAsStringAsync()!;
+            var result = JsonSerializer.Deserialize<T>(content)!;
+            return result;
+        }
+
+        [Obsolete("Nació obsoleto para ser ejemplo de uso de la clase WebApiRequest. No usar porque no permite pasar el cancelationToken")]
+        public virtual async Task<T> SendAsJsonAsync(
+            string endpoint,
+            string method = "GET",
+            object body = null!)
+        {
+            return await this.SendAsJsonAsync(new WebApiRequest(endpoint, method, body), new CancellationToken());
+        }
+
+
+
     }
 }

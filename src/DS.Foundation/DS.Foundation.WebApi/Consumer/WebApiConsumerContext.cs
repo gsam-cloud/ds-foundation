@@ -7,7 +7,7 @@ using System.Threading;
 
 namespace DS.Foundation.WebApi.Consumer
 {
-    public class WebApiConsumerContext : WebApiContext
+    public class WebApiConsumerContext
     {
         private SpinLock _spinlock = new SpinLock();
         private long _id = 0;

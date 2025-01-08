@@ -17,10 +17,11 @@ namespace DS.Foundation.Test
             ctx.ApiName = "sigma";
             ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
             ctx.Authorization = new WebApi.Security.WebApiAuthorization();
+            ctx.Authorization.Key = "X-Auth-Token";
             ctx.Authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
 
-            var client = new WebApi.Consumer.WebApiConsumer(ctx);
-            var empresas = client.Send(new WebApi.Consumer.WebApiRequest("api/v10/ExportEmpresas", "GET"));
+            var client = new WebApi.Consumer.WebApiConsumer<List<object>>(ctx);
+            var empresas = client.SendAsJson(new WebApi.Consumer.WebApiRequest("api/v10/ExportEmpresas", "GET"));
         }
 
 

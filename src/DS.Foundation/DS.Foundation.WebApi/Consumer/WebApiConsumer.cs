@@ -27,7 +27,6 @@ namespace DS.Foundation.WebApi.Consumer
         {
             return this.SendAsync(request, new CancellationToken()).Result;
         }
-
         public async Task<SendRecord> SendAsync(
             WebApiRequest request,
             CancellationToken cancellation)

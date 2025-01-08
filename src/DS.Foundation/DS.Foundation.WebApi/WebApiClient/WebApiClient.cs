@@ -77,10 +77,10 @@ namespace DS.Foundation.WebApi.Client
 
         public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
         {
-            return Send(endpoint, method, body);
+            return SendAsJson(endpoint, method, body);
         }
 
-        public override TResponse Send(string endpoint, string method = "GET", object body = null)
+        public override TResponse SendAsJson(string endpoint, string method = "GET", object body = null!)
         {
             HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
 
