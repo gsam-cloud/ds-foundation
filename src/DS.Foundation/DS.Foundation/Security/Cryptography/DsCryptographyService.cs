@@ -1,5 +1,5 @@
 ﻿using DS.Foundation.Configuration.Options;
-using DS.Foundation.Extensions;
+using DS.Foundation.Services.Extensions;
 using Effortless.Net.Encryption;
 using Microsoft.Extensions.Configuration;
 

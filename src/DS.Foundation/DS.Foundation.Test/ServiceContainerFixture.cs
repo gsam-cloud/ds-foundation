@@ -1,4 +1,5 @@
-﻿using DS.Foundation.Extensions;
+﻿using DS.Foundation.Services;
+using DS.Foundation.Services.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -24,7 +25,7 @@ namespace DS.Foundation.Test
             services.AddSingleton<IConfiguration>(configuration);
             services.AddFoundationServices(new IServiceRepository[]
             {
-                new DS.Foundation.ServiceRepository(),
+                new DS.Foundation.Services.ServiceRepository(),
                 new DS.Foundation.Authentication.ServiceRepository()
             });
 

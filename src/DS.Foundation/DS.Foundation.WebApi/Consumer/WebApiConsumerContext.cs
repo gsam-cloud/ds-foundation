@@ -53,6 +53,11 @@ namespace DS.Foundation.WebApi.Consumer
         public WebApiAuthorization Authorization { get; set; } = null!;
 
         /// <summary>
+        /// WebApiAuthorizer que sabe cómo interpretar los datos de Autenticación para generar los datos de Autorización.
+        /// </summary>
+        public IWebApiAuthorizer Authorizer { get; set; } = null!;
+
+        /// <summary>
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos
         /// </summary>
         public IWebApiLogger Logger { get; set; } = new NopWebApiLogger();

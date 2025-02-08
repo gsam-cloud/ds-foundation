@@ -34,10 +34,6 @@ namespace DS.Foundation.WebApi.Client
         /// </summary>
         public WebApiAuthentication Authentication { get; set; } = null!;
 
-        /// <summary>
-        /// WebApiAuthorizer que sabe cómo interpretar los datos de Autenticación para generar los datos de Autorización.
-        /// </summary>
-        public IWebApiAuthorizer Authorizer { get; set; } = null!;
 
         /// <summary>
         /// Almacena estadisticas de ejecución de las llamadas a los endpoints.

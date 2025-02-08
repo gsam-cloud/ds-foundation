@@ -1,4 +1,5 @@
-using DS.Foundation.Extensions;
+using DS.Foundation.Services;
+using DS.Foundation.Services.Extensions;
 using DS.Foundation.WebApi.Authorizer;
 using DS.Foundation.WebApi.Client;
 using DS.Foundation.WebApi.Surface.Contracts;
@@ -32,7 +33,7 @@ namespace DS.Foundation.Test
 
             serviceCollection.AddFoundationServices(new IServiceRepository[]
             {
-                new DS.Foundation.ServiceRepository(),
+                new DS.Foundation.Services.ServiceRepository(),
                 new DS.Foundation.Authentication.ServiceRepository()
             });
         }

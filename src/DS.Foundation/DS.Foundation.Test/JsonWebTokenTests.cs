@@ -1,5 +1,6 @@
 using DS.Foundation.Authentication.Services;
-using DS.Foundation.Extensions;
+using DS.Foundation.Services;
+using DS.Foundation.Services.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -39,7 +40,7 @@ namespace DS.Foundation.Test
 
             serviceCollection.AddFoundationServices(new IServiceRepository[]
             {
-                new DS.Foundation.ServiceRepository(),
+                new DS.Foundation.Services.ServiceRepository(),
                 new DS.Foundation.Authentication.ServiceRepository()
             });
         }

@@ -1,4 +1,4 @@
-﻿using DS.Foundation.Extensions;
+﻿using DS.Foundation.Services.Extensions;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
