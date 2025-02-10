@@ -48,11 +48,6 @@ namespace DS.Foundation.WebApi.Consumer
         public string BaseUrl { get; set; } = "";
 
         /// <summary>
-        /// Especifica el metodo de autorización contra el microservicio
-        /// </summary>
-        public WebApiAuthorization Authorization { get; set; } = null!;
-
-        /// <summary>
         /// WebApiAuthorizer que sabe cómo interpretar los datos de Autenticación para generar los datos de Autorización.
         /// </summary>
         public IWebApiAuthorizer Authorizer { get; set; } = null!;

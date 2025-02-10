@@ -1,5 +1,6 @@
 ﻿
 using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Security;
 using System.Net.Mime;
 using System.Text.Json;
 using System.Threading;
@@ -35,8 +36,25 @@ namespace DS.Foundation.WebApi.Consumer
                 new HttpMethod(request.Method),
                 string.Format("{0}{1}", this.context.BaseUrl, request.Segment));
 
-            if (this.context.Authorization != null)
+            if (this.context.BagContainer.ContainsKey("Authorization"))
             {
+                FillAuthorization(httpRequest);
+            }
+            else if (this.context.BagContainer.ContainsKey("Authentication"))
+            {
+                //1. una autenticacion
+                var authentication = (WebApiAuthentication)this.context.BagContainer["Authentication"];
+                //2. genera datos que sirven
+                var authData = context.Authorizer.Authorize(authentication.Username, authentication.Password);
+                //3. para una autorizacion
+                var authorization = new WebApiAuthorization();
+                //4. este es el punto de mayor confusion, el headerkey para la autorizacion se llama autenticacion.
+                authorization.Key = "Authentication"; 
+                authorization.Type = "Bearer";
+                authorization.AccessToken = authData.AccessToken;
+                authorization.RefreshToken = authData.RefreshToken;
+                this.context.BagContainer["Authorization"] = authorization;
+
                 FillAuthorization(httpRequest);
             }
 
@@ -62,13 +80,15 @@ namespace DS.Foundation.WebApi.Consumer
 
         protected virtual void FillAuthorization(HttpRequestMessage request)
         {
-            if (this.context.Authorization.Type.ToUpperInvariant() == "BEARER")
+            var authorization = (WebApiAuthorization)this.context.BagContainer["Authorization"];
+
+            if (authorization.Type.ToUpperInvariant() == "BEARER")
             {
-                request.Headers.Add("Authorization", "Bearer " + this.context.Authorization.AccessToken);
+                request.Headers.Add(authorization.Key, "Bearer " + authorization.AccessToken);
             }
             else
             {
-                request.Headers.Add(this.context.Authorization.Key, this.context.Authorization.AccessToken);
+                request.Headers.Add(authorization.Key, authorization.AccessToken);
             }
         }
         protected virtual void SetContent(HttpRequestMessage httpRequest, object data, string mediaType)

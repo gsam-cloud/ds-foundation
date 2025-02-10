@@ -15,11 +15,13 @@ namespace DS.Foundation.Test
         {
 
             var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext();
-            ctx.ApiName = "sigma";
+            ctx.ApiCode = "SIG";
             ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
-            ctx.Authorization = new WebApi.Security.WebApiAuthorization();
-            ctx.Authorization.Key = "X-Auth-Token";
-            ctx.Authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
+
+            var authorization = new WebApi.Security.WebApiAuthorization();
+            authorization.Key = "X-Auth-Token";
+            authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
+            ctx.BagContainer.Add("Authorization", authorization);
 
             var client = new WebApi.Consumer.WebApiConsumer<List<object>>(ctx);
             var empresas = client.SendAsJson(new WebApi.Consumer.WebApiRequest("api/v10/ExportEmpresas", "GET"));
@@ -49,18 +51,21 @@ namespace DS.Foundation.Test
         public void CrmTest()
         {
             var ctx = new WebApiClientContext();
-            ctx.ApiName = "CRM";
-            ctx.ApiCode = "CRM";
+            ctx.ApiCode = "CRM-DATA";
             ctx.BaseUrl = "https://crm.api.server.hqs.com.ar";
-            //ctx.BaseUrl = "https://localhost:7249";
-            ctx.SecurityBaseUrl = "https://security.api.server.hqs.com.ar";
             ctx.Authentication = new WebApi.Security.WebApiAuthentication();
             ctx.Authentication.Username = "admin@email.com";
             ctx.Authentication.Password = "StartMeUp#2024";
-            ctx.Authorizer = new WebApiSimpleAuthorizer(ctx);
             ctx.KeepSendRecords = true;
+
+            var authContext = new WebApiClientContext();
+            authContext.ApiCode = "CRM-SEC";
+            authContext.BaseUrl = "https://security.api.server.hqs.com.ar";
+            authContext.KeepSendRecords = true;
+
+            ctx.Authorizer = new WebApiSimpleAuthorizer(authContext);
             var client = new WebApiClient<ResponseContract<List<PipelineDto>>>(ctx);
-            var response = client.Execute("/api/pipeline/search", "POST", new { Text = "" });
+            var response = client.Execute("/api/pipeline/search", "POST", new SearchContract() { Text = "" });
             var productos = response.Data;
         }
     }

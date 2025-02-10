@@ -95,6 +95,19 @@ namespace DS.Foundation.WebApi.Client
             return datosCurados;
         }
 
+        protected override void FillAuthorization(HttpRequestMessage request)
+        {
+            var context = this.GetContext();
+            if (context.Authorization.Type.ToUpperInvariant() == "BEARER")
+            {
+                request.Headers.Add("Authorization", "Bearer " + context.Authorization.AccessToken);
+            }
+            else
+            {
+                request.Headers.Add(context.Authorization.Key, context.Authorization.AccessToken);
+            }
+        }
+
 
         protected string InternalExecute(string endpoint, HttpMethod method, object param = null!, string content_type = "application/json")
         {
@@ -107,12 +120,12 @@ namespace DS.Foundation.WebApi.Client
                 //var client = new RestClient(this.context.BaseUrl);
                 //client.Timeout = context.ClientTimeOut * 1000;
                 //var request = new RestRequest(endpoint, method
-                var client = this.context.Client;
+                var client = context.Client;
                 var endpointFullname = this.context.BaseUrl + endpoint;
                 var httpRequest = new HttpRequestMessage(method, endpointFullname);
 
                 //si tengo los datos de autorizacion los uso en el request actual
-                if (this.context.Authorization != null)
+                if (context.Authorization != null)
                 {
                     FillAuthorization(httpRequest);
                 }

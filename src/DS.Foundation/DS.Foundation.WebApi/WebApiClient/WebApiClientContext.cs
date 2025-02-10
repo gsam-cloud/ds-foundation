@@ -25,14 +25,14 @@ namespace DS.Foundation.WebApi.Client
         public long ClientTimeOutInTicks { get; set; } = 30 * 10000000;
 
         /// <summary>
-        /// Url base del microservicio de seguridad
-        /// </summary>
-        public string SecurityBaseUrl { get; set; } = "";
-
-        /// <summary>
         /// Especifica el metodo de autenticación contra el microservico
         /// </summary>
         public WebApiAuthentication Authentication { get; set; } = null!;
+
+        /// <summary>
+        /// Especifica el metodo de autorización contra el microservicio
+        /// </summary>
+        public WebApiAuthorization Authorization { get; set; } = null!;
 
 
         /// <summary>
@@ -63,9 +63,7 @@ namespace DS.Foundation.WebApi.Client
                 LogLevel = this.LogLevel,
                 ClientTimeOutInTicks = this.ClientTimeOutInTicks,
                 ApiCode = this.ApiCode,
-                ApiName = this.ApiName, 
                 BagContainer = this.BagContainer,
-                SecurityBaseUrl = this.SecurityBaseUrl,
                 WebApiMessages = this.WebApiMessages,
                 WebApiStatistics = this.WebApiStatistics,               
             };
