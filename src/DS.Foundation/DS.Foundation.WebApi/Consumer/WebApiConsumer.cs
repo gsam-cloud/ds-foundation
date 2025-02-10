@@ -24,11 +24,11 @@ namespace DS.Foundation.WebApi.Consumer
             this.context = context;
         }
 
-        public SendRecord Send(WebApiRequest request)
+        public HttpResponseMessage Send(WebApiRequest request)
         {
             return this.SendAsync(request, new CancellationToken()).Result;
         }
-        public async Task<SendRecord> SendAsync(
+        public async Task<HttpResponseMessage> SendAsync(
             WebApiRequest request,
             CancellationToken cancellation)
         {
@@ -48,8 +48,7 @@ namespace DS.Foundation.WebApi.Consumer
                 var authData = context.Authorizer.Authorize(authentication.Username, authentication.Password);
                 //3. para una autorizacion
                 var authorization = new WebApiAuthorization();
-                //4. este es el punto de mayor confusion, el headerkey para la autorizacion se llama autenticacion.
-                authorization.Key = "Authentication"; 
+                authorization.Key = "Authorization"; 
                 authorization.Type = "Bearer";
                 authorization.AccessToken = authData.AccessToken;
                 authorization.RefreshToken = authData.RefreshToken;
@@ -65,17 +64,17 @@ namespace DS.Foundation.WebApi.Consumer
 
             var httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation);
 
-            var id = this.context.GetNextSendId();
-            var record = new SendRecord() { Key = $"SR-{id}" };
-            record.HttRequest = httpRequest;
-            record.HttpResponse = httpResponse;
-
             if (this.context.KeepSendRecords)
             {
+                var id = this.context.GetNextSendId();
+                var record = new SendRecord() { Key = $"SR-{id}" };
+                record.HttRequest = httpRequest;
+                record.HttpResponse = httpResponse;
+
                 this.context.BagContainer.Add(record.Key, record);
             }
 
-            return record;
+            return httpResponse;
         }
 
         protected virtual void FillAuthorization(HttpRequestMessage request)

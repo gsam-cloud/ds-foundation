@@ -17,6 +17,8 @@ namespace DS.Foundation.Test
             var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext();
             ctx.ApiCode = "SIG";
             ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
+            ctx.KeepDataRecords = true;
+            ctx.KeepSendRecords = true;
 
             var authorization = new WebApi.Security.WebApiAuthorization();
             authorization.Key = "X-Auth-Token";
@@ -57,11 +59,13 @@ namespace DS.Foundation.Test
             ctx.Authentication.Username = "admin@email.com";
             ctx.Authentication.Password = "StartMeUp#2024";
             ctx.KeepSendRecords = true;
+            ctx.KeepDataRecords = true;
 
             var authContext = new WebApiClientContext();
             authContext.ApiCode = "CRM-SEC";
             authContext.BaseUrl = "https://security.api.server.hqs.com.ar";
             authContext.KeepSendRecords = true;
+            authContext.KeepDataRecords = true;
 
             ctx.Authorizer = new WebApiSimpleAuthorizer(authContext);
             var client = new WebApiClient<ResponseContract<List<PipelineDto>>>(ctx);

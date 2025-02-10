@@ -69,5 +69,6 @@ namespace DS.Foundation.WebApi.Consumer
         public Dictionary<string, object> BagContainer { get; set; } = new Dictionary<string, object>();
 
         public bool KeepSendRecords { get; set; } = false;
+        public bool KeepDataRecords { get; set; } = false;
     }
 }

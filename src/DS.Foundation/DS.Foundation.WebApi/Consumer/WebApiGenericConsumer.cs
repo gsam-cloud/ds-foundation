@@ -16,7 +16,6 @@ namespace DS.Foundation.WebApi.Consumer
     {
         public WebApiConsumer(WebApiConsumerContext context) : base(context)
         {
-
         }
 
         public virtual T SendAsJson(string endpoint, string method = "GET", object body = null!)
@@ -26,9 +25,30 @@ namespace DS.Foundation.WebApi.Consumer
 
         public virtual T SendAsJson(WebApiRequest webApiRequest)
         {
-            var record = base.Send(webApiRequest);
-            var content = record.HttpResponse.Content.ReadAsStringAsync().Result;
+            var httpResponse = base.Send(webApiRequest);
+            var content = httpResponse.Content.ReadAsStringAsync().Result;
             var response = JsonSerializer.Deserialize<T>(content)!;
+
+            if (this.context.KeepDataRecords)
+            {
+                var id = this.context.GetNextSendId();
+                var dataRecord = new DataRecord() { Key = $"DT-{id}" };
+
+                var tt = typeof(T);
+                if (tt.IsGenericType)
+                {
+                    dataRecord.Type = tt.Name.Split('`')[0];
+                    dataRecord.GenericType = tt.GenericTypeArguments.Last().Name;
+                }
+                else
+                {
+                    dataRecord.Type = tt.Name;
+                }
+                dataRecord.Value = response;
+
+                this.context.BagContainer.Add(dataRecord.Key, dataRecord);
+            }
+
             return response;
         }
 
@@ -42,22 +62,10 @@ namespace DS.Foundation.WebApi.Consumer
             WebApiRequest webApiRequest,
             CancellationToken cancellation)
         {
-            var sendRecord = await this.SendAsync(webApiRequest, cancellation);
-            var content = await sendRecord.HttpResponse.Content.ReadAsStringAsync()!;
+            var httpResponse = await this.SendAsync(webApiRequest, cancellation);
+            var content = await httpResponse.Content.ReadAsStringAsync()!;
             var result = JsonSerializer.Deserialize<T>(content)!;
             return result;
         }
-
-        [Obsolete("Nació obsoleto para ser ejemplo de uso de la clase WebApiRequest. No usar porque no permite pasar el cancelationToken")]
-        public virtual async Task<T> SendAsJsonAsync(
-            string endpoint,
-            string method = "GET",
-            object body = null!)
-        {
-            return await this.SendAsJsonAsync(new WebApiRequest(endpoint, method, body), new CancellationToken());
-        }
-
-
-
     }
 }
