@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Configuration.Options
+namespace DS.Foundation.Configuration.Options.DataIntegration
 {
     public class DataStoreOptions
     {
@@ -25,6 +25,7 @@ namespace DS.Foundation.Configuration.Options
         FileSystem,
         SecureFtp,
         RestApi,
-        SoapWebService
+        SoapWebService,
+        DataLaneContext
     }
 }
