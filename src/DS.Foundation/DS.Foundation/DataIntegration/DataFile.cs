@@ -9,12 +9,29 @@ namespace DS.Foundation.DataIntegration
     public class DataFile
     {
         public string FileName { get; private set; }
-        public string ContentType { get; private set; } //mime-types: "text/html"
+        public string ContentType { get; private set; }
         public int ContentLength { get; private set; }
 
-        public string Content { get { return this.ToString(); } }
-
+        private string _content = null!;
+        public string Content
+        {
+            get
+            {
+                if (_content == null)
+                {
+                    using (var steam = new System.IO.MemoryStream())
+                    {
+                        this.DataStream.Seek(0, SeekOrigin.Begin);
+                        this.DataStream.CopyTo(steam);
+                        steam.Seek(0, SeekOrigin.Begin);
+                        _content = new StreamReader(steam).ReadToEnd();
+                    }
+                }
+                return _content;
+            }
+        }
         public Stream DataStream { get; private set; } = null!;
+
         public DataFile(string filename, string contentType)
         {
             this.FileName = filename;
@@ -40,16 +57,16 @@ namespace DS.Foundation.DataIntegration
 
             dataStream.Seek(0, SeekOrigin.Begin);
             this.DataStream = dataStream;
+
+            _content = null!;
         }
 
-        public override string ToString()
+        public void CopyTo(Stream stream)
         {
-            var steam = new System.IO.MemoryStream();
             this.DataStream.Seek(0, SeekOrigin.Begin);
-            this.DataStream.CopyTo(steam);
-            steam.Seek(0, SeekOrigin.Begin);
-            return new StreamReader(steam).ReadToEnd();
+            this.DataStream.CopyTo(stream);
+            this.DataStream.Seek(0, SeekOrigin.Begin);
+            stream.Seek(0, SeekOrigin.Begin);
         }
-
     }
 }
