@@ -9,23 +9,32 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Services.DataIntegration
 {
-    public class DataTaskService
+    public abstract class DataTaskService
     {
         protected ILogger logger;
         protected DataLaneContext context;
         protected DataTaskOptions options;
         protected DataStepService extractor;
+        protected DataStepService transformer;
+        protected DataStepService loader;
         public DataTaskService(ILogger logger)
         {
             this.logger = logger;
             this.context = null!;
             this.options = null!;
             this.extractor = null!;
+            this.transformer = null!;
+            this.loader = null!;
         }
 
         public virtual void Setup(DataLaneContext context, DataTaskOptions options)
         {
             this.context = context;
+            if (string.IsNullOrEmpty(this.context.WorkingDirectory))
+            {
+                var prefix = Guid.NewGuid().ToString("N");
+                this.context.WorkingDirectory = System.IO.Directory.CreateTempSubdirectory(prefix).FullName;
+            }
             this.options = options;
         }
 
@@ -37,11 +46,15 @@ namespace DS.Foundation.Services.DataIntegration
         }
         protected virtual void Transform()
         {
-
+            var options = this.options.Steps.Single(x => x.Type == "T");
+            transformer.Setup(context, options);
+            transformer.Execute();
         }
         protected virtual void Load()
         {
-
+            var options = this.options.Steps.Single(x => x.Type == "L");
+            loader.Setup(context, options);
+            loader.Execute();
         }
 
         public virtual void Execute()

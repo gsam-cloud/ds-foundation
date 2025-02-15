@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Services.DataIntegration
 {
-    public class DataStepService
+    public abstract class DataStepService
     {
         protected ILogger logger;
         protected DataLaneContext context;
