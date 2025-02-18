@@ -1,5 +1,4 @@
-﻿using Mapster;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -86,5 +85,17 @@ namespace DS.Foundation.DataIntegration
                 return content;
             }
         }
+
+        public string SaveToTemp(DataFile file)
+        {
+            var tempDir = Path.GetTempPath();
+            string fullname = Path.Combine(tempDir, file.FileName);
+            using (FileStream outputFileStream = new FileStream(fullname, FileMode.Create))
+            {
+                file.CopyTo(outputFileStream);
+            }
+            return fullname;
+        }
+
     }
 }
