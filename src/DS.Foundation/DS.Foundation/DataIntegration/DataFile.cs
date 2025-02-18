@@ -8,6 +8,13 @@ namespace DS.Foundation.DataIntegration
 {
     public class DataFile
     {
+        public string Name
+        {
+            get
+            {
+                return this.FileName.Split('.')[0];
+            }
+        }
         public string FileName { get; private set; }
         public string ContentType { get; private set; }
         public int ContentLength { get; private set; }

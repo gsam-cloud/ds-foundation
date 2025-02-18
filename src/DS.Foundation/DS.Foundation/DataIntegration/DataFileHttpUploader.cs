@@ -8,10 +8,25 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.DataIntegration
 {
-    public class DataFileHttpUploader(string userAgent = "DataFileHttpUploader")
+    public class DataFileHttpUploader(string userAgent = "HttpUploader")
     {
 
+        public string UploadMultipartRaw(byte[] file, string name, string filename, string contentType, string url)
+        {
+            var webClient = new WebClient();
+            string boundary = "------------------------" + DateTime.Now.Ticks.ToString("x");
+            webClient.Headers.Add("Content-Type", "multipart/form-data; boundary=" + boundary);
+            webClient.Headers.Add("User-Agent", userAgent);
 
+            var fileData = webClient.Encoding.GetString(file);
+            var package = string.Format("--{0}\r\nContent-Disposition: form-data; name=\"{1}\"; filename=\"{2}\"\r\nContent-Type: {3}\r\n\r\n{4}\r\n--{0}--\r\n", boundary, name, filename, contentType, fileData);
+
+            var nfile = webClient.Encoding.GetBytes(package);
+
+            var resp = webClient.UploadData(url, "POST", nfile);
+            var str = System.Text.Encoding.Default.GetString(resp);
+            return str;
+        }
         private string UploadMultipart(
             byte[] file, 
             string name, 
@@ -64,7 +79,7 @@ namespace DS.Foundation.DataIntegration
                 dataFile.CopyTo(ms);
                 var content = UploadMultipart(
                     ms.ToArray(),
-                    dataFile.FileName,
+                    dataFile.Name,
                     dataFile.FileName,
                     dataFile.ContentType,
                     url);
