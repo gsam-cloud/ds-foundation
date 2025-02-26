@@ -5,8 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.1.10</AssemblyVersion>
-    <FileVersion>8.1.10</FileVersion>
+    <AssemblyVersion>8.1.11</AssemblyVersion>
+    <FileVersion>8.1.11</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 
@@ -33,6 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="AppEvent\" />
     <Folder Include="Ensambladores\" />
   </ItemGroup>
 

@@ -5,12 +5,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation
+namespace DS.Foundation.Security
 {
     public class AppEvent
     {
-        public string Username { get; set; }
-        public IUserMessage UserMessage { get; set; }
+        public string Username { get; set; } = null!;
+        public IUserMessage UserMessage { get; set; } = null!;
         public string ExceptionMessage { get; set; } = "";
 
 
@@ -21,17 +21,17 @@ namespace DS.Foundation
         }
         public object[] ToParams()
         {
-            return new object[] { this.Username, this.UserMessage.Code, this.UserMessage.Text, ExceptionMessage };
+            return new object[] { Username, UserMessage.Code, UserMessage.Text, ExceptionMessage };
         }
 
         public void Fill(IUserMessage userMessage)
         {
-            userMessage.Code = this.UserMessage.Code;
-            userMessage.Caption = this.UserMessage.Caption;
-            userMessage.Text = this.UserMessage.Text;
-            if (!string.IsNullOrEmpty(this.ExceptionMessage))
+            userMessage.Code = UserMessage.Code;
+            userMessage.Caption = UserMessage.Caption;
+            userMessage.Text = UserMessage.Text;
+            if (!string.IsNullOrEmpty(ExceptionMessage))
             {
-                userMessage.Text += this.ExceptionMessage;
+                userMessage.Text += ExceptionMessage;
             }
         }
     }

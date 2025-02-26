@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation
+namespace DS.Foundation.Security
 {
     public class AppEventFactory(UserMessageRepository _userMessageRepository)
     {
@@ -26,7 +26,7 @@ namespace DS.Foundation
                 Username = username,
                 UserMessage = _userMessageRepository.Get(user_message_code)
             };
-            appEvent.ExceptionMessage = this.GetExceptionMessage(exception);
+            appEvent.ExceptionMessage = GetExceptionMessage(exception);
             return appEvent;
         }
 
