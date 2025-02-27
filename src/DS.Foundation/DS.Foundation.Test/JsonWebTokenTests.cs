@@ -41,7 +41,7 @@ namespace DS.Foundation.Test
             serviceCollection.AddFoundationServices(new IServiceRepository[]
             {
                 new DS.Foundation.Services.ServiceRepository(),
-                new DS.Foundation.Authentication.ServiceRepository()
+                new DS.Foundation.Authentication.Services.ServiceRepository()
             });
         }
 

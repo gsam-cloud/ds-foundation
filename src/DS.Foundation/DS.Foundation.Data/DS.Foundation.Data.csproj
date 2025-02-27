@@ -12,10 +12,12 @@
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <IsAotCompatible>False</IsAotCompatible>
+    <DefineConstants>$(DefineConstants);USE_MYSQL;USE_PGSQL;USE_MSSQL;USE_SQLITE</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <IsAotCompatible>False</IsAotCompatible>
+    <DefineConstants>$(DefineConstants);USE_MYSQL;USE_PGSQL;USE_MSSQL;USE_SQLITE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

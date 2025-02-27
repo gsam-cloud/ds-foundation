@@ -26,7 +26,7 @@ namespace DS.Foundation.Test
             services.AddFoundationServices(new IServiceRepository[]
             {
                 new DS.Foundation.Services.ServiceRepository(),
-                new DS.Foundation.Authentication.ServiceRepository()
+                new DS.Foundation.Authentication.Services.ServiceRepository()
             });
 
             var serviceProvider = services.BuildServiceProvider();

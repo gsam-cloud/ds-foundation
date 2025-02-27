@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DS.Foundation.Authentication
+namespace DS.Foundation.Authentication.Services
 {
     public class ServiceRepository : IServiceRepository
     {
