@@ -4,8 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>8.1.23</AssemblyVersion>
-    <FileVersion>8.1.23</FileVersion>
+    <AssemblyVersion>8.1.24</AssemblyVersion>
+    <FileVersion>8.1.24</FileVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DS.Foundation" Version="8.1.10" />
+    <PackageReference Include="DS.Foundation" Version="8.1.11" />
   </ItemGroup>
 
 </Project>
