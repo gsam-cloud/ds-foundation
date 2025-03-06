@@ -1,4 +1,5 @@
-﻿using DS.Foundation.WebApi.Surface.Contracts;
+﻿using DS.Foundation.Security;
+using DS.Foundation.WebApi.Surface.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;

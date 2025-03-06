@@ -14,6 +14,6 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public string Name { get; set; } = "";
         public int Order { get; set; }
         public bool Enabled { get; set; }
-        public List<DataStepOptions> Steps { get; set; } = null!;
+        public List<DataStepOptions> Steps { get; set; } = new List<DataStepOptions>();
     }
 }

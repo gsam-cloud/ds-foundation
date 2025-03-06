@@ -16,6 +16,6 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public int Order { get; set; }
         public bool Enabled { get; set; }
         public string TenantCode { get; set; } = "";
-        public List<DataTaskOptions> Tasks { get; set; } = null!;
+        public List<DataTaskOptions> Tasks { get; set; } = new List<DataTaskOptions>();
     }
 }
