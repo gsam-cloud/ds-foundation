@@ -158,8 +158,8 @@ namespace DS.Foundation.WebApi.Client
                 //TODO: Metrics
 
                 //Loading event data
-                evento.Url = this.context.BaseUrl;
-                evento.Extremo = endpoint;
+                evento.BaseUrl = this.context.BaseUrl;
+                evento.EndPoint = endpoint;
                 evento.HttpRequestMethod = method.ToString();
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
                 evento.HttpRequestBody = httpRequest.Content?.ToString()!;
