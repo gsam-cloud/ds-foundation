@@ -11,6 +11,7 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public string AuthorizationType { get; set; } = "";
         public string Username { get; set; } = "";
         public string Password { get; set; } = "";
+        public string BaseUrl { get; set; } = "";
         public string ApiKeyName { get; set; } = "";
         public string ApiKeyValue { get; set; } = "";
         public string ApiClientId { get; set; } = "";

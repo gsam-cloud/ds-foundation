@@ -38,15 +38,15 @@ namespace DS.Foundation.WebApi.Authorizer
         public WebApiOAuth2Authorizer(
             WebApiConsumerContext context,
             string endpoint,
-            string client_secret,
-            string client_id)
+            string client_id,
+            string client_secret)
         {
             this.context = context;
             this.client = new OAuth2WebApiConsumer<OAuth2Response>(context);
             this.endpoint = endpoint;
             this.request = new OAuth2Request();
-            this.request.client_secret = client_secret;
             this.request.client_id = client_id;
+            this.request.client_secret = client_secret;
         }
 
         public WebApiAuthData Authorize(string username, string password)
