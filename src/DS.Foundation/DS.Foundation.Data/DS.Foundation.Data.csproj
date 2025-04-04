@@ -4,10 +4,10 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>8.1.5</AssemblyVersion>
+    <AssemblyVersion>8.1.6</AssemblyVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
-    <FileVersion>8.1.5</FileVersion>
+    <FileVersion>8.1.6</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -21,6 +21,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DS.Foundation" Version="8.1.13" />
     <PackageReference Include="FluentMigrator.Extensions.MySql" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.Postgres" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="6.2.0" />
