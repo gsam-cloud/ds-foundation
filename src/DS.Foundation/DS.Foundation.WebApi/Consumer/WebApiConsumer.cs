@@ -1,5 +1,6 @@
 ﻿
 using DS.Foundation.WebApi.Auth;
+using DS.Foundation.WebApi.Logging;
 using DS.Foundation.WebApi.Security;
 using System.Net.Mime;
 using System.Text.Json;
@@ -48,7 +49,7 @@ namespace DS.Foundation.WebApi.Consumer
                 var authData = context.Authorizer.Authorize(authentication.Username, authentication.Password);
                 //3. para una autorizacion
                 var authorization = new WebApiAuthorization();
-                authorization.Key = "Authorization"; 
+                authorization.Key = "Authorization";
                 authorization.Type = "Bearer";
                 authorization.AccessToken = authData.AccessToken;
                 authorization.RefreshToken = authData.RefreshToken;
@@ -62,18 +63,48 @@ namespace DS.Foundation.WebApi.Consumer
                 SetContent(httpRequest, request.Data, request.MediaType);
             }
 
-            var httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation);
-
-            if (this.context.KeepSendRecords)
+            var evento = new WebApiLogEvent();
+            HttpResponseMessage httpResponse = null!;
+            try
             {
-                var id = this.context.GetNextSendId();
-                var record = new SendRecord() { Key = $"SR-{id}" };
-                record.HttRequest = httpRequest;
-                record.HttpResponse = httpResponse;
+                evento.BaseUrl = this.context.BaseUrl;
+                evento.TenantCode =
+                    this.context.Parameters.ContainsKey("TENANT-CODE") ?
+                    this.context.Parameters["TENANT-CODE"] : "";
+                evento.EndPoint = request.Segment;
+                evento.HttpRequestMethod = request.Method.ToString();
+                evento.HttpRequestHeader = httpRequest.Headers.ToString();
+                if (httpRequest.Content != null)
+                {
+                    evento.HttpRequestBody = httpRequest.Content.ReadAsStringAsync().Result;
+                }
 
-                this.context.BagContainer.Add(record.Key, record);
+                //envio de la peticion al cliente
+                httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation);
+
+                var content = httpResponse.Content.ReadAsStringAsync().Result;
+                evento.HttpResponseBody = content;
+                evento.HttpResponseHeader = httpResponse.Headers.ToString();
+                evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
+                evento.HttpResponseStatusDescription = httpResponse.StatusCode.ToString();
+
+                this.context.Logger.Information(evento);
+
+                if (this.context.KeepSendRecords)
+                {
+                    var id = this.context.GetNextSendId();
+                    var record = new SendRecord() { Key = $"SR-{id}" };
+                    record.HttRequest = httpRequest;
+                    record.HttpResponse = httpResponse;
+
+                    this.context.BagContainer.Add(record.Key, record);
+                }
             }
-
+            catch (Exception ex)
+            {
+                this.context.Logger.Error(evento, ex);
+                throw;
+            }
             return httpResponse;
         }
 

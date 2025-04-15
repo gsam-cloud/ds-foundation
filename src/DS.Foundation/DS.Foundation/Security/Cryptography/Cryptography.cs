@@ -36,6 +36,24 @@ namespace DS.Foundation.Security.Cryptography
             return sBuilder.ToString();
         }
 
+        public static string InternalHash(string input)
+        {
+
+            var md5 = System.Security.Cryptography.MD5.Create();
+
+            byte[] inputBytes = System.Text.Encoding.ASCII.GetBytes(input);
+
+            byte[] hash = md5.ComputeHash(inputBytes);
+
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < hash.Length; i++)
+            {
+                sb.Append(hash[i].ToString("X2"));
+            }
+
+            return sb.ToString();
+        }
+
         private const string AesIV256 = @"!QAZ2WSX#EDC4RFV";
         private const string AesKey256 = @"5TGB&YHN7UJM(IK<5TGB&YHN7UJM(IK<";
 

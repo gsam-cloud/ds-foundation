@@ -38,6 +38,11 @@ namespace DS.Foundation.WebApi.Consumer
         public string ApiName { get; set; } = "";
 
         /// <summary>
+        /// Parametros generales de contexto que se envian a todos los endpoints
+        /// </summary>
+        public Dictionary<string, string> Parameters { get; set; } = new Dictionary<string, string>();
+
+        /// <summary>
         /// Cliente que efectivamente va a realizar la interacción con la webapi reutilizando la conexión HTTP/2 establecida.
         /// </summary>
         public IHttpClient Client { get; set; } = new SimpleHttpClient();
