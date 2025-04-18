@@ -12,7 +12,7 @@ namespace DS.Foundation.WebApi.Http
 {
     public class HttpDataFileUploader(DataLaneContext context, IWebApiLogger logger, string userAgent = "HttpUploader")
     {
-        public string Send(
+        public WebApiLogEvent Send(
             DataFile dataFile,
             string url)
         {
@@ -25,7 +25,7 @@ namespace DS.Foundation.WebApi.Http
                     dataFile.FileName,
                     dataFile.ContentType,
                     url);
-                return evento.HttpResponseBody;
+                return evento;
             }
         }
 

@@ -13,9 +13,9 @@ namespace DS.Foundation
     /// </summary>
     public class RunCmd : IDisposable
     {
-        private ProcessStartInfo info = null!;
-        private Process? process = null!;
-        private string output = null!;
+        private ProcessStartInfo info = null;
+        private Process process = null;
+        private string output = null;
 
 
         public RunCmd(string fileName, params string[] arguments) 
@@ -43,6 +43,15 @@ namespace DS.Foundation
             }
 
             return -1;
+        }
+
+        public string GetArguments()
+        {
+            return info.Arguments;
+        }
+        public string GetFileName()
+        {
+            return info.FileName;
         }
 
         public string GetOutput()

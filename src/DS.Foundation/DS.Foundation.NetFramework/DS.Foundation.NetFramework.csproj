@@ -80,6 +80,9 @@
     <Compile Include="..\DS.Foundation\DsConvert.cs">
       <Link>DsConvert.cs</Link>
     </Compile>
+    <Compile Include="..\DS.Foundation\RunCmd.cs">
+      <Link>RunCmd.cs</Link>
+    </Compile>
     <Compile Include="..\DS.Foundation\Security\Cryptography\Cryptography.cs">
       <Link>Security\Cryptography\Cryptography.cs</Link>
     </Compile>
