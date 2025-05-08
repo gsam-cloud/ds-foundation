@@ -67,5 +67,18 @@ namespace DS.Foundation.WebApi.Consumer
             var result = JsonSerializer.Deserialize<T>(content)!;
             return result;
         }
+
+        public DataRecord GetLastDataRecord()
+        {
+            var items = this.context.BagContainer.Where(x => x.Key.StartsWith("DT")).ToList();
+            if (items.Count == 0)
+            {
+                return null!;
+            }
+            else
+            {
+                return (DataRecord)items.Last().Value;
+            }
+        }
     }
 }

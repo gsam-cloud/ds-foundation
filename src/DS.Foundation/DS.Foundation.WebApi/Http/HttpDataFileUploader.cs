@@ -79,7 +79,7 @@ namespace DS.Foundation.WebApi.Http
                 evento.TenantCode =
                     context.Parameters.ContainsKey("TENANT-CODE") ?
                     context.Parameters["TENANT-CODE"] : "";
-                evento.EndPoint = "";
+                evento.EndPoint = url.Split('/').Last();
                 evento.HttpRequestMethod = httpRequest.Method.ToString();
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
                 if (httpRequest.Content != null)

@@ -126,5 +126,18 @@ namespace DS.Foundation.WebApi.Consumer
             var json = JsonSerializer.Serialize(data);
             httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, mediaType);
         }
+
+        public SendRecord GetLastSendRecord()
+        {
+            var items = this.context.BagContainer.Where(x => x.Key.StartsWith("SR")).ToList();
+            if (items.Count == 0)
+            {
+                return null!;
+            }
+            else
+            {
+                return (SendRecord)items.Last().Value;
+            }
+        }
     }
 }
