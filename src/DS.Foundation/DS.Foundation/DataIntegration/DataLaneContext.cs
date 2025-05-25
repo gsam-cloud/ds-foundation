@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DS.Foundation.UserMessage;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,12 @@ namespace DS.Foundation.DataIntegration
         /// Contenedor de datos de generados durante la ejecución del DataLane
         /// </summary>
         public Dictionary<string, ICollection> BagContainer { get; set; } = new Dictionary<string, ICollection>();
+
+
+        /// <summary>
+        /// Lista de mensajes para el usuario que inició la ejecución del DataLane
+        /// </summary>
+        public List<IUserMessage> Messages { get; set; } = new List<IUserMessage>();
 
         /// <summary>
         /// Indica si el DataLane debe utilizar retención de datos en base de datos existente 
