@@ -60,10 +60,7 @@ namespace DS.Foundation.WebApi.Consumer
                 FillAuthorization(httpRequest);
             }
 
-            if (request.Data != null)
-            {
-                SetContent(httpRequest, request.Data, request.MediaType);
-            }
+            SetContent(httpRequest, request.Data, request.MediaType);
 
             var evento = new WebApiLogEvent();
             HttpResponseMessage httpResponse = null!;
@@ -125,8 +122,12 @@ namespace DS.Foundation.WebApi.Consumer
         }
         protected virtual void SetContent(HttpRequestMessage httpRequest, object data, string mediaType)
         {
-            var json = JsonSerializer.Serialize(data);
-            httpRequest.Content = new StringContent(json, System.Text.Encoding.UTF8, mediaType);
+            var content = "";
+            if (data != null)
+            {
+                content = JsonSerializer.Serialize(data);
+            }
+            httpRequest.Content = new StringContent(content, System.Text.Encoding.UTF8, mediaType);
         }
 
         public SendRecord GetLastSendRecord()
