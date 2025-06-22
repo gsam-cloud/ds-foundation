@@ -1,4 +1,5 @@
 ﻿using DS.Foundation.WebApi.Logging;
+using System;
 
 namespace DS.Foundation.WebApi.Logger
 {

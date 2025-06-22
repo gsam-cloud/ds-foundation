@@ -1,14 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.DataIntegration
 {
-    public class DataFileHttpUploader(string userAgent = "HttpUploader")
+    public class DataFileHttpUploader
     {
+        string userAgent;
+        public DataFileHttpUploader(string userAgent = "HttpUploader")
+        {
+            this.userAgent = userAgent;
+        }
 
         public string UploadMultipartRaw(byte[] file, string name, string filename, string contentType, string url)
         {

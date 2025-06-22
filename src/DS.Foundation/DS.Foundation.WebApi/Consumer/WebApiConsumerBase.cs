@@ -3,8 +3,10 @@ using DS.Foundation.WebApi.Security;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Consumer
@@ -63,7 +65,7 @@ namespace DS.Foundation.WebApi.Consumer
             SetContent(httpRequest, request.Data, request.MediaType);
 
             var evento = new WebApiLogEvent();
-            HttpResponseMessage httpResponse = null!;
+            HttpResponseMessage httpResponse = null;
             try
             {
                 evento.BaseUrl = this.context.BaseUrl;
@@ -133,9 +135,9 @@ namespace DS.Foundation.WebApi.Consumer
         public SendRecord GetLastSendRecord()
         {
             var items = this.context.BagContainer.Where(x => x.Key.StartsWith("SR")).ToList();
-            if (items.Count == 0)
+            if (items.Count() == 0)
             {
-                return null!;
+                return null;
             }
             else
             {

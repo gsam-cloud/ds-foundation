@@ -1,4 +1,4 @@
-﻿using Mapster;
+﻿//using Mapster;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -14,13 +14,13 @@ namespace DS.Foundation.Extensions
         public static IServiceCollection AddMapsterTypeAdapters(this IServiceCollection services)
         {
             Assembly executingAssembly = Assembly.GetCallingAssembly();
-            TypeAdapterConfig.GlobalSettings.Scan(executingAssembly);
+            //TypeAdapterConfig.GlobalSettings.Scan(executingAssembly);
             return services;
         }
 
         public static IServiceCollection AddMapsterTypeAdapters(this IServiceCollection services, params Assembly[] assemblies)
         {
-            TypeAdapterConfig.GlobalSettings.Scan(assemblies);
+            //TypeAdapterConfig.GlobalSettings.Scan(assemblies);
             return services;
         }
     }

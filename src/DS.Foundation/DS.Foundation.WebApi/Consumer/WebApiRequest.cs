@@ -25,7 +25,7 @@ namespace DS.Foundation.WebApi.Consumer
 
         public string Segment { get; set; } = "";
         public string Method { get; set; } = "GET";
-        public object Data { get; set; } = null!;
+        public object Data { get; set; } = null;
         public string MediaType { get; set; } = "application/json";
     }
 }

@@ -27,12 +27,12 @@ namespace DS.Foundation.WebApi.Client
         /// <summary>
         /// Especifica el metodo de autenticación contra el microservico
         /// </summary>
-        public WebApiAuthentication Authentication { get; set; } = null!;
+        public WebApiAuthentication Authentication { get; set; } = null;
 
         /// <summary>
         /// Especifica el metodo de autorización contra el microservicio
         /// </summary>
-        public WebApiAuthorization Authorization { get; set; } = null!;
+        public WebApiAuthorization Authorization { get; set; } = null;
 
 
         /// <summary>

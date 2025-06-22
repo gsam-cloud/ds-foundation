@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,7 +35,7 @@ namespace DS.Foundation.Security.Cryptography
 
         internal long GetIdx(string text)
         {
-            var v = System.Reflection.Assembly.GetEntryAssembly()!.GetName().Version!;
+            var v = System.Reflection.Assembly.GetEntryAssembly().GetName().Version;
             int i = v.Major + ints[0];
             int j = v.Minor + ints[1];
             int k = v.Build + ints[2];

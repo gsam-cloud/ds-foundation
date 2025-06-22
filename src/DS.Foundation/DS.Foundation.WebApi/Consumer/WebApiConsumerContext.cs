@@ -3,6 +3,8 @@ using DS.Foundation.WebApi.Http;
 using DS.Foundation.WebApi.Log;
 using DS.Foundation.WebApi.Logger;
 using DS.Foundation.WebApi.Security;
+using System;
+using System.Collections.Generic;
 using System.Threading;
 
 namespace DS.Foundation.WebApi.Consumer
@@ -55,7 +57,7 @@ namespace DS.Foundation.WebApi.Consumer
         /// <summary>
         /// WebApiAuthorizer que sabe cómo interpretar los datos de Autenticación para generar los datos de Autorización.
         /// </summary>
-        public IWebApiAuthorizer Authorizer { get; set; } = null!;
+        public IWebApiAuthorizer Authorizer { get; set; } = null;
 
         /// <summary>
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos

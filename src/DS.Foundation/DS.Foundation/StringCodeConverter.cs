@@ -20,12 +20,12 @@ namespace DS.Foundation
             return decodedText;
         }
 
-        public static string ToHexadecimal(string text)
-        {
-            var bytes = System.Text.Encoding.UTF8.GetBytes(text);
-            var hex = Convert.ToHexString(bytes);
-            return hex;
-        }
+        //public static string ToHexadecimal(string text)
+        //{
+        //    var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+        //    var hex = Convert.ToHexString(bytes);
+        //    return hex;
+        //}
 
         public static string FromHexadecimal(string hex)
         {
@@ -44,13 +44,13 @@ namespace DS.Foundation
             }
             return raw;
         }
-        public static Guid ToGuid(string text)
-        {
-            var bytes = System.Text.Encoding.UTF8.GetBytes(text);
-            var hexadecimal = Convert.ToHexString(bytes);
+        //public static Guid ToGuid(string text)
+        //{
+        //    var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+        //    var hexadecimal = Convert.ToHexString(bytes);
 
-            var input = hexadecimal.PadRight(32, '0').Substring(0, 32);
-            return Guid.ParseExact(input, "N");
-        }
+        //    var input = hexadecimal.PadRight(32, '0').Substring(0, 32);
+        //    return Guid.ParseExact(input, "N");
+        //}
     }
 }

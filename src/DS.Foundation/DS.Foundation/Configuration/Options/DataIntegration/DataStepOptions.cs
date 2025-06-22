@@ -14,7 +14,7 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public string Name { get; set; } = "";
         public int Order { get; set; }
         public bool Enabled { get; set; }
-        public DataStoreOptions Source { get; set; } = null!;
-        public DataStoreOptions Destination { get; set; } = null!;
+        public DataStoreOptions Source { get; set; } = null;
+        public DataStoreOptions Destination { get; set; } = null;
     }
 }

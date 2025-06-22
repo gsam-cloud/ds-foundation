@@ -3,8 +3,8 @@ using DS.Foundation.WebApi.Consumer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Authorizer
@@ -81,7 +81,7 @@ namespace DS.Foundation.WebApi.Authorizer
         {
         }
 
-        public override T SendAsJson(string endpoint, string method = "GET", object body = null!)
+        public override T SendAsJson(string endpoint, string method = "GET", object body = null)
         {
             return base.SendAsJson(endpoint, method, body);
         }

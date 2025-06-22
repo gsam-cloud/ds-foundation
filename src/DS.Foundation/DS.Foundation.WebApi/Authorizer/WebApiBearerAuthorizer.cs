@@ -3,7 +3,6 @@ using DS.Foundation.WebApi.Consumer;
 using DS.Foundation.WebApi.Surface.Contracts;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;

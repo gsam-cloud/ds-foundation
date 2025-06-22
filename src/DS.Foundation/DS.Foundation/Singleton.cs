@@ -8,7 +8,7 @@ namespace DS.Foundation
 {
     public class Singleton<T> where T : class, new()
     {
-        private static T? _instancia;
+        private static T _instancia = null;
         private static readonly object _lock = new object();
 
         protected Singleton()

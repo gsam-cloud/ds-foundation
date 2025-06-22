@@ -17,8 +17,8 @@ namespace DS.Foundation.Services.DataIntegration
         public DataStepService(ILogger logger)
         {
             this.logger = logger;
-            this.context = null!;
-            this.options = null!;
+            this.context = null;
+            this.options = null;
         }
 
         public virtual void Setup(DataLaneContext context, DataStepOptions options)

@@ -7,12 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection.Emit;
-using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DS.Foundation.WebApi.Client
 {
@@ -75,17 +74,17 @@ namespace DS.Foundation.WebApi.Client
             return data;
         }
 
-        public virtual TResponse Execute(string endpoint, string method = "POST", object body = null!)
+        public virtual TResponse Execute(string endpoint, string method = "POST", object body = null)
         {
             return SendAsJson(endpoint, method, body);
         }
 
-        public override TResponse SendAsJson(string endpoint, string method = "GET", object body = null!)
+        public override TResponse SendAsJson(string endpoint, string method = "GET", object body = null)
         {
             HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
 
             var content = InternalExecute(endpoint, httpMethod, body);
-            var response = JsonSerializer.Deserialize<TResponse>(content)!;
+            var response = JsonSerializer.Deserialize<TResponse>(content);
 
             DoAfterDeserialization(response);
 
@@ -109,9 +108,9 @@ namespace DS.Foundation.WebApi.Client
         }
 
 
-        protected string InternalExecute(string endpoint, HttpMethod method, object param = null!, string content_type = "application/json")
+        protected string InternalExecute(string endpoint, HttpMethod method, object param = null, string content_type = "application/json")
         {
-            string content = null!;
+            string content = null;
             var evento = new WebApiLogEvent();
             var context = GetContext();
 
@@ -162,7 +161,7 @@ namespace DS.Foundation.WebApi.Client
                 evento.EndPoint = endpoint;
                 evento.HttpRequestMethod = method.ToString();
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
-                evento.HttpRequestBody = httpRequest.Content?.ToString()!;
+                evento.HttpRequestBody = httpRequest.Content?.ToString();
 
                 var httpResponse = client.Send(httpRequest);
 

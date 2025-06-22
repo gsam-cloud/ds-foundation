@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Consumer
@@ -18,7 +19,7 @@ namespace DS.Foundation.WebApi.Consumer
         {
         }
 
-        public virtual T SendAsJson(string endpoint, string method = "GET", object body = null!)
+        public virtual T SendAsJson(string endpoint, string method = "GET", object body = null)
         {
             return this.SendAsJson(new WebApiRequest(endpoint, method, body));
         }
@@ -27,7 +28,7 @@ namespace DS.Foundation.WebApi.Consumer
         {
             var httpResponse = base.Send(webApiRequest);
             var content = httpResponse.Content.ReadAsStringAsync().Result;
-            var response = JsonSerializer.Deserialize<T>(content)!;
+            var response = JsonSerializer.Deserialize<T>(content);
 
             if (this.context.KeepDataRecords)
             {
@@ -63,8 +64,8 @@ namespace DS.Foundation.WebApi.Consumer
             CancellationToken cancellation)
         {
             var httpResponse = await this.SendAsync(webApiRequest, cancellation);
-            var content = await httpResponse.Content.ReadAsStringAsync()!;
-            var result = JsonSerializer.Deserialize<T>(content)!;
+            var content = await httpResponse.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<T>(content);
             return result;
         }
 
@@ -73,7 +74,7 @@ namespace DS.Foundation.WebApi.Consumer
             var items = this.context.BagContainer.Where(x => x.Key.StartsWith("DT")).ToList();
             if (items.Count == 0)
             {
-                return null!;
+                return null;
             }
             else
             {

@@ -9,8 +9,8 @@ namespace DS.Foundation.Security
 {
     public class AppEvent
     {
-        public string Username { get; set; } = null!;
-        public IUserMessage UserMessage { get; set; } = null!;
+        public string Username { get; set; } = null;
+        public IUserMessage UserMessage { get; set; } = null;
         public string ExceptionMessage { get; set; } = "";
 
 

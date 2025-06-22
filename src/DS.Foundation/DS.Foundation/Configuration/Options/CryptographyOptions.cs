@@ -10,8 +10,8 @@ namespace DS.Foundation.Configuration.Options
     {
         public const string Cryptography = "System:Cryptography";
 
-        public string? Key { get; set; }
+        public string Key { get; set; }
 
-        public string? InitializationVector { get; set; }
+        public string InitializationVector { get; set; }
     }
 }

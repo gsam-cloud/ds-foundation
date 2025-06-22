@@ -11,7 +11,7 @@ namespace DS.Foundation.Reflection
     {
         public int[] GetArray()
         {
-            var v = System.Reflection.Assembly.GetEntryAssembly()!.GetName().Version!;
+            var v = System.Reflection.Assembly.GetEntryAssembly().GetName().Version;
             int i = v.Major;
             int j = v.Minor;
             int k = v.Build;

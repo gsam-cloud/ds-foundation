@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,7 +20,7 @@ namespace DS.Foundation.DataIntegration
         public string ContentType { get; private set; }
         public int ContentLength { get; private set; }
 
-        private string _content = null!;
+        private string _content = null;
         public string Content
         {
             get
@@ -37,13 +38,13 @@ namespace DS.Foundation.DataIntegration
                 return _content;
             }
         }
-        public Stream DataStream { get; private set; } = null!;
+        public Stream DataStream { get; private set; } = null;
 
         public DataFile(string filename, string contentType)
         {
             this.FileName = filename;
             this.ContentType = contentType;
-            this.DataStream = null!;
+            this.DataStream = null;
             this.ContentLength = 0;
         }
 
@@ -65,7 +66,7 @@ namespace DS.Foundation.DataIntegration
             dataStream.Seek(0, SeekOrigin.Begin);
             this.DataStream = dataStream;
 
-            _content = null!;
+            _content = null;
         }
 
         public void CopyTo(Stream stream)

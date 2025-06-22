@@ -8,6 +8,6 @@ namespace DS.Foundation.WebApi.Surface.Contracts
 {
     public class ResponseContract<T> : BaseResponseContract
     {
-        public T Data { get; set; } = default!;
+        public T Data { get; set; } = default;
     }
 }

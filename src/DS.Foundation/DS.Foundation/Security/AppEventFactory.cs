@@ -7,8 +7,13 @@ using System.Threading.Tasks;
 
 namespace DS.Foundation.Security
 {
-    public class AppEventFactory(UserMessageRepository _userMessageRepository)
+    public class AppEventFactory
     {
+        UserMessageRepository _userMessageRepository;
+        public AppEventFactory(UserMessageRepository _userMessageRepository)
+        {
+            this._userMessageRepository = _userMessageRepository;
+        }
         public AppEvent Create(string username, string user_message_code)
         {
             var appEvent = new AppEvent()

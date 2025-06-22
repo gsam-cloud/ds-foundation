@@ -1,4 +1,6 @@
-﻿namespace DS.Foundation.BusinessLogic
+﻿using System.Collections.Generic;
+
+namespace DS.Foundation.BusinessLogic
 {
     public interface IBusinessLogicManager
     {

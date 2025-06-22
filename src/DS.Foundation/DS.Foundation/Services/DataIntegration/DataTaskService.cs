@@ -3,6 +3,7 @@ using DS.Foundation.DataIntegration;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,11 +21,11 @@ namespace DS.Foundation.Services.DataIntegration
         public DataTaskService(ILogger logger)
         {
             this.logger = logger;
-            this.context = null!;
-            this.options = null!;
-            this.extractor = null!;
-            this.transformer = null!;
-            this.loader = null!;
+            this.context = null;
+            this.options = null;
+            this.extractor = null;
+            this.transformer = null;
+            this.loader = null;
         }
 
         public virtual void Setup(DataLaneContext context, DataTaskOptions options)
@@ -32,8 +33,10 @@ namespace DS.Foundation.Services.DataIntegration
             this.context = context;
             if (string.IsNullOrEmpty(this.context.WorkingDirectory))
             {
+                var temp = System.IO.Path.GetTempPath();
+                Directory.CreateDirectory(temp);
                 var prefix = Guid.NewGuid().ToString("N");
-                this.context.WorkingDirectory = System.IO.Directory.CreateTempSubdirectory(prefix).FullName;
+                this.context.WorkingDirectory = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(temp, prefix)).FullName;
             }
             this.options = options;
         }

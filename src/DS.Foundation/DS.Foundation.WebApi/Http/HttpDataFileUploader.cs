@@ -3,15 +3,27 @@ using DS.Foundation.WebApi.Logger;
 using DS.Foundation.WebApi.Logging;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Http
 {
-    public class HttpDataFileUploader(DataLaneContext context, IWebApiLogger logger, string userAgent = "HttpUploader")
+    public class HttpDataFileUploader
     {
+        DataLaneContext context;
+        IWebApiLogger logger;
+        string userAgent;
+        public HttpDataFileUploader(DataLaneContext context, IWebApiLogger logger, string userAgent = "HttpUploader")
+        {
+            this.context = context ?? throw new ArgumentNullException(nameof(context));
+            this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            this.userAgent = userAgent ?? throw new ArgumentNullException(nameof(userAgent));
+        }
         public WebApiLogEvent Send(
             DataFile dataFile,
             string url)
