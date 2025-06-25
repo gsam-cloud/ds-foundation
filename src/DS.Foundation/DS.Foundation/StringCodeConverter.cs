@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 namespace DS.Foundation
@@ -20,12 +21,12 @@ namespace DS.Foundation
             return decodedText;
         }
 
-        //public static string ToHexadecimal(string text)
-        //{
-        //    var bytes = System.Text.Encoding.UTF8.GetBytes(text);
-        //    var hex = Convert.ToHexString(bytes);
-        //    return hex;
-        //}
+        public static string ToHexadecimal(string text)
+        {
+            var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+            var hex = HexConverter.ToString(bytes, HexConverter.Casing.Upper);
+            return hex;
+        }
 
         public static string FromHexadecimal(string hex)
         {
@@ -44,13 +45,13 @@ namespace DS.Foundation
             }
             return raw;
         }
-        //public static Guid ToGuid(string text)
-        //{
-        //    var bytes = System.Text.Encoding.UTF8.GetBytes(text);
-        //    var hexadecimal = Convert.ToHexString(bytes);
 
-        //    var input = hexadecimal.PadRight(32, '0').Substring(0, 32);
-        //    return Guid.ParseExact(input, "N");
-        //}
+        public static Guid ToGuid(string text)
+        {
+            var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+            var hexadecimal = HexConverter.ToString(bytes, HexConverter.Casing.Upper);
+            var input = hexadecimal.PadRight(32, '0').Substring(0, 32);
+            return Guid.ParseExact(input, "N");
+        }
     }
 }
