@@ -77,10 +77,5 @@ namespace DS.Foundation.WebApi.Surface.Contracts
         public string Value { get; set; } = "";
 
         public string Type { get; set; } = "";
-
-        /// <summary>
-        /// Distinguir minusculas y mayusculas, por defecto no.
-        /// </summary>
-        public bool CaseSensitive { get; set; }
     }
 }
