@@ -8,9 +8,13 @@ namespace DS.Foundation.WebApi.Http
 {
     public class SimpleHttpClient : HttpClient, IHttpClient
     {
-        public SimpleHttpClient()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="timeout">timeout in seconds</param>
+        public SimpleHttpClient(int timeout = 360)
         {
-            this.Timeout = TimeSpan.FromSeconds(360);
+            this.Timeout = TimeSpan.FromSeconds(timeout);
         }
 
     }

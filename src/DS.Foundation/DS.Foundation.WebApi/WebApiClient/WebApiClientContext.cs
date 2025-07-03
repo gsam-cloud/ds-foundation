@@ -8,6 +8,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Client
@@ -19,10 +20,6 @@ namespace DS.Foundation.WebApi.Client
         //public string Usuario { get; set; } = "";
         //public Dictionary<string, List<WebApiInformation>> WebApiInformationDic { get; set; } = new Dictionary<string, List<WebApiInformation>>();
 
-        /// <summary>
-        /// Establece el tiempo de espera antes de abortar la conexión
-        /// </summary>
-        public long ClientTimeOutInTicks { get; set; } = 30 * 10000000;
 
         /// <summary>
         /// Especifica el metodo de autenticación contra el microservico
@@ -45,28 +42,24 @@ namespace DS.Foundation.WebApi.Client
         /// </summary>
         public List<WebApiMessage> WebApiMessages { get; set; } = new List<WebApiMessage>();
 
-        public WebApiClientContext()
+        public WebApiClientContext(int timeout = 360) : base(timeout)
         {
-            this.Client.Timeout = new TimeSpan(this.ClientTimeOutInTicks);
+
         }
 
         public WebApiClientContext Clone()
         {
-            var clone = new WebApiClientContext
-            {
-                Client = this.Client,
-                BaseUrl = this.BaseUrl,
-                Authentication = this.Authentication,
-                Authorization = this.Authorization,
-                Authorizer = this.Authorizer,
-                Logger = this.Logger,
-                LogLevel = this.LogLevel,
-                ClientTimeOutInTicks = this.ClientTimeOutInTicks,
-                ApiCode = this.ApiCode,
-                BagContainer = this.BagContainer,
-                WebApiMessages = this.WebApiMessages,
-                WebApiStatistics = this.WebApiStatistics,               
-            };
+            var clone = new WebApiClientContext(_timeout);
+            clone.BaseUrl = this.BaseUrl;
+            clone.Authentication = this.Authentication;
+            clone.Authorization = this.Authorization;
+            clone.Authorizer = this.Authorizer;
+            clone.Logger = this.Logger;
+            clone.LogLevel = this.LogLevel;
+            clone.ApiCode = this.ApiCode;
+            clone.BagContainer = this.BagContainer;
+            clone.WebApiMessages = this.WebApiMessages;
+            clone.WebApiStatistics = this.WebApiStatistics;
 
             return clone;
         }

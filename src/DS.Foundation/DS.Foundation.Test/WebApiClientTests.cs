@@ -2,8 +2,10 @@ using DS.Foundation.Services;
 using DS.Foundation.Services.Extensions;
 using DS.Foundation.WebApi.Authorizer;
 using DS.Foundation.WebApi.Client;
+using DS.Foundation.WebApi.Consumer;
 using DS.Foundation.WebApi.Surface.Contracts;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using System.Reflection;
 
 namespace DS.Foundation.Test
@@ -14,7 +16,8 @@ namespace DS.Foundation.Test
         public void WebApiAuthorizationClientTest()
         {
 
-            var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext();
+            var timeout = 10;
+            var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext(timeout);
             ctx.ApiCode = "SIG";
             ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
             ctx.KeepDataRecords = true;
@@ -27,6 +30,35 @@ namespace DS.Foundation.Test
 
             var client = new WebApi.Consumer.WebApiConsumer<List<object>>(ctx);
             var empresas = client.SendAsJson(new WebApi.Consumer.WebApiRequest("api/v10/ExportEmpresas", "GET"));
+        }
+
+        [Fact]
+        public void YavuClientesExtractor()
+        {
+            var timeout = 100;
+            var ctx = new WebApiClientContext(timeout);
+            ctx.ApiCode = "YAVU-DATA";
+            ctx.BaseUrl = "https://laespanola.yavuerp.com.ar:13310/yavuws";
+            ctx.KeepDataRecords = true;
+            ctx.KeepSendRecords = true;
+
+
+            ctx.Authentication = new DS.Foundation.WebApi.Security.WebApiAuthentication();
+            ctx.Authentication.Username = "axumws";
+            ctx.Authentication.Password = "Viv1anar595";
+            ctx.BagContainer.Add("Authentication", ctx.Authentication);
+
+            var securityContext = new WebApiClientContext(timeout);
+            securityContext.ApiCode = "YAVU-AUTH";
+            securityContext.BaseUrl = "https://laespanola.yavuerp.com.ar:13310/yavuws";
+            ctx.Authorizer = new WebApiOAuth2Authorizer(securityContext, "/token", "yavuMobile", "oauth2clientsecret");
+
+            var clienteWebApiClient = new WebApiConsumer<List<dynamic>>(ctx);
+            var request = new WebApiRequest();            
+            request.Segment = "/clientes/mobile";
+            request.Method = "POST";
+            request.MediaType = "application/x-www-form-urlencoded";
+            var clientes = clienteWebApiClient.SendAsJson(request);
         }
 
 

@@ -26,6 +26,13 @@ namespace DS.Foundation.WebApi.Consumer
             }
         }
 
+        protected int _timeout;
+
+        public WebApiConsumerContext(int timeout = 360)
+        {
+            _timeout = timeout;
+        }
+
         /// <summary>
         /// Identifica la Api que se está consumiendo
         /// </summary>
@@ -43,9 +50,24 @@ namespace DS.Foundation.WebApi.Consumer
         public Dictionary<string, string> Parameters { get; set; } = new Dictionary<string, string>();
 
         /// <summary>
-        /// Cliente que efectivamente va a realizar la interacción con la webapi reutilizando la conexión HTTP/2 establecida.
+        /// Instancia unica del cliente http
         /// </summary>
-        public IHttpClient Client { get; set; } = new SimpleHttpClient();
+        private IHttpClient _client = null!;
+
+        /// <summary>
+        /// Cliente HTTP que realizar la interacción reutilizando la conexión HTTP/2 establecida.
+        /// </summary>
+        public IHttpClient Client
+        {
+            get 
+            {
+                if (_client == null)
+                {
+                    _client = new SimpleHttpClient(_timeout);
+                }
+                return _client;
+            }
+        }
 
         /// <summary>
         /// Url base del microservicio al que se está accediendo
