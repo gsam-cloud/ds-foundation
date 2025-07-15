@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DS.Foundation.Services.Extensions;
 using DS.Foundation.WebApi.Logging;
 
 namespace DS.Foundation.WebApi.Logger

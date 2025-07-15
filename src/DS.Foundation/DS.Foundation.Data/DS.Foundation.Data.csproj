@@ -21,7 +21,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DS.Foundation" Version="8.1.27" />
+    <PackageReference Include="DS.Foundation" Version="8.1.28" />
     <PackageReference Include="FluentMigrator.Extensions.MySql" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.Postgres" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="6.2.0" />
