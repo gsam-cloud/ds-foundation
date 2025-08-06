@@ -12,7 +12,7 @@ namespace DS.Foundation.Data.Database
     {
         public DatabaseAccessPointOptions CreateFrom(DataStoreOptions options)
         {
-            DatabaseAccessPointOptions dap = null!;
+            DatabaseAccessPointOptions dap = null;
             if (options.Type == DataStoreTypeEnum.Database)
             {
                 dap = new DatabaseAccessPointOptions();

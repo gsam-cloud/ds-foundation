@@ -27,9 +27,15 @@ namespace DS.Foundation.Data.FluentMigrator
     /// 
     /// v0.3 (2023-01-03)
     /// </summary>
-    public sealed class FluentMigratorUpdater(DatabaseAccessPointOptions dap)
+    public sealed class FluentMigratorUpdater
     {
-        private Assembly[]? assemblies = null;
+        private Assembly[] assemblies = null;
+
+        DatabaseAccessPointOptions dap;
+        public FluentMigratorUpdater(DatabaseAccessPointOptions dap)
+        {
+            this.dap = dap;
+        }
         public void ScanInAllAssemblies()
         {
             var type = typeof(IFluentMigratorRepository);
@@ -45,17 +51,17 @@ namespace DS.Foundation.Data.FluentMigrator
 
         public void ScanInExecutingAssembly()
         {
-            this.assemblies = [Assembly.GetExecutingAssembly()];
+            this.assemblies = new Assembly[] { Assembly.GetExecutingAssembly() };
         }
 
         public void ScanInCallingAssembly()
         {
-            this.assemblies = [Assembly.GetCallingAssembly()];
+            this.assemblies = new Assembly[] { Assembly.GetCallingAssembly() };
         }
 
         public void ScanIn(Assembly assembly)
         {
-            this.assemblies = [assembly];
+            this.assemblies = new Assembly[] { assembly };
         }
 
         public void Run()
@@ -124,13 +130,7 @@ namespace DS.Foundation.Data.FluentMigrator
                     use_engine = true;
                 }
 #endif
-#if USE_SQLITE
-                if (dap.Engine == DbEngine.SQLite)
-                {
-                    builder = builder.AddSQLite();
-                    use_engine = true;
-                }
-#endif
+
                 if (!use_engine)
                 {
                     throw new Exception("database engine not supported");

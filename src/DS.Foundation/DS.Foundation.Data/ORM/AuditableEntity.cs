@@ -24,11 +24,8 @@ namespace DS.Foundation.Data.ORM
         }
 
         public bool Deleted { get; set; }
-
         public long AudWhen { get; set; }
-
-        public string AudWho { get; set; } = null!;
-
-        public string AudWhat { get; set; } = null!;
+        public string AudWho { get; set; } = null;
+        public string AudWhat { get; set; } = null;
     }
 }

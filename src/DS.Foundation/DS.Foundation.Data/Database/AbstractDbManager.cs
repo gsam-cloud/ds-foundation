@@ -17,7 +17,7 @@ namespace DS.Foundation.Data.Database
             this.connectionString = dap.ConnectionString;
             // RemoveEmptyEntries es necesario porque en el caso de que un campo esté vacío, 
             //  el split genera un empty string y causa index out of bounds
-            var parameters = this.connectionString.Split(';', StringSplitOptions.RemoveEmptyEntries);
+            var parameters = this.connectionString.Split(';').Where(x => x.Length > 0).ToList();
             foreach (var p in parameters)
             {
                 var k = p.Split('=');

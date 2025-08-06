@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <AssemblyVersion>8.2.1</AssemblyVersion>
+    <FileVersion>8.2.1</FileVersion>
+    <Version>$(AssemblyVersion)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DS.Foundation.Data\DS.Foundation.Data.csproj" />
+    <ProjectReference Include="..\DS.Foundation\DS.Foundation.csproj" />
+  </ItemGroup>
+
+</Project>
