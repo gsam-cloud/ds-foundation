@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.NetFramework"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Data.Tactica", "DS.Foundation.Data.Tactica\DS.Foundation.Data.Tactica.csproj", "{64B918BF-E695-87AB-9892-518AB2567133}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Licensing", "DS.Foundation.Licensing\DS.Foundation.Licensing.csproj", "{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{64B918BF-E695-87AB-9892-518AB2567133}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{64B918BF-E695-87AB-9892-518AB2567133}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{64B918BF-E695-87AB-9892-518AB2567133}.Release|Any CPU.Build.0 = Release|Any CPU
+		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
