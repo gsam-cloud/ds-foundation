@@ -49,7 +49,7 @@ namespace DS.Foundation.Data.Tactica.Repositories
                         6 THEN 'Cancelado'
                      */
 
-                    var query = $"SELECT IDEmpresa, IDUsuario, IDProducto, YEAR, MONTH, Importe FROM ( " +
+                    var query = $"SELECT DISTINCT IDEmpresa, IDUsuario, IDProducto, YEAR, MONTH, Importe FROM ( " +
                         $"SELECT `empresas`.`IDEmpresa`, `facturasitems`.`IDProducto`, YEAR(`facturas`.`fechaemision`) AS `year`, MONTH(`facturas`.`fechaemision`) AS `month`, " +
                         $"SUM(CASE facturas.Tipo WHEN 1 THEN -1 ELSE 1 END * facturasitems.ImportePrecio1*((100-facturasitems.Descuento)/100)*((100-facturas.Descuento)/100)) AS Importe " +
 

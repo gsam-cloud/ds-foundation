@@ -120,6 +120,65 @@ namespace DS.Foundation.Data.Tactica.Repositories
             return result;
         }
 
+        public List<FacturaEntity> GetFacturasByResponsable(string idResponsable)
+        {
+            var result = new List<FacturaEntity>();
+
+            using (MySqlConnection connection = new MySqlConnection(dap.ConnectionString))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string query = $@"
+                        SELECT 
+                            e.IdEmpresa,
+                            f.FechaEmision AS Fecha,
+	                        (CASE f.Tipo 
+                                WHEN 1 THEN -1 
+                                ELSE 1 
+                            END) * fi.ImportePrecio1 * ((100 - fi.Descuento) / 100) * ((100 - f.Descuento) / 100) AS Importe
+                        FROM empresas e
+                        INNER JOIN contactos c ON c.IdEmpresa = e.IdEmpresa
+                        INNER JOIN facturas f ON f.IdRef = c.IdContacto
+                        INNER JOIN facturasitems fi ON fi.IdFactura = f.RecID
+                        INNER JOIN responsables r ON r.IdRef = e.IdEmpresa
+                        WHERE f.Estado IN (0, 1, 5)
+                        AND r.IdUsuario = @IdResponsable
+                    ";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@idResponsable", idResponsable);
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            // Read the data
+                            while (reader.Read())
+                            {
+                                result.Add(new FacturaEntity
+                                {
+                                    IDEmpresa = reader["IdEmpresa"].ToString() ?? "",
+                                    Fecha = Convert.ToDateTime(reader["Fecha"]),
+                                    Importe = Convert.ToDecimal(reader["Importe"])
+                                });
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Handle any errors that may have occurred
+                    Console.WriteLine("An error occurred: " + ex.Message);
+                }
+                finally
+                {
+                    connection.Close();
+                }
+            }
+            return result;
+        }
+
         public List<FacturaPorCliente> GetUltimaFacturaPorCliente(List<ClienteTactica> clientes)
         {
             var result = new List<FacturaPorCliente>();
