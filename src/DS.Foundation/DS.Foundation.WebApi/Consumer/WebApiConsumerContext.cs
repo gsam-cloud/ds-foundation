@@ -3,7 +3,6 @@ using DS.Foundation.WebApi.Http;
 using DS.Foundation.WebApi.Log;
 using DS.Foundation.WebApi.Logger;
 using DS.Foundation.WebApi.Security;
-using System;
 using System.Collections.Generic;
 using System.Threading;
 
@@ -28,16 +27,17 @@ namespace DS.Foundation.WebApi.Consumer
             }
         }
 
-        /// <summary>
-        /// Identifica la Api que se está consumiendo
-        /// </summary>
-        public string ApiCode { get; set; } = "";
+        protected int _timeout;
+
+        public WebApiConsumerContext(int timeout = 360)
+        {
+            _timeout = timeout;
+        }
 
         /// <summary>
         /// Identifica la Api que se está consumiendo
         /// </summary>
-        [Obsolete("Usar ApiCode")]
-        public string ApiName { get; set; } = "";
+        public string ApiCode { get; set; } = "";
 
         /// <summary>
         /// Parametros generales de contexto que se envian a todos los endpoints
@@ -45,9 +45,24 @@ namespace DS.Foundation.WebApi.Consumer
         public Dictionary<string, string> Parameters { get; set; } = new Dictionary<string, string>();
 
         /// <summary>
-        /// Cliente que efectivamente va a realizar la interacción con la webapi reutilizando la conexión HTTP/2 establecida.
+        /// Instancia unica del cliente http
         /// </summary>
-        public IHttpClient Client { get; set; } = new SimpleHttpClient();
+        private IHttpClient _client = null;
+
+        /// <summary>
+        /// Cliente HTTP que realizar la interacción reutilizando la conexión HTTP/2 establecida.
+        /// </summary>
+        public IHttpClient Client
+        {
+            get 
+            {
+                if (_client == null)
+                {
+                    _client = new SimpleHttpClient(_timeout);
+                }
+                return _client;
+            }
+        }
 
         /// <summary>
         /// Url base del microservicio al que se está accediendo
