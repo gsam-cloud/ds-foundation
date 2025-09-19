@@ -13,7 +13,7 @@ namespace DS.Foundation.Services.TimeServices
         private string DATE_TO_USE = "TODAY";
         public SystemDateTimeProviderService(IConfiguration configuration)
         {
-            var token_date = configuration.GetSection("Sysatem:Date").Get<string>();
+            var token_date = configuration.GetSection("System:Date").Get<string>();
             if (token_date != null)
             {
                 this.DATE_TO_USE = token_date;
@@ -30,10 +30,16 @@ namespace DS.Foundation.Services.TimeServices
             else
             {
                 var array = this.DATE_TO_USE.Split('-');
+                var tmp = DateTime.Now;
                 now = new DateTime(
-                    Convert.ToInt32(array[2]),
+                    Convert.ToInt32(array[0]),
                     Convert.ToInt32(array[1]),
-                    Convert.ToInt32(array[0]));
+                    Convert.ToInt32(array[2]),
+                    tmp.Hour,
+                    tmp.Minute, 
+                    tmp.Second,
+                    tmp.Millisecond,
+                    tmp.Microsecond);
             }
             return now;
         }

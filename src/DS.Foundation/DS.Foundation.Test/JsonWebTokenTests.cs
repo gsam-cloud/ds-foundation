@@ -1,6 +1,7 @@
 using DS.Foundation.Authentication.Services;
 using DS.Foundation.Services;
 using DS.Foundation.Services.Extensions;
+using DS.Foundation.Services.TimeServices;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -30,6 +31,13 @@ namespace DS.Foundation.Test
             Assert.Equal("A", token.Roles[0]);
             Assert.Equal("B", token.Roles[1]);
             Assert.Equal("C", token.Roles[2]);
+        }
+
+        [Fact]
+        public void GetSystemTime()
+        {
+            var service = _serviceContainer.GetService<SystemDateTimeProviderService>();
+            var time = service.GetNow();
         }
 
 
