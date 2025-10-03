@@ -3,14 +3,17 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.2.2</AssemblyVersion>
-    <FileVersion>8.2.2</FileVersion>
+    <AssemblyVersion>8.2.3</AssemblyVersion>
+    <FileVersion>8.2.3</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DS.Foundation" Version="8.2.0" />
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DS.Foundation\DS.Foundation.csproj" />
   </ItemGroup>
   
 </Project>

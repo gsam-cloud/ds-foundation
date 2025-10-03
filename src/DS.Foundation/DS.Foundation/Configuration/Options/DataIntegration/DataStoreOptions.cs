@@ -14,12 +14,7 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public string Path { get; set; } = "";
         public bool IsPathDirectory { get; set; }
         public string Filter { get; set; } = "";
-
-        [Obsolete("Utilizar DataSecurityOptions en reemplazo")]
-        public string Username { get; set; } = "";
-
-        [Obsolete("Utilizar DataSecurityOptions en reemplazo")]
-        public string Password { get; set; } = "";
+        public int Timeout { get; set; }
         public DataSecurityOptions Security { get; set; } = new DataSecurityOptions();
     }
 
