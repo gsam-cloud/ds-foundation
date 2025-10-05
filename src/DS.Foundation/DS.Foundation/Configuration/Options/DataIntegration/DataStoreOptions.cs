@@ -14,7 +14,7 @@ namespace DS.Foundation.Configuration.Options.DataIntegration
         public string Path { get; set; } = "";
         public bool IsPathDirectory { get; set; }
         public string Filter { get; set; } = "";
-        public int Timeout { get; set; }
+        public int Timeout { get; set; } = 30; // Timeout en segundos
         public DataSecurityOptions Security { get; set; } = new DataSecurityOptions();
     }
 

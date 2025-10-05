@@ -7,23 +7,13 @@ using System.Text.Json;
 
 namespace DS.Foundation.WebApi.Logger
 {
-    public class FileSystemWebApiLogger : IWebApiLogger, IApplicationService
+    public class FileSystemWebApiLogger : IWebApiLogger
     {
-        protected readonly string _rootPath = "";
+        protected readonly string _rootPath;
 
-        public FileSystemWebApiLogger(Microsoft.Extensions.Configuration.IConfiguration configuration)
+        public FileSystemWebApiLogger(string basePath)
         {
-            var basePath = configuration["System:Logs:BasePath"];
-
-            if (!string.IsNullOrEmpty(basePath))
-            {
-                _rootPath = Path.Combine(basePath, "WebApi");
-            }
-            else
-            {
-                _rootPath = Path.Combine(Path.GetTempPath(), "WebApi");
-            }
-
+            _rootPath = basePath;
             CreateFolder(_rootPath);
         }
 
@@ -54,18 +44,18 @@ namespace DS.Foundation.WebApi.Logger
         public void Error(WebApiLogEvent evento, Exception exception)
         {
             var folder = DetermineFolderPath(evento);
-            var datetime = evento.Timestamp.ToString("yyyyMMdd-HHmmss");
             var ticks = DateTime.Now.Ticks.ToString();
-            var filename = $"{datetime}_{ticks}.json";
+            var guid = Guid.NewGuid().ToString("N").ToUpperInvariant();
+            var filename = $"{ticks}_{guid}.json";
             CreateFile(folder, filename, evento);
         }
 
         public void Information(WebApiLogEvent evento)
         {
             var folder = DetermineFolderPath(evento);
-            var datetime = evento.Timestamp.ToString("yyyyMMdd-HHmmss");
             var ticks = DateTime.Now.Ticks.ToString();
-            var filename = $"{datetime}_{ticks}.json";
+            var guid = Guid.NewGuid().ToString("N").ToUpperInvariant();
+            var filename = $"{ticks}_{guid}.json";
             CreateFile(folder, filename, evento);
         }
     }
