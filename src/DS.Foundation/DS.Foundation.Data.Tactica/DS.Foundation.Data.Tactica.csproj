@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\DS.Foundation.Data\DS.Foundation.Data.csproj" />
     <ProjectReference Include="..\DS.Foundation\DS.Foundation.csproj" />
   </ItemGroup>
