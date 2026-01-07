@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.3.32929.385
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation", "DS.Foundation\DS.Foundation.csproj", "{9567DA6D-AE48-46DC-A57C-0184C17FEE96}"
 EndProject
@@ -12,8 +12,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Authentication", "DS.Foundation.Authentication\DS.Foundation.Authentication.csproj", "{D35BFD4D-4166-487C-805A-3951882DCB6A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.WebApi", "DS.Foundation.WebApi\DS.Foundation.WebApi.csproj", "{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.NetFramework", "DS.Foundation.NetFramework\DS.Foundation.NetFramework.csproj", "{F0D7DA0A-627D-49DD-ACBC-87C80EDD7346}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Data.Tactica", "DS.Foundation.Data.Tactica\DS.Foundation.Data.Tactica.csproj", "{64B918BF-E695-87AB-9892-518AB2567133}"
 EndProject
@@ -45,10 +43,6 @@ Global
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F0D7DA0A-627D-49DD-ACBC-87C80EDD7346}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F0D7DA0A-627D-49DD-ACBC-87C80EDD7346}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F0D7DA0A-627D-49DD-ACBC-87C80EDD7346}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F0D7DA0A-627D-49DD-ACBC-87C80EDD7346}.Release|Any CPU.Build.0 = Release|Any CPU
 		{64B918BF-E695-87AB-9892-518AB2567133}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{64B918BF-E695-87AB-9892-518AB2567133}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{64B918BF-E695-87AB-9892-518AB2567133}.Release|Any CPU.ActiveCfg = Release|Any CPU
