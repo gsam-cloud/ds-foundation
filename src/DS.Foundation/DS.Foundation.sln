@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.1.11312.151 d18.0
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation", "DS.Foundation\DS.Foundation.csproj", "{9567DA6D-AE48-46DC-A57C-0184C17FEE96}"
 EndProject
@@ -16,6 +16,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Data.Tactica", "DS.Foundation.Data.Tactica\DS.Foundation.Data.Tactica.csproj", "{64B918BF-E695-87AB-9892-518AB2567133}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Licensing", "DS.Foundation.Licensing\DS.Foundation.Licensing.csproj", "{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Automation", "DS.Foundation.Automation\DS.Foundation.Automation.csproj", "{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -51,6 +53,10 @@ Global
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

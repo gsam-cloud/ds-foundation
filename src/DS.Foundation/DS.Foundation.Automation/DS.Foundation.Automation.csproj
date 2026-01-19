@@ -4,6 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <FileVersion>8.2.0</FileVersion>
     <AssemblyVersion>8.2.0</AssemblyVersion>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 
 </Project>
