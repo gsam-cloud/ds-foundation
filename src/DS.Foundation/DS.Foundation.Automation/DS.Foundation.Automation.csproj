@@ -6,6 +6,7 @@
     <AssemblyVersion>8.2.0</AssemblyVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
+    <Title>DS.Foundation.Automation</Title>
   </PropertyGroup>
 
 </Project>
