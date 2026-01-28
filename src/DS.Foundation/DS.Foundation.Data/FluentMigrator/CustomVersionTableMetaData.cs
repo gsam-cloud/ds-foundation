@@ -8,11 +8,11 @@ namespace DS.Foundation.Data.FluentMigrator
     {
         public virtual string SchemaName => "";
 
-        public virtual string TableName => "__fm_migrations_history";
+        public virtual string TableName => "__fm_migration_history";
 
         public virtual string ColumnName => "version";
 
-        public virtual string UniqueIndexName => "uq_version_number";
+        public virtual string UniqueIndexName => "uq_migration_version_number";
         public virtual string AppliedOnColumnName => "applied_on";
 
         public virtual string DescriptionColumnName => "description";
