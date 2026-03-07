@@ -214,6 +214,7 @@ WHERE
                 : reader.GetInt32(reader.GetOrdinal("TipoImpuesto"));
             entity.Descuento = reader.GetDecimal("Descuento");
             entity.Inhabilitado = reader.GetInt32("Inhabilitado");
+            entity.Estado = reader.GetInt32("Estado");
             return entity;
         }
 
