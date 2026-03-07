@@ -3,9 +3,6 @@ using DS.Foundation.Data.Tactica.Entities;
 using MySqlConnector;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DS.Foundation.Data.Tactica.Repositories
 {
@@ -17,20 +14,45 @@ namespace DS.Foundation.Data.Tactica.Repositories
 
         public List<ProductoTactica> GetAllRaw()
         {
-            string query =
-                $"SELECT RecID, Codigo, Descripcion, Fabricante, Inhabilitado, " +
-                $"          IDTasaIVAVentas, TipoProducto, TipoImpuesto, Descuento, IDCarpeta " +
-                $"FROM productos ";
+            string query = $@"
+SELECT 
+    RecID, 
+    Codigo, 
+    Descripcion, 
+    Fabricante, 
+    IDTasaIVAVentas, 
+    TipoProducto,
+    TipoImpuesto,
+    Descuento,
+    Inhabilitado,
+    Estado,
+    IDCarpeta
+FROM 
+    productos ";
+
             var result = this.ExecuteQuery(query);
             return result;
         }
         public List<ProductoTactica> GetAll()
         {
-            string query =
-                $"SELECT RecID, Codigo, Descripcion, Fabricante, Inhabilitado, " +
-                $"          IDTasaIVAVentas, TipoProducto, TipoImpuesto, Descuento, IDCarpeta " +
-                $"FROM productos " +
-                $"WHERE Estado = 0 AND Inhabilitado = 0 ";
+            string query = $@"
+SELECT 
+    RecID, 
+    Codigo, 
+    Descripcion, 
+    Fabricante, 
+    IDTasaIVAVentas, 
+    TipoProducto, 
+    TipoImpuesto, 
+    Descuento, 
+    Inhabilitado,
+    Estado,
+    IDCarpeta 
+FROM 
+    productos 
+WHERE 
+    Estado = 0 AND 
+    Inhabilitado = 0 ";
 
             if (options != null && options.Filters != null && options.Filters.ContainsKey("productos"))
             {
