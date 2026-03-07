@@ -5,11 +5,8 @@ using FluentMigrator.Runner.Conventions;
 using FluentMigrator.Runner.VersionTableInfo;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DS.Foundation.Data.FluentMigrator
 {
@@ -36,7 +33,7 @@ namespace DS.Foundation.Data.FluentMigrator
         {
             this.dap = dap;
         }
-        public void ScanInAllAssemblies()
+        public FluentMigratorUpdater ScanInAllAssemblies()
         {
             var type = typeof(IFluentMigratorRepository);
             var assemblies = AppDomain.CurrentDomain.GetAssemblies()
@@ -47,21 +44,32 @@ namespace DS.Foundation.Data.FluentMigrator
                                 .ToArray();
 
             this.assemblies = assemblies;
+            return this;
         }
 
-        public void ScanInExecutingAssembly()
+        public FluentMigratorUpdater ScanInExecutingAssembly()
         {
             this.assemblies = new Assembly[] { Assembly.GetExecutingAssembly() };
+            return this;
         }
 
-        public void ScanInCallingAssembly()
+        public FluentMigratorUpdater ScanInCallingAssembly()
         {
             this.assemblies = new Assembly[] { Assembly.GetCallingAssembly() };
+            return this;
         }
 
-        public void ScanIn(Assembly assembly)
+        public FluentMigratorUpdater ScanIn(Assembly assembly)
         {
             this.assemblies = new Assembly[] { assembly };
+            return this;
+        }
+
+        Type versionTableMetadataType = typeof(CustomVersionTableMetaData);
+        public FluentMigratorUpdater SetVersionTableMetaDataType(Type type)
+        {
+            this.versionTableMetadataType = type;
+            return this;
         }
 
         public void Run()
@@ -86,7 +94,7 @@ namespace DS.Foundation.Data.FluentMigrator
 
             // Execute the migrations
             runner.MigrateUp();
-            //runner.MigrateDown(0);
+            //runner.MigrateDown(0); //TODO: implement database downgrade if needed
         }
 
         /// <summary>
@@ -142,7 +150,7 @@ namespace DS.Foundation.Data.FluentMigrator
                 builder = builder.ScanIn(this.assemblies).For.Migrations();
             })
             //enable custom version table
-            .AddScoped(typeof(IVersionTableMetaData), typeof(CustomVersionTableMetaData))
+            .AddScoped(typeof(IVersionTableMetaData), versionTableMetadataType)
             // Enable logging to console in the FluentMigrator way
             .AddLogging(lb => lb.AddFluentMigratorConsole());
             // Build the service provider
