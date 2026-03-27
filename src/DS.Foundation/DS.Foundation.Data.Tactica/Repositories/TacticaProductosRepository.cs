@@ -206,6 +206,7 @@ WHERE
             var entity = new ProductoTactica();
             entity.RecID = reader.GetString("RecID");
             entity.Codigo = reader.GetString("Codigo");
+            entity.CodBarras = reader.GetString("CodBarras");
             entity.Descripcion = reader.GetString("Descripcion");
             entity.Fabricante = reader.GetString("Fabricante");
             entity.TipoProducto = reader.GetString("TipoProducto");
