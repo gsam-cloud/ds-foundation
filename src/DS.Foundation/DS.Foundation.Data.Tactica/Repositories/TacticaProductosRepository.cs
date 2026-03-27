@@ -14,21 +14,22 @@ namespace DS.Foundation.Data.Tactica.Repositories
 
         public List<ProductoTactica> GetAllRaw()
         {
-            string query = $@"
-SELECT 
-    RecID, 
-    Codigo, 
-    Descripcion, 
-    Fabricante, 
-    IDTasaIVAVentas, 
-    TipoProducto,
-    TipoImpuesto,
-    Descuento,
-    Inhabilitado,
-    Estado,
-    IDCarpeta
-FROM 
-    productos ";
+            string query = @"
+SELECT
+	RecID,
+	Codigo,
+	CodBarras,
+	Descripcion,
+	Fabricante,
+	IDTasaIVAVentas,
+	TipoProducto,
+	TipoImpuesto,
+	Descuento,
+	Inhabilitado,
+	Estado,
+	IDCarpeta
+FROM
+	productos ";
 
             var result = this.ExecuteQuery(query);
             return result;
@@ -36,20 +37,21 @@ FROM
         public List<ProductoTactica> GetAll()
         {
             string query = $@"
-SELECT 
-    RecID, 
-    Codigo, 
-    Descripcion, 
-    Fabricante, 
-    IDTasaIVAVentas, 
-    TipoProducto, 
-    TipoImpuesto, 
-    Descuento, 
-    Inhabilitado,
-    Estado,
-    IDCarpeta 
-FROM 
-    productos 
+SELECT
+	RecID,
+	Codigo,
+	CodBarras,
+	Descripcion,
+	Fabricante,
+	IDTasaIVAVentas,
+	TipoProducto,
+	TipoImpuesto,
+	Descuento,
+	Inhabilitado,
+	Estado,
+	IDCarpeta
+FROM
+	productos 
 WHERE 
     Estado = 0 AND 
     Inhabilitado = 0 ";

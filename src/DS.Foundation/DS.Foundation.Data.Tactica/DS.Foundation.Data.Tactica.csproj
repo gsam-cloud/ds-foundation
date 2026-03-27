@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.2.4</AssemblyVersion>
-    <FileVersion>8.2.4</FileVersion>
+    <AssemblyVersion>8.2.5</AssemblyVersion>
+    <FileVersion>8.2.5</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 
