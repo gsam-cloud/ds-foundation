@@ -24,7 +24,7 @@ namespace DS.Foundation.Authentication.Services
                     });
 
             //TODO: get system code from appsettings
-            descriptor.Issuer = _systemCode; 
+            descriptor.Issuer = _systemCode;
             descriptor.IssuedAt = DateTime.UtcNow;
             descriptor.Audience = _systemCode;
             descriptor.Expires = DateTime.UtcNow.AddDays(5);
@@ -42,6 +42,7 @@ namespace DS.Foundation.Authentication.Services
 
             var userToken = new UserToken();
             userToken.UserId = Convert.ToInt32(token.GetClaim(ClaimTypes.NameIdentifier).Value);
+            userToken.UserCode = token.GetClaim(ClaimTypes.NameIdentifier).Value;
             userToken.Username = token.GetClaim(ClaimTypes.Name).Value;
             userToken.TenantCode = token.GetClaim(ClaimTypes.GroupSid).Value;
             userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role).Value);
