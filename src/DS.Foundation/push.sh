@@ -16,9 +16,6 @@ echo
 dotnet nuget push **/DS.Foundation.Data.8.*.nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
 echo
 
-dotnet nuget push **/DS.Foundation.Data.Tactica.8.*.nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
 dotnet nuget push **/DS.Foundation.WebApi.8.*.nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
 echo
 
