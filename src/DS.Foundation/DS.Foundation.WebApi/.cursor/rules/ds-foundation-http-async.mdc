@@ -1,0 +1,46 @@
+---
+description: >-
+  Rutas HTTP/async en DS.Foundation: priorizar await, conservar API síncrona,
+  evitar bloqueos. Edita este archivo para ajustar políticas (p. ej. Obsolete).
+globs: src/DS.Foundation/**/*.cs
+alwaysApply: false
+---
+
+# DS.Foundation — red y contratos async
+
+## Objetivo
+
+Reducir `.Result`, `.Wait` y `GetAwaiter().GetResult()` en **I/O de red** sin romper consumidores: la API **recomendada** es async; la **síncrona se mantiene** por compatibilidad.
+
+## Política editable (no quitar sin revisar este archivo)
+
+- **No eliminar** métodos públicos síncronos existentes (`Send`, `SendAsJson`, `IHttpClient.Send`, etc.) salvo decisión explícita documentada en CHANGELOG y **major** SemVer.
+- Los métodos síncronos pueden **delegar** en la implementación async (p. ej. `Send` → `SendAsync(...).GetAwaiter().GetResult()` o equivalente) solo donde ya exista ese patrón de compatibilidad; evitar añadir **nuevos** bloqueos en código que ya sea `async`.
+- Marcar como `[Obsolete]` **solo si** el equipo lo activa aquí o en una regla hermana; por defecto **no** es obligatorio.
+
+## Reglas para código nuevo o refactor
+
+1. **Dentro de métodos `async`:** usar `await` para `HttpClient.SendAsync`, `ReadAsStringAsync`, y lecturas de contenido HTTP. **Prohibido** `.Result` / `.Wait` en esas rutas.
+2. **API nueva** que toque red: exponer `*Async(..., CancellationToken cancellationToken = default)` como camino principal; si hace falta paridad síncrona, añadir overload síncrono que delegue en el async (misma política de no eliminar API pública).
+3. **`CancellationToken`:** propagar desde el caller cuando exista; usar `CancellationToken.None` solo donde la API legacy no tenga token.
+4. **Comentarios:** en wrappers síncronos que delegan en async, un comentario breve: compatibilidad / posible deadlock si se llama desde contextos con sync context (opcional pero útil).
+
+## Áreas de referencia en el repo
+
+- `WebApiConsumerBase`, `WebApiGenericConsumer`, `IHttpClient` y implementaciones (`SimpleHttpClient`, `SmartHttpClient`).
+- `HttpDataFileUploader`, `DataFileHttpUploader`, `WebApiClient`.
+
+## Anti-patrones
+
+```csharp
+// Evitar dentro de métodos async:
+var x = await httpClient.SendAsync(...);
+var body = x.Content.ReadAsStringAsync().Result; // mal
+
+// Preferir:
+var body = await x.Content.ReadAsStringAsync(); // bien
+```
+
+## Cómo cambiar la política
+
+Edita este `.mdc` (u otra regla en `.cursor/rules/`): por ejemplo activar obligatoriedad de `[Obsolete]` en overloads sync, o acotar qué assemblies aplican.

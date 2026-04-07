@@ -12,6 +12,8 @@ namespace DS.Foundation.DataIntegration
 {
     public class DataFileHttpUploader
     {
+        private static readonly HttpClient SharedHttpClient = new HttpClient();
+
         string userAgent;
         public DataFileHttpUploader(string userAgent = "HttpUploader")
         {
@@ -34,18 +36,23 @@ namespace DS.Foundation.DataIntegration
             var str = System.Text.Encoding.Default.GetString(resp);
             return str;
         }
-        private string UploadMultipart(
-            byte[] file, 
-            string name, 
-            string filename, 
-            string contentType, 
-            string url)
+        private async Task<string> UploadMultipartAsync(
+            byte[] file,
+            string name,
+            string filename,
+            string contentType,
+            string url,
+            CancellationToken cancellationToken)
         {
             var ticks = DateTime.Now.Ticks;
             var boundary = "-----" + ticks.ToString("x");
 
             var requestMessage = new HttpRequestMessage(HttpMethod.Post, url);
             requestMessage.Headers.ExpectContinue = false;
+            if (!string.IsNullOrEmpty(userAgent))
+            {
+                requestMessage.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+            }
 
             var multiPartContent = new MultipartFormDataContent(boundary);
             var byteArrayContent = new ByteArrayContent(file);
@@ -53,20 +60,16 @@ namespace DS.Foundation.DataIntegration
             multiPartContent.Add(byteArrayContent, name, filename);
             requestMessage.Content = multiPartContent;
 
-            var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
             try
             {
-                var httpRequest = httpClient.SendAsync(requestMessage, HttpCompletionOption.ResponseContentRead, CancellationToken.None);
-                var httpResponse = httpRequest.Result;
-                var statusCode = httpResponse.StatusCode;
-                var responseContent = httpResponse.Content;
+                var httpResponse = await SharedHttpClient
+                    .SendAsync(requestMessage, HttpCompletionOption.ResponseContentRead, cancellationToken)
+                    .ConfigureAwait(false);
 
+                var responseContent = httpResponse.Content;
                 if (responseContent != null)
                 {
-                    var stringContentsTask = responseContent.ReadAsStringAsync();
-                    var stringContents = stringContentsTask.Result;
-                    return stringContents;
+                    return await responseContent.ReadAsStringAsync().ConfigureAwait(false);
                 }
                 return "";
             }
@@ -78,19 +81,19 @@ namespace DS.Foundation.DataIntegration
         }
 
         public string Send(
-            DataFile dataFile, 
+            DataFile dataFile,
             string url)
         {
             using (var ms = new MemoryStream())
             {
                 dataFile.CopyTo(ms);
-                var content = UploadMultipart(
+                return UploadMultipartAsync(
                     ms.ToArray(),
                     dataFile.Name,
                     dataFile.FileName,
                     dataFile.ContentType,
-                    url);
-                return content;
+                    url,
+                    CancellationToken.None).GetAwaiter().GetResult();
             }
         }
 

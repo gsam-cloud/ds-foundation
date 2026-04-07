@@ -31,7 +31,7 @@ namespace DS.Foundation.WebApi.Consumer
 
         public HttpResponseMessage Send(WebApiRequest request)
         {
-            return this.SendAsync(request, new CancellationToken()).Result;
+            return SendAsync(request, CancellationToken.None).GetAwaiter().GetResult();
         }
         public async Task<HttpResponseMessage> SendAsync(
             WebApiRequest request,
@@ -77,13 +77,13 @@ namespace DS.Foundation.WebApi.Consumer
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
                 if (httpRequest.Content != null)
                 {
-                    evento.HttpRequestBody = httpRequest.Content.ReadAsStringAsync().Result;
+                    evento.HttpRequestBody = await httpRequest.Content.ReadAsStringAsync().ConfigureAwait(false);
                 }
 
                 //envio de la peticion al cliente
-                httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation);
+                httpResponse = await this.context.Client.SendAsync(httpRequest, cancellation).ConfigureAwait(false);
 
-                var content = httpResponse.Content.ReadAsStringAsync().Result;
+                var content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
                 evento.HttpResponseBody = content;
                 evento.HttpResponseHeader = httpResponse.Headers.ToString();
                 evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;

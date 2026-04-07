@@ -13,8 +13,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.Authenticatio
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DS.Foundation.WebApi", "DS.Foundation.WebApi\DS.Foundation.WebApi.csproj", "{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Data.Tactica", "DS.Foundation.Data.Tactica\DS.Foundation.Data.Tactica.csproj", "{64B918BF-E695-87AB-9892-518AB2567133}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Licensing", "DS.Foundation.Licensing\DS.Foundation.Licensing.csproj", "{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS.Foundation.Automation", "DS.Foundation.Automation\DS.Foundation.Automation.csproj", "{8108B44B-CF9E-4E40-EDE5-1BFB3D9DF91E}"
@@ -45,10 +43,6 @@ Global
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BC6CB08-1277-462F-AF0F-EE2DDAD192EB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{64B918BF-E695-87AB-9892-518AB2567133}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{64B918BF-E695-87AB-9892-518AB2567133}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{64B918BF-E695-87AB-9892-518AB2567133}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{64B918BF-E695-87AB-9892-518AB2567133}.Release|Any CPU.Build.0 = Release|Any CPU
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{352BCEA6-E6DF-4CB3-BCE0-CDE3E8DEEFBF}.Release|Any CPU.ActiveCfg = Release|Any CPU

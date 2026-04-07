@@ -5,12 +5,11 @@ using DS.Foundation.WebApi.Logging;
 using DS.Foundation.WebApi.Security;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
-using System.Reflection.Emit;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DS.Foundation.WebApi.Client
@@ -46,9 +45,10 @@ namespace DS.Foundation.WebApi.Client
         }
 
         /// <summary>
-        /// Sirve para corregir irregularidades en el json para que se pueda deserializar correctamente.
+        /// Se invoca tras obtener la respuesta HTTP y leer el cuerpo como texto (antes de <see cref="JsonSerializer.Deserialize{TValue}(string)"/>).
+        /// Sirve para corregir irregularidades en el json o inspeccionar cabeceras/estado. Nota: el contenido de <paramref name="httpResponse"/> puede estar ya leído.
         /// </summary>
-        /// <param name="resp"></param>
+        /// <param name="httpResponse">Respuesta recibida; no es null cuando la petición completó antes de deserializar.</param>
         protected virtual void DoBeforeDeserialization(HttpResponseMessage httpResponse)
         {
 
@@ -83,7 +83,19 @@ namespace DS.Foundation.WebApi.Client
         {
             HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
 
-            var content = InternalExecute(endpoint, httpMethod, body);
+            var (content, httpResponse) = InternalExecuteAsync(
+                    endpoint,
+                    httpMethod,
+                    body,
+                    "application/json",
+                    CancellationToken.None)
+                .GetAwaiter().GetResult();
+
+            if (httpResponse != null)
+            {
+                DoBeforeDeserialization(httpResponse);
+            }
+
             var response = JsonSerializer.Deserialize<TResponse>(content);
 
             DoAfterDeserialization(response);
@@ -110,27 +122,34 @@ namespace DS.Foundation.WebApi.Client
 
         protected string InternalExecute(string endpoint, HttpMethod method, object param = null, string content_type = "application/json")
         {
+            return InternalExecuteAsync(endpoint, method, param, content_type, CancellationToken.None)
+                .GetAwaiter().GetResult().Content;
+        }
+
+        private async Task<(string Content, HttpResponseMessage HttpResponse)> InternalExecuteAsync(
+            string endpoint,
+            HttpMethod method,
+            object param = null,
+            string content_type = "application/json",
+            CancellationToken cancellationToken = default)
+        {
             string content = null;
+            HttpResponseMessage httpResponse = null;
             var evento = new WebApiLogEvent();
             var context = GetContext();
 
             try
             {
-                //var client = new RestClient(this.context.BaseUrl);
-                //client.Timeout = context.ClientTimeOut * 1000;
-                //var request = new RestRequest(endpoint, method
                 var client = context.Client;
                 var endpointFullname = this.context.BaseUrl + endpoint;
                 var httpRequest = new HttpRequestMessage(method, endpointFullname);
 
-                //si tengo los datos de autorizacion los uso en el request actual
                 if (context.Authorization != null)
                 {
                     FillAuthorization(httpRequest);
                 }
                 else
                 {
-                    //si tengo los datos de autenticacion, entonces genero los de authorizacion
                     if (context.Authentication != null)
                     {
                         var authData = context.Authorizer.Authorize(
@@ -154,23 +173,20 @@ namespace DS.Foundation.WebApi.Client
 
                 DoBeforeExecute(httpRequest);
 
-                //TODO: Metrics
-
-                //Loading event data
                 evento.BaseUrl = this.context.BaseUrl;
                 evento.EndPoint = endpoint;
                 evento.HttpRequestMethod = method.ToString();
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
                 evento.HttpRequestBody = httpRequest.Content?.ToString();
 
-                var httpResponse = client.Send(httpRequest);
+                httpResponse = await client.SendAsync(httpRequest, cancellationToken).ConfigureAwait(false);
 
                 DoAfterExecute(httpResponse);
 
                 var ticks = DateTime.UtcNow.Ticks;
                 var bagItemKey = $"{ticks}|{endpoint}";
                 this.context.BagContainer.Add(bagItemKey, httpResponse);
-                content = httpResponse.Content.ReadAsStringAsync().Result;
+                content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
 
                 evento.HttpResponseHeader = httpResponse.Headers.ToString();
                 evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
@@ -178,103 +194,12 @@ namespace DS.Foundation.WebApi.Client
                 evento.HttpResponseBody = content;
                 this.context.Logger.Information(evento);
 
-                return content;
-
-
-                //          
-
-                //    DoBeforeExecute(request);
-
-                //    request.OnBeforeDeserialization =
-                //        resp =>
-                //        {
-                //            this.DoBeforeDeserialization(resp);
-                //        };
-
-                //    var timeMeasure = new Stopwatch();
-                //    timeMeasure.Start();
-
-                //    var requestTask = client.ExecuteAsync<TResponse>(request);
-                //    var responseTask = requestTask.ContinueWith((t) =>
-                //    {
-                //        var statusCode = t.Result.StatusCode;
-                //        var responseStatus = t.Result.ResponseStatus;
-                //        var responseContent = t.Result.Content;
-                //        timeMeasure.Stop();
-                //        var duration = Convert.ToInt32(timeMeasure.Elapsed.TotalMilliseconds);
-                //        context.WebApiStatistics.Add(new WebApiStatistic() { Duration = duration, Endpoint = endpoint });
-
-                //        DoAfterExecute(t.Result);
-
-                //        try
-                //        {
-                //            response = t.Result.Data;
-                //            if (statusCode == HttpStatusCode.OK)
-                //            {
-                //                if (t.Result.ResponseStatus == ResponseStatus.Completed)
-                //                {
-
-
-                //                    this.LogInformation(string.Format("{0}: respuesta recibida", this.context.ApiName), duration, request, t.Result);
-                //                }
-                //                else
-                //                {
-                //                    var errMsg = string.Format(
-                //                        "{0}: respuesta recibida,  {1}: {2}",
-                //                        this.context.ApiName,
-                //                        t.Result.ResponseStatus.ToString(), t.Result.ErrorMessage);
-
-                //                    var error = new WebApiErrorMessage(LAYER, null, endpoint);
-                //                    error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
-                //                    context.WebApiMessages.Add(error);
-                //                    this.LogError(errMsg, null, duration, request, t.Result);
-                //                }
-                //            }
-                //            else
-                //            {
-                //                if ((int)statusCode == 429 && context.HandleTooManyRequests)
-                //                {
-                //                    //cuando el statucCode es 429 y la integracion maneja la respuesta de sigma
-                //                    //no mostrar error para evita que se llene el log.
-                //                }
-                //                else
-                //                {
-                //                    var errMsg = string.Format(
-                //                        "{0}: respuesta con error {1} ({2})",
-                //                        this.context.ApiName,
-                //                        t.Result.Content,
-                //                        t.Result.ErrorMessage);
-
-                //                    var error = new WebApiErrorMessage(LAYER, null, endpoint);
-                //                    error.Message = string.Format("{0} | StatusCode:{1}", errMsg, (int)statusCode);
-                //                    context.WebApiMessages.Add(error);
-                //                    this.LogError(errMsg, null, duration, request, t.Result);
-                //                }
-                //            }
-                //        }
-                //        catch (Exception ex)
-                //        {
-                //            var msg = string.Format("error procesando respuesta {0}", this.context.ApiName);
-                //            var exMsg = string.Format("{0} | {1}", msg, ex.Message);
-                //            var error = new WebApiErrorMessage(LAYER, ex, endpoint);
-                //            error.Message = exMsg;
-                //            context.WebApiMessages.Add(error);
-                //            this.LogError(msg, ex, duration, request, t.Result);
-                //        }
-
-                //        this.ResponseStatusCode = statusCode;
-                //        this.ResponseStatus = responseStatus;
-                //        this.ResponseContent = responseContent;
-
-                //    });
-
-                //responseTask.Wait();
-
+                return (content, httpResponse);
             }
             catch (Exception ex)
             {
                 this.context.Logger.Error(evento, ex);
-                return content;
+                return (content, httpResponse);
             }
         }
 

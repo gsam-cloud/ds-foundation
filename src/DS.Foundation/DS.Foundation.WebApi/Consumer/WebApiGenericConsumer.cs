@@ -26,9 +26,22 @@ namespace DS.Foundation.WebApi.Consumer
 
         public virtual T SendAsJson(WebApiRequest webApiRequest)
         {
-            var httpResponse = base.Send(webApiRequest);
-            var content = httpResponse.Content.ReadAsStringAsync().Result;
-            var response = JsonSerializer.Deserialize<T>(content);
+            return SendAsJsonAsync(webApiRequest, CancellationToken.None).GetAwaiter().GetResult();
+        }
+
+        /// <summary>
+        /// Llamada asincronica que devuelve una respuesta de tipo T deserealizada a partir del json contenido en la respuesta http
+        /// </summary>
+        /// <param name="webApiRequest"></param>
+        /// <param name="cancellation"></param>
+        /// <returns></returns>
+        public virtual async Task<T> SendAsJsonAsync(
+            WebApiRequest webApiRequest,
+            CancellationToken cancellation)
+        {
+            var httpResponse = await this.SendAsync(webApiRequest, cancellation).ConfigureAwait(false);
+            var content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
+            var result = JsonSerializer.Deserialize<T>(content);
 
             if (this.context.KeepDataRecords)
             {
@@ -45,27 +58,11 @@ namespace DS.Foundation.WebApi.Consumer
                 {
                     dataRecord.Type = tt.Name;
                 }
-                dataRecord.Value = response;
+                dataRecord.Value = result;
 
                 this.context.BagContainer.Add(dataRecord.Key, dataRecord);
             }
 
-            return response;
-        }
-
-        /// <summary>
-        /// Llamada asincronica que devuelve una respuesta de tipo T deserealizada a partir del json contenido en la respuesta http
-        /// </summary>
-        /// <param name="webApiRequest"></param>
-        /// <param name="cancellation"></param>
-        /// <returns></returns>
-        public virtual async Task<T> SendAsJsonAsync(
-            WebApiRequest webApiRequest,
-            CancellationToken cancellation)
-        {
-            var httpResponse = await this.SendAsync(webApiRequest, cancellation);
-            var content = await httpResponse.Content.ReadAsStringAsync();
-            var result = JsonSerializer.Deserialize<T>(content);
             return result;
         }
 

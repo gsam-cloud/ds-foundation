@@ -16,7 +16,7 @@ namespace DS.Foundation.WebApi.Http
 
         public HttpResponseMessage Send(HttpRequestMessage request)
         {
-            return this.SendAsync(request, new System.Threading.CancellationToken()).Result;
+            return SendAsync(request, System.Threading.CancellationToken.None).GetAwaiter().GetResult();
         }
     }
 }

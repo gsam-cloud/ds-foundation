@@ -10,13 +10,11 @@ namespace DS.Foundation.WebApi.Http
 {
     public class SmartHttpClient : HttpClient, IHttpClient
     {
-        private HttpCompletionOption cancellationToken;
-
         public SmartHttpClient() { }
 
         public HttpResponseMessage Send(HttpRequestMessage request)
         {
-            return this.SendAsync(request, new System.Threading.CancellationToken()).Result;
+            return SendAsync(request, CancellationToken.None).GetAwaiter().GetResult();
         }
 
         public override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

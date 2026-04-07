@@ -15,6 +15,8 @@ namespace DS.Foundation.WebApi.Http
 {
     public class HttpDataFileUploader
     {
+        private static readonly HttpClient SharedHttpClient = new HttpClient();
+
         DataLaneContext context;
         IWebApiLogger logger;
         string userAgent;
@@ -31,12 +33,13 @@ namespace DS.Foundation.WebApi.Http
             using (var ms = new MemoryStream())
             {
                 dataFile.CopyTo(ms);
-                var evento = UploadMultipart(
+                var evento = UploadMultipartAsync(
                     ms.ToArray(),
                     dataFile.Name,
                     dataFile.FileName,
                     dataFile.ContentType,
-                    url);
+                    url,
+                    CancellationToken.None).GetAwaiter().GetResult();
                 return evento;
             }
         }
@@ -63,18 +66,23 @@ namespace DS.Foundation.WebApi.Http
             return fullname;
         }
 
-        private WebApiLogEvent UploadMultipart(
+        private async Task<WebApiLogEvent> UploadMultipartAsync(
             byte[] file,
             string name,
             string filename,
             string contentType,
-            string url)
+            string url,
+            CancellationToken cancellationToken)
         {
             var ticks = DateTime.Now.Ticks;
             var boundary = "-----" + ticks.ToString("x");
 
             var httpRequest = new HttpRequestMessage(HttpMethod.Post, url);
             httpRequest.Headers.ExpectContinue = false;
+            if (!string.IsNullOrEmpty(userAgent))
+            {
+                httpRequest.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+            }
 
             var multiPartContent = new MultipartFormDataContent(boundary);
             var byteArrayContent = new ByteArrayContent(file);
@@ -82,9 +90,7 @@ namespace DS.Foundation.WebApi.Http
             multiPartContent.Add(byteArrayContent, name, filename);
             httpRequest.Content = multiPartContent;
 
-            var httpClient = new HttpClient();
             var evento = new WebApiLogEvent();
-            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
             try
             {
                 evento.BaseUrl = url;
@@ -96,13 +102,14 @@ namespace DS.Foundation.WebApi.Http
                 evento.HttpRequestHeader = httpRequest.Headers.ToString();
                 if (httpRequest.Content != null)
                 {
-                    evento.HttpRequestBody = httpRequest.Content.ReadAsStringAsync().Result;
+                    evento.HttpRequestBody = await httpRequest.Content.ReadAsStringAsync().ConfigureAwait(false);
                 }
 
-                var sendTask = httpClient.SendAsync(httpRequest, HttpCompletionOption.ResponseContentRead, CancellationToken.None);
-                var httpResponse = sendTask.Result;
+                var httpResponse = await SharedHttpClient
+                    .SendAsync(httpRequest, HttpCompletionOption.ResponseContentRead, cancellationToken)
+                    .ConfigureAwait(false);
 
-                var content = httpResponse.Content.ReadAsStringAsync().Result;
+                var content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
                 evento.HttpResponseBody = content;
                 evento.HttpResponseHeader = httpResponse.Headers.ToString();
                 evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
