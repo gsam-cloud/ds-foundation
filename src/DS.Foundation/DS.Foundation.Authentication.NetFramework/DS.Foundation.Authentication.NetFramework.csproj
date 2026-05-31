@@ -7,8 +7,8 @@
     <ProjectGuid>{CD6028D7-6F12-40BC-B649-FC928E8B1238}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>DS.Foundation.Authentication</RootNamespace>
-    <AssemblyName>DS.Foundation.Authentication</AssemblyName>
+    <RootNamespace>DS.Foundation.Authentication.NetFramework</RootNamespace>
+    <AssemblyName>DS.Foundation.Authentication.NetFramework</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>

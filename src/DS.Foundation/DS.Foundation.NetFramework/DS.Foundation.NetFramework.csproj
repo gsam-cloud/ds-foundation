@@ -109,6 +109,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /Y $(TargetDir)*.*  ..\..\..\..\..\lib\DS.Foundation.NetFramework\</PostBuildEvent>
+    <PostBuildEvent>if not exist "$(MSBuildProjectDirectory)\..\..\..\artifacts\lib\DS.Foundation.NetFramework\" mkdir "$(MSBuildProjectDirectory)\..\..\..\artifacts\lib\DS.Foundation.NetFramework\"
+xcopy /Y "$(TargetDir)*.*" "$(MSBuildProjectDirectory)\..\..\..\artifacts\lib\DS.Foundation.NetFramework\"</PostBuildEvent>
   </PropertyGroup>
 </Project>

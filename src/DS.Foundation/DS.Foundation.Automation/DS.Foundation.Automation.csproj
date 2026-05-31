@@ -7,6 +7,12 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
     <Title>DS.Foundation.Automation</Title>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Contratos para automatización y disparo de tareas.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>

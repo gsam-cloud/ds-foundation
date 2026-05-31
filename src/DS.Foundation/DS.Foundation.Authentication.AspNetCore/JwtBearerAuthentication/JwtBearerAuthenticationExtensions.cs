@@ -1,8 +1,7 @@
-﻿using Microsoft.AspNetCore.Hosting;
+using DS.Foundation.Authentication.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
@@ -32,19 +31,18 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
                     };
                 });
 
-            //convert authenticated token into a context item
+            services.AddHttpContextAccessor();
             services.AddScoped<JwtBearerAuthenticationMiddleware>();
 
-            //convert context item into an injectable object
             services.AddScoped<UserToken>(sp =>
             {
-                var context = sp.GetRequiredService<IHttpContextAccessor>().HttpContext!;
-                if (context.Items.ContainsKey(UserToken.AuthenticationObjectKey))
+                var context = sp.GetRequiredService<IHttpContextAccessor>().HttpContext;
+                if (context != null && context.Items.ContainsKey(UserToken.AuthenticationObjectKey))
                 {
                     var token = context.Items[UserToken.AuthenticationObjectKey];
-                    return (UserToken)token!;
+                    return (UserToken)token;
                 }
-                return default!;
+                return null;
             });
         }
     }

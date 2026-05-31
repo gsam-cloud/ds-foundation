@@ -1,18 +1,21 @@
-﻿using System.Security.Claims;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
 
 namespace DS.Foundation.Authentication
 {
     public class UserHelper
     {
-        ClaimsPrincipal principal;
+        private readonly ClaimsPrincipal principal;
+
         public UserHelper(ClaimsPrincipal principal)
         {
             this.principal = principal;
         }
 
-        public int UserId => int.Parse(principal.FindFirstValue(ClaimTypes.NameIdentifier) ?? "0");
-        public string Username => principal.FindFirstValue(ClaimTypes.Name) ?? "";
-        public string Nickname => principal.FindFirstValue("Nickname") ?? "";
+        public int UserId => int.Parse(GetClaimValue(ClaimTypes.NameIdentifier) ?? "0");
+        public string Username => GetClaimValue(ClaimTypes.Name) ?? "";
+        public string Nickname => GetClaimValue("Nickname") ?? "";
         public List<string> Roles => principal.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
         public bool IsInRole(string role) => principal.IsInRole(role);
 
@@ -25,5 +28,9 @@ namespace DS.Foundation.Authentication
             return false;
         }
 
+        private string GetClaimValue(string claimType)
+        {
+            return principal.FindFirst(claimType)?.Value;
+        }
     }
 }

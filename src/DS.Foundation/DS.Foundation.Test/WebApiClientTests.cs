@@ -49,7 +49,7 @@ namespace DS.Foundation.Test
             public string Code { get; set; } = "";
             public string Nombre { get; set; } = "";
         };
-        [Fact]
+        [Fact(Skip = "Integration test: requires external CRM APIs.")]
         public void CrmTest()
         {
             var ctx = new WebApiClientContext();

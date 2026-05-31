@@ -6,7 +6,13 @@
     <AssemblyVersion>8.2.9</AssemblyVersion>
     <FileVersion>8.2.9</FileVersion>
     <Version>$(AssemblyVersion)</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Núcleo fundacional: opciones, servicios, extensibilidad y utilidades compartidas.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <Folder Include="AppEvent\" />

@@ -6,7 +6,13 @@
     <AssemblyVersion>8.2.5</AssemblyVersion>
     <FileVersion>8.2.5</FileVersion>
     <Version>$(AssemblyVersion)</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Acceso a datos, DbManagers multi-motor y FluentMigrator.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <IsAotCompatible>False</IsAotCompatible>

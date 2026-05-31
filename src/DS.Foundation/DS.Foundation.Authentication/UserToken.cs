@@ -1,23 +1,18 @@
-﻿using Microsoft.Extensions.ObjectPool;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace DS.Foundation.Authentication
 {
     public class UserToken
     {
-        public static readonly object AuthenticationObjectKey = new();
+        public static readonly object AuthenticationObjectKey = new object();
 
         [JsonPropertyName("I")]
         public long UserId { get; set; } = 0;
 
         [JsonPropertyName("C")]
         public string UserCode { get; set; } = "";
-        
+
         [JsonPropertyName("U")]
         public string Username { get; set; } = "";
 
@@ -25,7 +20,7 @@ namespace DS.Foundation.Authentication
         public string TenantCode { get; set; } = "";
 
         [JsonPropertyName("R")]
-        public List<string> Roles { get; set; } = new List<string>(0);
+        public List<string> Roles { get; set; } = new List<string>();
 
         public string GetRolesAsString()
         {
@@ -36,7 +31,7 @@ namespace DS.Foundation.Authentication
         public void SetRolesAsString(string roles)
         {
             if (string.IsNullOrEmpty(roles)) return;
-            var array = roles.Split("|");
+            var array = roles.Split('|');
             Roles = new List<string>(array);
         }
     }

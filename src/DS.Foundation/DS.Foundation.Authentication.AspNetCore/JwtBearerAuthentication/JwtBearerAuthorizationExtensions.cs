@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
@@ -19,10 +19,16 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
             });
         }
 
-        public static void UseJwtBearerAuthorization(this WebApplication app, IConfiguration configuration)
+        public static void UseJwtBearerAuthorization(this IApplicationBuilder app, IConfiguration configuration)
         {
             app.UseAuthorization();
             app.UseMiddleware<JwtBearerAuthenticationMiddleware>();
+        }
+
+        [Obsolete("Use IApplicationBuilder overload and call MapControllers().RequireAuthorization() on WebApplication when needed.")]
+        public static void UseJwtBearerAuthorization(this WebApplication app, IConfiguration configuration)
+        {
+            ((IApplicationBuilder)app).UseJwtBearerAuthorization(configuration);
             app.MapControllers().RequireAuthorization();
         }
     }
