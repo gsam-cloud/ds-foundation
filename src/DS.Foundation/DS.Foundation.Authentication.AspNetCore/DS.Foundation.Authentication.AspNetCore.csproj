@@ -4,8 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>8.4.0</AssemblyVersion>
-    <FileVersion>8.4.0</FileVersion>
+    <AssemblyVersion>8.3.1</AssemblyVersion>
+    <FileVersion>8.3.1</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.2.5</AssemblyVersion>
-    <FileVersion>8.2.5</FileVersion>
+    <AssemblyVersion>8.3.1</AssemblyVersion>
+    <FileVersion>8.3.1</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Acceso a datos, DbManagers multi-motor y FluentMigrator.</Description>
