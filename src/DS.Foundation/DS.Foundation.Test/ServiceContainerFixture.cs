@@ -1,4 +1,5 @@
-﻿using DS.Foundation.Services;
+﻿using DS.Foundation.Authentication.Configuration;
+using DS.Foundation.Services;
 using DS.Foundation.Services.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,6 +24,7 @@ namespace DS.Foundation.Test
                                     .Build();
 
             services.AddSingleton<IConfiguration>(configuration);
+            services.AddJwtAuthentication(configuration);
             services.AddFoundationServices(new IServiceRepository[]
             {
                 new DS.Foundation.Services.ServiceRepository(),

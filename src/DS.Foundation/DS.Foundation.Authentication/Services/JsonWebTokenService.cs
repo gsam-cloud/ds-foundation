@@ -1,4 +1,6 @@
-﻿using DS.Foundation.Services.Extensions;
+﻿using DS.Foundation.Authentication.Configuration;
+using DS.Foundation.Services.Extensions;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -9,44 +11,78 @@ namespace DS.Foundation.Authentication.Services
 {
     public class JsonWebTokenService : IFoundationService
     {
-        private const string _systemCode = "7CBDE";
-        private const string _secretKey = "jArxMFEPHYfF9SGx49hAI1l2fWFexVsz";
+        private readonly JwtAuthenticationOptions _options;
         private readonly JsonWebTokenHandler _jsonWebTokenHandler = new JsonWebTokenHandler();
+
+        public JsonWebTokenService(IOptions<JwtAuthenticationOptions> options)
+        {
+            _options = options.Value;
+        }
 
         public string CreateJwtFromToken(UserToken token)
         {
-            var descriptor = new SecurityTokenDescriptor();
-            descriptor.Subject = new ClaimsIdentity(new Claim[]
-                    {
-                        new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
-                        new Claim(ClaimTypes.Name, token.Username),
-                        new Claim(ClaimTypes.Role, token.GetRolesAsString()),
-                        new Claim(ClaimTypes.GroupSid, token.TenantCode),
-                    });
+            _options.Validate();
 
-            //TODO: get system code from appsettings
-            descriptor.Issuer = _systemCode;
-            descriptor.IssuedAt = DateTime.UtcNow;
-            descriptor.Audience = _systemCode;
-            descriptor.Expires = DateTime.UtcNow.AddDays(5);
+            var descriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new Claim[]
+                {
+                    new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
+                    new Claim(ClaimTypes.Name, token.Username),
+                    new Claim(ClaimTypes.Role, token.GetRolesAsString()),
+                    new Claim(ClaimTypes.GroupSid, token.TenantCode),
+                }),
+                Issuer = _options.Issuer,
+                IssuedAt = DateTime.UtcNow,
+                Audience = _options.Audience,
+                Expires = DateTime.UtcNow.AddMinutes(_options.TokenLifetimeMinutes),
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.SecretKey)),
+                    SecurityAlgorithms.HmacSha256),
+            };
 
-            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));
-            descriptor.SigningCredentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
-
-            var jwt = _jsonWebTokenHandler.CreateToken(descriptor);
-            return jwt.ToString();
+            return _jsonWebTokenHandler.CreateToken(descriptor);
         }
 
+        public bool TryValidateAndCreateUserToken(string jwt, out UserToken userToken)
+        {
+            userToken = null;
+
+            if (string.IsNullOrWhiteSpace(jwt))
+            {
+                return false;
+            }
+
+            try
+            {
+                _options.Validate();
+                var validationParameters = JwtTokenValidation.CreateValidationParameters(_options);
+                var validationResult = _jsonWebTokenHandler.ValidateTokenAsync(jwt, validationParameters).GetAwaiter().GetResult();
+                if (!validationResult.IsValid)
+                {
+                    return false;
+                }
+
+                userToken = UserTokenMapper.FromClaimsPrincipal(new ClaimsPrincipal(validationResult.ClaimsIdentity));
+                return userToken != null;
+            }
+            catch (SecurityTokenException)
+            {
+                return false;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+        }
+
+        [Obsolete("Use TryValidateAndCreateUserToken instead.")]
         public UserToken CreateTokenFromJwt(string jwt)
         {
-            var token = _jsonWebTokenHandler.ReadJsonWebToken(jwt);
-
-            var userToken = new UserToken();
-            userToken.UserId = Convert.ToInt32(token.GetClaim(ClaimTypes.NameIdentifier).Value);
-            userToken.UserCode = token.GetClaim(ClaimTypes.NameIdentifier).Value;
-            userToken.Username = token.GetClaim(ClaimTypes.Name).Value;
-            userToken.TenantCode = token.GetClaim(ClaimTypes.GroupSid).Value;
-            userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role).Value);
+            if (!TryValidateAndCreateUserToken(jwt, out var userToken))
+            {
+                throw new SecurityTokenValidationException("Invalid JWT.");
+            }
 
             return userToken;
         }

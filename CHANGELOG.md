@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.4.0
+
+### Authentication (breaking)
+
+- JWT: validación criptográfica real (firma, issuer, audience, expiración).
+- Nueva configuración obligatoria `Authentication:Jwt` (`Issuer`, `Audience`, `SecretKey`, etc.).
+- Eliminado `JwtBearerAuthenticationMiddleware`; usar pipeline estándar `UseAuthentication()` + `UseAuthorization()`.
+- `JsonWebTokenService.CreateTokenFromJwt` obsoleto; usar `TryValidateAndCreateUserToken`.
+- `UserToken` inyectado en ASP.NET Core se obtiene desde `HttpContext.User`, no desde parseo manual del header.
+- Rotar `SecretKey` en producción (la clave embebida anterior queda comprometida).
+
 ## 8.3.0
 
 ### Authentication (breaking)

@@ -8,7 +8,7 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
 {
     public static class JwtBearerAuthorizationExtensions
     {
-        public static void AddJwtBearerAuthorization(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddJwtBearerAuthorization(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddAuthorization(x =>
             {
@@ -17,12 +17,13 @@ namespace DS.Foundation.Authentication.JwtBearerAuthentication
                     .RequireAuthenticatedUser()
                     .Build();
             });
+
+            return services;
         }
 
         public static void UseJwtBearerAuthorization(this IApplicationBuilder app, IConfiguration configuration)
         {
             app.UseAuthorization();
-            app.UseMiddleware<JwtBearerAuthenticationMiddleware>();
         }
 
         [Obsolete("Use IApplicationBuilder overload and call MapControllers().RequireAuthorization() on WebApplication when needed.")]
