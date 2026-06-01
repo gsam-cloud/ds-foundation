@@ -5,7 +5,7 @@
 ### Authentication (breaking)
 
 - JWT: validación criptográfica real (firma, issuer, audience, expiración).
-- Nueva configuración obligatoria `Authentication:Jwt` (`Issuer`, `Audience`, `SecretKey`, etc.).
+- Nueva configuración obligatoria `System:Authentication:Jwt` (`Issuer`, `Audience`, `SecretKey`, etc.).
 - Eliminado `JwtBearerAuthenticationMiddleware`; usar pipeline estándar `UseAuthentication()` + `UseAuthorization()`.
 - `JsonWebTokenService.CreateTokenFromJwt` obsoleto; usar `TryValidateAndCreateUserToken`.
 - `UserToken` inyectado en ASP.NET Core se obtiene desde `HttpContext.User`, no desde parseo manual del header.

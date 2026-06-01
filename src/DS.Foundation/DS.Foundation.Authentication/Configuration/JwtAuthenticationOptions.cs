@@ -5,7 +5,7 @@ namespace DS.Foundation.Authentication.Configuration
 {
     public class JwtAuthenticationOptions
     {
-        public const string SectionName = "Authentication:Jwt";
+        public const string SectionName = "System:Authentication:Jwt";
 
         public string Issuer { get; set; } = "";
 
@@ -23,22 +23,22 @@ namespace DS.Foundation.Authentication.Configuration
         {
             if (string.IsNullOrWhiteSpace(Issuer))
             {
-                throw new InvalidOperationException($"Authentication:Jwt:{nameof(Issuer)} is required.");
+                throw new InvalidOperationException($"{SectionName}:{nameof(Issuer)} is required.");
             }
 
             if (string.IsNullOrWhiteSpace(Audience))
             {
-                throw new InvalidOperationException($"Authentication:Jwt:{nameof(Audience)} is required.");
+                throw new InvalidOperationException($"{SectionName}:{nameof(Audience)} is required.");
             }
 
             if (string.IsNullOrWhiteSpace(SecretKey))
             {
-                throw new InvalidOperationException($"Authentication:Jwt:{nameof(SecretKey)} is required.");
+                throw new InvalidOperationException($"{SectionName}:{nameof(SecretKey)} is required.");
             }
 
             if (Encoding.UTF8.GetByteCount(SecretKey) < 32)
             {
-                throw new InvalidOperationException($"Authentication:Jwt:{nameof(SecretKey)} must be at least 32 bytes.");
+                throw new InvalidOperationException($"{SectionName}:{nameof(SecretKey)} must be at least 32 bytes.");
             }
         }
     }

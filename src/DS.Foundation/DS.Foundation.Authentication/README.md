@@ -18,13 +18,15 @@ Biblioteca fundacional de autenticación **sin dependencias de ASP.NET Core**.
 
 ```json
 {
-  "Authentication": {
-    "Jwt": {
-      "Issuer": "your-system-code",
-      "Audience": "your-system-code",
-      "SecretKey": "<minimum-32-bytes-secret>",
-      "TokenLifetimeMinutes": 60,
-      "ClockSkewSeconds": 30
+  "System": {
+    "Authentication": {
+      "Jwt": {
+        "Issuer": "your-system-code",
+        "Audience": "your-system-code",
+        "SecretKey": "<minimum-32-bytes-secret>",
+        "TokenLifetimeMinutes": 60,
+        "ClockSkewSeconds": 30
+      }
     }
   }
 }

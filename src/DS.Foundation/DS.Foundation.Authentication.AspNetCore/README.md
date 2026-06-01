@@ -6,7 +6,7 @@ Integración con **ASP.NET Core 8** para autenticación DS.
 
 - Paquete **DS.Foundation.Authentication** (misma versión).
 - Host `net8.0` o superior.
-- Sección `Authentication:Jwt` en configuración (User Secrets, Key Vault, etc.).
+- Sección `System:Authentication:Jwt` en configuración (User Secrets, Key Vault, etc.).
 
 ## Registro
 
@@ -35,7 +35,7 @@ app.MapControllers().RequireAuthorization();
 
 - Eliminado `JwtBearerAuthenticationMiddleware` (parseo sin validación).
 - JwtBearer valida firma, issuer, audience y expiración.
-- `SecretKey` y demás opciones JWT deben configurarse en `Authentication:Jwt`.
+- `SecretKey` y demás opciones JWT deben configurarse en `System:Authentication:Jwt`.
 
 ## Cambio 8.3.0
 
