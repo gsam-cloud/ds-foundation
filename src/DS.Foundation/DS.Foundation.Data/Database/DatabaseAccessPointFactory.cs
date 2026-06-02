@@ -7,7 +7,7 @@ namespace DS.Foundation.Data.Database
     public class DatabaseAccessPointFactory
     {
         DbEngine engine;
-        public DatabaseAccessPointFactory(DbEngine engine = DbEngine.MySql)
+        public DatabaseAccessPointFactory(DbEngine engine = DbEngine.MySQL)
         {
             this.engine = engine;
         }
@@ -30,44 +30,41 @@ namespace DS.Foundation.Data.Database
                 return $"Server={options.Host};" +
                     $"Port={options.Port};" +
                     $"Database={options.Path};" +
-                    $"Uid={options.Security.Username};" +
-                    $"Pwd={options.Security.Password}";
+                    $"User ID={options.Security.Username};" +
+                    $"Password={options.Security.Password}";
             }
             else if (engine == DbEngine.SqlServer)
             {
-                return $"Server={options.Host};" +
-                    $"Port={options.Port};" +
+                return $"Server={options.Host},{options.Port};" +
                     $"Database={options.Path};" +
-                    $"Uid={options.Security.Username};" +
-                    $"Pwd={options.Security.Password}";
+                    $"User ID={options.Security.Username};" +
+                    $"Password={options.Security.Password}";
             }
             else if (engine == DbEngine.PostgreSQL)
             {
-                return $"Server={options.Host};" +
+                return $"Host={options.Host};" +
                     $"Port={options.Port};" +
                     $"Database={options.Path};" +
-                    $"Uid={options.Security.Username};" +
-                    $"Pwd={options.Security.Password}";
+                    $"Username={options.Security.Username};" +
+                    $"Password={options.Security.Password}";
             }
             else if (engine == DbEngine.Oracle)
             {
-                return $"Server={options.Host};" +
-                    $"Port={options.Port};" +
-                    $"Database={options.Path};" +
-                    $"Uid={options.Security.Username};" +
-                    $"Pwd={options.Security.Password}";
+                return $"Data Source={options.Host}:{options.Port}/{options.Path};" +
+                    $"User ID={options.Security.Username};" +
+                    $"Password={options.Security.Password}";
             }
             else if (engine == DbEngine.SQLite)
             {
                 return $"Data Source={options.Path};";
-            }   
+            }
             else if (engine == DbEngine.MariaDB)
             {
                 return $"Server={options.Host};" +
                     $"Port={options.Port};" +
                     $"Database={options.Path};" +
-                    $"Uid={options.Security.Username};" +
-                    $"Pwd={options.Security.Password}";
+                    $"User ID={options.Security.Username};" +
+                    $"Password={options.Security.Password}";
             }
 
             return "";

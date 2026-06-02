@@ -118,7 +118,7 @@ namespace DS.Foundation.Data.FluentMigrator
             {
                 bool use_engine = false;
 #if USE_MYSQL
-                if (dap.Engine == DbEngine.MySql)
+                if (dap.Engine == DbEngine.MySQL)
                 {
                     builder = builder.AddMySql8();
                     use_engine = true;
@@ -132,9 +132,16 @@ namespace DS.Foundation.Data.FluentMigrator
                 }
 #endif
 #if USE_PGSQL
-                if (dap.Engine == DbEngine.Postgres)
+                if (dap.Engine == DbEngine.PostgreSQL)
                 {
                     builder = builder.AddPostgres();
+                    use_engine = true;
+                }
+#endif
+#if USE_MARIA
+                if (dap.Engine == DbEngine.MariaDB)
+                {
+                    builder = builder.AddMySql8();
                     use_engine = true;
                 }
 #endif
