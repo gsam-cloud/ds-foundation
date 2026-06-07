@@ -38,7 +38,8 @@ namespace DS.Foundation.Data.Database
                 return $"Server={options.Host},{options.Port};" +
                     $"Database={options.Path};" +
                     $"User ID={options.Security.Username};" +
-                    $"Password={options.Security.Password}";
+                    $"Password={options.Security.Password};" +
+                    $"TrustServerCertificate=True;";
             }
             else if (engine == DbEngine.PostgreSQL)
             {
