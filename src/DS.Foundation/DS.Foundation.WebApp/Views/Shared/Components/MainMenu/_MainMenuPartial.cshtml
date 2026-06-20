@@ -1,0 +1,35 @@
+@model IEnumerable<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>
+
+@{
+    bool isRoot = ViewData["IsRoot"] as bool? ?? true;
+}
+
+@foreach (var menu in Model)
+{
+    @if (menu.Children.Any())
+    {
+        <li class="nav-item @(isRoot ? "dropdown" : "dropdown-submenu")">
+            <a class="nav-link dropdown-toggle text-light @(isRoot ? "" : "dropdown-item")"
+               data-bs-toggle="@(isRoot ? "dropdown" : "")" 
+               role="button"
+               href="#">
+                @menu.Content
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-primary dropdown-blue">
+                <partial name="~/Views/Shared/Components/MainMenu/_MainMenuPartial.cshtml"
+                         model="menu.Children"
+                         view-data='new ViewDataDictionary(ViewData) { ["IsRoot"] = false }' />
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="dropdown-item text-light"
+               href="@(string.IsNullOrEmpty(menu.Url) ? "#" : menu.Url)">
+                @menu.Content
+            </a>
+        </li>
+    }
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <RootNamespace>DS.Foundation.WebApp</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <PackageId>DS.Foundation.WebApp</PackageId>
+    <Authors>HQS</Authors>
+    <Description>Reusable ASP.NET Core WebApp UI components (MainMenu ViewComponent, tag helpers).</Description>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <FileVersion>8.3.0</FileVersion>
+    <AssemblyVersion>8.3.0</AssemblyVersion>
+    <Version>$(AssemblyVersion)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="DS.Foundation" Version="8.2.6" />
+  </ItemGroup>
+
+</Project>
