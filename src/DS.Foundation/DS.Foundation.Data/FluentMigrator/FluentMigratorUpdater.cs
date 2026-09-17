@@ -79,7 +79,7 @@ namespace DS.Foundation.Data.FluentMigrator
         /// <param name="tag">cuando se indica, se ejecutan unicamente las migrations que tienen el tag especificado</param>
         public void Run(string tag = "")
         {
-            var fluentMigrationServiceProvider = CreateFluentMigrationServiceProvider();
+            var fluentMigrationServiceProvider = CreateFluentMigrationServiceProvider(tag);
 
             // Put the database update into a scope to ensure
             // that all resources will be disposed.
