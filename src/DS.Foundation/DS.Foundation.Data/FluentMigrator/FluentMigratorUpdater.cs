@@ -2,6 +2,7 @@
 using DS.Foundation.Configuration.Options;
 using FluentMigrator.Runner;
 using FluentMigrator.Runner.Conventions;
+using FluentMigrator.Runner.Initialization;
 using FluentMigrator.Runner.VersionTableInfo;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -104,7 +105,7 @@ namespace DS.Foundation.Data.FluentMigrator
         /// <summary>
         /// Configure the dependency injection services
         /// </sumamry>
-        private IServiceProvider CreateFluentMigrationServiceProvider()
+        private IServiceProvider CreateFluentMigrationServiceProvider(string tag)
         {
 
             var services = new ServiceCollection();
@@ -159,6 +160,13 @@ namespace DS.Foundation.Data.FluentMigrator
                 builder = builder.WithGlobalConnectionString(dap.ConnectionString);
                 // Define the assembly containing the migrations
                 builder = builder.ScanIn(this.assemblies).For.Migrations();
+            })
+            .Configure<RunnerOptions>(opt =>
+            {
+                if (!string.IsNullOrEmpty(tag))
+                {
+                    opt.Tags = new[] { tag };
+                }
             })
             //enable custom version table
             .AddScoped(typeof(IVersionTableMetaData), versionTableMetadataType)
