@@ -72,7 +72,11 @@ namespace DS.Foundation.Data.FluentMigrator
             return this;
         }
 
-        public void Run()
+        /// <summary>
+        /// Ejecuta las migrations pendientes de aplicacion en la base de datos.
+        /// </summary>
+        /// <param name="tag">cuando se indica, se ejecutan unicamente las migrations que tienen el tag especificado</param>
+        public void Run(string tag = "")
         {
             var fluentMigrationServiceProvider = CreateFluentMigrationServiceProvider();
 
