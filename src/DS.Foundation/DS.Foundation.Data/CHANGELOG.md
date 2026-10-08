@@ -2,12 +2,11 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 9.0.0 - 2026-10-08
+## 8.4.0 - 2026-10-08
 
-### Eliminado (incompatible)
+### Obsoleto
 
-- `FluentMigratorUpdater.ScanInExecutingAssembly()`. Escaneaba el ensamblado DS.Foundation.Data y no el de la aplicación, así que nunca encontraba sus migraciones. Migración: reemplazar la llamada por `ScanIn(typeof(UnaMigracion).Assembly)`.
-- Se eliminó sin pasar antes por `[Obsolete]`, por decisión explícita.
+- `FluentMigratorUpdater.ScanInExecutingAssembly()` queda marcado `[Obsolete]` y se eliminará en la próxima versión mayor. Escanea el ensamblado DS.Foundation.Data y no el de la aplicación, así que nunca encuentra sus migraciones. Reemplazar la llamada por `ScanIn(typeof(UnaMigracion).Assembly)`.
 
 ### Documentación
 

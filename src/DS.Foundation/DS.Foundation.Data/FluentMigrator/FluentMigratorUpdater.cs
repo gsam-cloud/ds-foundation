@@ -48,6 +48,13 @@ namespace DS.Foundation.Data.FluentMigrator
             return this;
         }
 
+        [Obsolete("Scans DS.Foundation.Data instead of the application's assembly, so it never finds its migrations. Use ScanIn(typeof(AnyMigration).Assembly) instead.")]
+        public FluentMigratorUpdater ScanInExecutingAssembly()
+        {
+            this.assemblies = new Assembly[] { Assembly.GetExecutingAssembly() };
+            return this;
+        }
+
         public FluentMigratorUpdater ScanInCallingAssembly()
         {
             this.assemblies = new Assembly[] { Assembly.GetCallingAssembly() };

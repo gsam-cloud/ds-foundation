@@ -21,7 +21,7 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
-- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 9.0.0, que elimina `ScanInExecutingAssembly`; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
+- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 8.4.0, que marca `ScanInExecutingAssembly` como obsoleto; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
 
 ## Fase 2: XML docs completos
 
@@ -69,7 +69,7 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 
 ## Próxima versión mayor de cada paquete
 
-- Eliminar los miembros marcados `[Obsolete]`.
+- Eliminar los miembros marcados `[Obsolete]` (por ejemplo `FluentMigratorUpdater.ScanInExecutingAssembly` en `DS.Foundation.Data` 9.0.0).
 - Reducir la superficie pública: pasar a `internal` lo que los consumidores no necesitan.
 
 ## Decisiones pendientes

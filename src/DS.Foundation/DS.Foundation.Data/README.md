@@ -14,7 +14,7 @@ Acceso a datos común para aplicaciones DS:
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Data" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.Data" Version="8.4.0" />
 ```
 
 ## Registro
@@ -103,7 +103,7 @@ manager.Reset();                               // DROP DATABASE + CREATE DATABAS
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `Exception: database engine not supported` | `FluentMigratorUpdater` con SQLite, Oracle o sin `Engine` | Usar SQL Server, PostgreSQL, MySQL o MariaDB |
-| No compila `ScanInExecutingAssembly()` | Se eliminó en 9.0.0 | Usar `ScanIn(typeof(UnaMigracion).Assembly)` |
+| No se aplica ninguna migración con `ScanInExecutingAssembly()` (advertencia CS0618) | Está obsoleto: escanea DS.Foundation.Data y no su ensamblado | Usar `ScanIn(typeof(UnaMigracion).Assembly)` |
 | No se aplica ninguna migración con `ScanInCallingAssembly()` | Escanea el ensamblado que llama al método, que puede no ser el de las migraciones | Usar `ScanIn(typeof(UnaMigracion).Assembly)` |
 | `Run()` falla sin haber llamado a `ScanIn…` | No hay ensamblados para escanear | Llamar a un método `ScanIn…` antes de `Run` |
 | `IndexOutOfRangeException` o `ArgumentException` al crear un `*DbManager` | La cadena de conexión se separa con `Split(';')` y `Split('=')`: falla con valores que contienen `;` o con claves repetidas, y un valor con `=` se corta | Evitar esos caracteres en los valores o usar el cliente ADO.NET directamente |
