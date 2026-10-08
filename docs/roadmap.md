@@ -9,17 +9,19 @@ Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y t
 - **Revocar las credenciales de `src/DS.Foundation/push.sh`.** El script tiene en texto plano la API key de nuget.org y un token del registro NuGet de Gitea, y ambos están en el historial de git. Revocarlos, generar nuevos y pasarlos al script por variables de entorno.
 - **Rotar las credenciales de los tests** (`DS.Foundation.Test/WebApiClientTests.cs`, `DS.Foundation.Test/appsettings.json`). El historial de git no se reescribe.
 - **Cifrado:** `DsCryptographyService` siempre usa la clave e IV fijos de `CryptographyOptions`, que son públicos porque están compilados en un paquete de nuget.org. Hay datos cifrados con ellos.
+- **Cifrado (`Cryptography` estática):** `Encrypt256`/`Decrypt256` tienen otra clave e IV fijos en el código y además fallan siempre con `CryptographicException` (configuran TripleDES con un tamaño de bloque inválido). Decidir si se eliminan en la próxima versión mayor.
 - **JWT:** cualquier cambio se planifica aparte y solo por indicación explícita.
 
-## Fase 1: documentación empaquetada (en curso)
+## Fase 1: documentación empaquetada (completa, pendiente de publicar)
 
 Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG.md`.
 
 - [x] `agents/` con las reglas del repositorio.
-- [ ] `Directory.Build.props`: XML docs, empaquetado de los 4 archivos, sin SourceLink ni símbolos.
-- [ ] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
-- [ ] `CHANGELOG.md` por paquete, reconstruido desde el historial.
-- [ ] README por paquete con estructura común.
+- [x] `Directory.Build.props` y `Directory.Build.targets`: XML docs, empaquetado de los 4 archivos (el pack falla si falta alguno), sin SourceLink ni símbolos.
+- [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
+- [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
+- [x] README por paquete con estructura común.
+- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 8.3.7; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
 
 ## Fase 2: XML docs completos
 
@@ -57,6 +59,14 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - DbManagers: `Reset` interpola el nombre de la base en `DROP DATABASE`/`CREATE DATABASE`. Separar las operaciones administrativas de las de uso normal.
 - Reemplazar `.GetAwaiter().GetResult()` y `Thread.Sleep` por código asíncrono donde haya I/O.
 - Redactar datos sensibles (headers `Authorization`, cuerpos con credenciales) en los logs de `DS.Foundation.WebApi`.
+- `SystemDateTimeProviderService`: lanza `NullReferenceException` si falta `System:Date`; dar un mensaje claro o un valor por defecto.
+- `DateTimeRange.GetThisWeekDateTimeRange`: el comentario dice que la semana empieza el lunes, pero empieza el domingo. Definir el comportamiento correcto (cambiarlo es incompatible).
+- `AddMapsterTypeAdapters` no hace nada (el código está comentado). Marcarlo `[Obsolete]`.
+- `FluentMigratorUpdater.ScanInExecutingAssembly` escanea DS.Foundation.Data, no el ensamblado del consumidor. Marcarlo `[Obsolete]`.
+- `AddNHibernate` solo carga los mapeos de su propio ensamblado y escribe el SQL en consola con PostgreSQL. Agregar una sobrecarga que reciba los ensamblados de mapeo.
+- `AddWebAppMainMenu` no registra `IHttpContextAccessor`, y la vista del menú no dibuja `SelectedClass`. El menú compara roles claim por claim, pero el JWT de `DS.Foundation.Authentication` emite los roles en un solo claim separado por `|`.
+- `WebApiClient` agrega cada respuesta a `BagContainer` sin límite, y cada `WebApiConsumerContext` crea su propio `HttpClient`.
+- Documentar con XML los mismos límites ya descriptos en los README.
 
 ## Próxima versión mayor de cada paquete
 

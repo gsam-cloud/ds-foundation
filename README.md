@@ -1,55 +1,40 @@
-### ds-foundation
+# ds-foundation
 
-Biblioteca fundacional de aplicaciones web y microservicios desarrollados con .NET.
+Librerías fundacionales `DS.Foundation.*` para aplicaciones web y microservicios .NET. Se publican como paquetes NuGet independientes.
 
-## Paquetes NuGet
+## Paquetes
 
-| Paquete | TFM | Versión actual |
-|---------|-----|----------------|
-| DS.Foundation | netstandard2.0 | 8.2.9 |
-| DS.Foundation.Data | netstandard2.0 | 8.2.5 |
-| DS.Foundation.WebApi | netstandard2.0 | 8.2.5 |
-| DS.Foundation.Authentication | netstandard2.0 | **8.3.0** |
-| DS.Foundation.Authentication.AspNetCore | net8.0 | **8.3.0** |
-| DS.Foundation.Licensing | netstandard2.0 | 8.2.0 |
-| DS.Foundation.Automation | netstandard2.0 | 8.2.0 |
+| Paquete | Target | Versión | Para qué sirve |
+|---|---|---|---|
+| [DS.Foundation](src/DS.Foundation/DS.Foundation/README.md) | netstandard2.0 | 8.3.3 | Opciones compartidas, registro de servicios, mensajes de usuario, integración de datos, utilidades |
+| [DS.Foundation.Authentication](src/DS.Foundation/DS.Foundation.Authentication/README.md) | netstandard2.0 | 8.3.3 | Emisión y validación de JWT, `UserToken`, API keys |
+| [DS.Foundation.Authentication.AspNetCore](src/DS.Foundation/DS.Foundation.Authentication.AspNetCore/README.md) | net8.0 | 8.3.3 | JwtBearer y filtro de API key para ASP.NET Core |
+| [DS.Foundation.Data](src/DS.Foundation/DS.Foundation.Data/README.md) | netstandard2.0 | 8.3.7 | Puntos de acceso a bases de datos, migraciones FluentMigrator, entidades base |
+| [DS.Foundation.NHibernate](src/DS.Foundation/DS.Foundation.NHibernate/README.md) | netstandard2.0 | 8.3.2 | Registro de NHibernate en DI |
+| [DS.Foundation.WebApi](src/DS.Foundation/DS.Foundation.WebApi/README.md) | netstandard2.0 | 8.3.2 | Cliente HTTP, contratos request/response, notificaciones a Slack |
+| [DS.Foundation.WebApp](src/DS.Foundation/DS.Foundation.WebApp/README.md) | net8.0 | 8.3.2 | Menú principal para ASP.NET Core MVC |
+| [DS.Foundation.Licensing](src/DS.Foundation/DS.Foundation.Licensing/README.md) | netstandard2.0 | 8.3.2 | Licenciamiento on-premise por hardware (solo Windows) |
+| [DS.Foundation.Automation](src/DS.Foundation/DS.Foundation.Automation/README.md) | netstandard2.0 | 8.3.2 | Contratos para disparar tareas de automatización |
 
-Cada paquete incluye `README.md` en NuGet.org al publicar.
+Cada paquete incluye en el `.nupkg`:
 
-## Autenticación (8.3+)
+- `README.md`;
+- `CHANGELOG.md`;
+- `PublicAPI.Shipped.txt`, con la API pública completa;
+- la documentación XML, junto al ensamblado.
 
-```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="8.3.0" />
-<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.3.0" />
-```
+Los proyectos `DS.Foundation.NetFramework` y `DS.Foundation.Authentication.NetFramework` (.NET Framework) no se publican y no reciben cambios.
 
-Ver [CHANGELOG.md](CHANGELOG.md).
+## Cambios
 
-## Familias de releases
+Ver [CHANGELOG.md](CHANGELOG.md), que enlaza el changelog de cada paquete.
 
-### v8.0.0
-
-Compila con .NET 8. Incluía `WebApiClient` con RestSharp y dependencias antiguas.
-
-### v8.1.0
-
-Compila con .NET 8. DLLs actualizadas y DbManagers.
-
-### v8.2.0
-
-Compatible con **.NET Standard 2.0** en el núcleo y paquetes de datos/WebApi.
-
-### v8.3.0
-
-Authentication dividido en núcleo (netstandard2.0) + AspNetCore (net8.0).
-
-## Solución
-
-`src/DS.Foundation/DS.Foundation.sln` — incluye proyectos legacy .NET Framework 4.7.2 / 4.6.2 para compatibilidad.
-
-## Build
+## Desarrollo
 
 ```bash
 dotnet build src/DS.Foundation/DS.Foundation.sln -c Release
-dotnet test src/DS.Foundation/DS.Foundation.sln -c Release
+dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=Integration"
 ```
+
+- Las reglas para agentes de IA y para desarrolladores están en [AGENTS.md](AGENTS.md) y en la carpeta [agents/](agents/).
+- El plan de mejoras está en [docs/roadmap.md](docs/roadmap.md).

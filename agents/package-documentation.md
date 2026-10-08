@@ -11,7 +11,7 @@ The packages are public but their source is not, so the files packed into each `
 | `PublicAPI.Shipped.txt` | root | Complete public surface, one signature per line |
 | `CHANGELOG.md` | root | Changes per version and migration notes |
 
-`Directory.Build.props` in `src/DS.Foundation/` packs them for every packable SDK-style project. Each package keeps its own `README.md`, `CHANGELOG.md`, `PublicAPI.Shipped.txt`, and `PublicAPI.Unshipped.txt` next to its `.csproj`.
+`Directory.Build.props` and `Directory.Build.targets` in `src/DS.Foundation/` pack them for every packable SDK-style project, and packing fails if any of them is missing. Each package keeps its own `README.md`, `CHANGELOG.md`, `PublicAPI.Shipped.txt`, and `PublicAPI.Unshipped.txt` next to its `.csproj`.
 
 ## Language
 
@@ -35,7 +35,7 @@ Keep READMEs factual: describe what the code does today, not what it should do. 
 
 ## XML docs
 
-- `GenerateDocumentationFile` is on for every package. Warning CS1591 (missing XML comment) is suppressed per package in `Directory.Build.props` until that package is fully documented; remove the package from the suppression when its documentation is complete.
+- `GenerateDocumentationFile` is on for every package. Warning CS1591 (missing XML comment) is suppressed by `Directory.Build.targets` until a package is fully documented; then set `<XmlDocumentationComplete>true</XmlDocumentationComplete>` in its `.csproj`.
 - Documentation order: `DS.Foundation` and `DS.Foundation.Authentication` (with `.AspNetCore`) first, then the rest.
 - Document what the signature does not say: service lifetime, exceptions and when they are thrown, required options and default values, thread safety, side effects.
 

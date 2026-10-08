@@ -1,28 +1,19 @@
 # Changelog
 
-## 8.4.0
+Cada paquete tiene su propia versión y su propio `CHANGELOG.md`, que además se incluye dentro del `.nupkg`.
 
-### Authentication (breaking)
+| Paquete | Changelog |
+|---|---|
+| DS.Foundation | [src/DS.Foundation/DS.Foundation/CHANGELOG.md](src/DS.Foundation/DS.Foundation/CHANGELOG.md) |
+| DS.Foundation.Authentication | [src/DS.Foundation/DS.Foundation.Authentication/CHANGELOG.md](src/DS.Foundation/DS.Foundation.Authentication/CHANGELOG.md) |
+| DS.Foundation.Authentication.AspNetCore | [src/DS.Foundation/DS.Foundation.Authentication.AspNetCore/CHANGELOG.md](src/DS.Foundation/DS.Foundation.Authentication.AspNetCore/CHANGELOG.md) |
+| DS.Foundation.Automation | [src/DS.Foundation/DS.Foundation.Automation/CHANGELOG.md](src/DS.Foundation/DS.Foundation.Automation/CHANGELOG.md) |
+| DS.Foundation.Data | [src/DS.Foundation/DS.Foundation.Data/CHANGELOG.md](src/DS.Foundation/DS.Foundation.Data/CHANGELOG.md) |
+| DS.Foundation.Licensing | [src/DS.Foundation/DS.Foundation.Licensing/CHANGELOG.md](src/DS.Foundation/DS.Foundation.Licensing/CHANGELOG.md) |
+| DS.Foundation.NHibernate | [src/DS.Foundation/DS.Foundation.NHibernate/CHANGELOG.md](src/DS.Foundation/DS.Foundation.NHibernate/CHANGELOG.md) |
+| DS.Foundation.WebApi | [src/DS.Foundation/DS.Foundation.WebApi/CHANGELOG.md](src/DS.Foundation/DS.Foundation.WebApi/CHANGELOG.md) |
+| DS.Foundation.WebApp | [src/DS.Foundation/DS.Foundation.WebApp/CHANGELOG.md](src/DS.Foundation/DS.Foundation.WebApp/CHANGELOG.md) |
 
-- JWT: validación criptográfica real (firma, issuer, audience, expiración).
-- Nueva configuración obligatoria `System:Authentication:Jwt` (`Issuer`, `Audience`, `SecretKey`, etc.).
-- Eliminado `JwtBearerAuthenticationMiddleware`; usar pipeline estándar `UseAuthentication()` + `UseAuthorization()`.
-- `JsonWebTokenService.CreateTokenFromJwt` obsoleto; usar `TryValidateAndCreateUserToken`.
-- `UserToken` inyectado en ASP.NET Core se obtiene desde `HttpContext.User`, no desde parseo manual del header.
-- Rotar `SecretKey` en producción (la clave embebida anterior queda comprometida).
+## Nota sobre la versión 8.4.0
 
-## 8.3.0
-
-### Authentication (breaking)
-
-- `DS.Foundation.Authentication` pasa a **netstandard2.0** (solo JWT, tokens, `ApiKeyValidator`).
-- Nuevo paquete **DS.Foundation.Authentication.AspNetCore** (net8.0) con JwtBearer, middleware, filtros API key y extensiones de pipeline.
-- Las apps ASP.NET Core deben referenciar **ambos** paquetes en la misma versión.
-
-### Otros
-
-- `Nullable` deshabilitado en Authentication y Test.
-- README empaquetado en cada proyecto NuGet (`PackageReadmeFile`).
-- Proyectos `DS.Foundation.NetFramework` y `DS.Foundation.Authentication.NetFramework` incluidos en la solución.
-- Eliminado `DS - Backup.Foundation.Data.FluentMigrator.csproj`.
-- Post-build de NetFramework copia a `artifacts/lib/DS.Foundation.NetFramework/`.
+Este archivo documentaba los cambios de seguridad de JWT como "8.4.0". Esa versión nunca se publicó: los cambios salieron como `DS.Foundation.Authentication` 8.3.1 (validación criptográfica del JWT) y 8.3.2 (configuración en `System:Authentication:Jwt`), junto con `DS.Foundation.Authentication.AspNetCore` 8.3.1 y 8.3.2. El detalle está en los changelogs de esos paquetes.
