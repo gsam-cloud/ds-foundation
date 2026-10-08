@@ -1,6 +1,6 @@
 # AGENTS.md
 Solution type: .NET class library (NuGet package)
-Version: 2.7
+Version: 2.8
 
 Agent instructions for this repository. Prefer the simplest design that correctly meets the requirement. Assume production software maintained by multiple developers for years.
 
@@ -37,8 +37,12 @@ The conventions below are written for applications. In a library, apply them wit
 
 ### Versioning and compatibility
 
-- Follow Semantic Versioning: breaking changes only in a major version, new features in a minor version, fixes in a patch.
-- Before removing or changing a public member, mark it `[Obsolete]` with the replacement in the message for at least one minor version.
+We follow Semantic Versioning, but keep major versions long-lived:
+
+- Initial development stays on `0.y.z`: breaking changes bump the minor version (`0.3.x` to `0.4.0`) and fixes bump the patch. Move to `1.0.0` only when the API is considered stable and more than one solution uses it in production.
+- From `1.0.0` on, a major version is planned, not triggered by each breaking change. Add the new API next to the old one and mark the old member `[Obsolete]` with the replacement in the message, so most work ships as minor versions.
+- Breaking changes are batched: collect them on a branch or in prereleases (`2.0.0-preview.1`, `2.0.0-preview.2`, …) and release them together in a single major version.
+- Never bump the major version on your own. If a change would break compatibility, propose a non-breaking alternative or flag it for the user to decide.
 - Target the .NET version our consumers use; multi-target only when a consumer actually needs another framework.
 
 ### Documentation
