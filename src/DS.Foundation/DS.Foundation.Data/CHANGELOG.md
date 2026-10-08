@@ -2,13 +2,18 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.3.7 - 2026-10-08
+## 9.0.0 - 2026-10-08
+
+### Eliminado (incompatible)
+
+- `FluentMigratorUpdater.ScanInExecutingAssembly()`. Escaneaba el ensamblado DS.Foundation.Data y no el de la aplicación, así que nunca encontraba sus migraciones. Migración: reemplazar la llamada por `ScanIn(typeof(UnaMigracion).Assembly)`.
+- Se eliminó sin pasar antes por `[Obsolete]`, por decisión explícita.
 
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.Data.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
 - Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
-- Sin cambios de código ni de API pública.
+- La versión 8.3.7 no se publicó: su contenido está incluido en esta versión.
 
 ## 8.3.6 - 2026-09-16
 

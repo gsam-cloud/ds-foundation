@@ -21,7 +21,7 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
-- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 8.3.7; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
+- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 9.0.0, que elimina `ScanInExecutingAssembly`; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
 
 ## Fase 2: XML docs completos
 
@@ -62,7 +62,6 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - `SystemDateTimeProviderService`: lanza `NullReferenceException` si falta `System:Date`; dar un mensaje claro o un valor por defecto.
 - `DateTimeRange.GetThisWeekDateTimeRange`: el comentario dice que la semana empieza el lunes, pero empieza el domingo. Definir el comportamiento correcto (cambiarlo es incompatible).
 - `AddMapsterTypeAdapters` no hace nada (el código está comentado). Marcarlo `[Obsolete]`.
-- `FluentMigratorUpdater.ScanInExecutingAssembly` escanea DS.Foundation.Data, no el ensamblado del consumidor. Marcarlo `[Obsolete]`.
 - `AddNHibernate` solo carga los mapeos de su propio ensamblado y escribe el SQL en consola con PostgreSQL. Agregar una sobrecarga que reciba los ensamblados de mapeo.
 - `AddWebAppMainMenu` no registra `IHttpContextAccessor`, y la vista del menú no dibuja `SelectedClass`. El menú compara roles claim por claim, pero el JWT de `DS.Foundation.Authentication` emite los roles en un solo claim separado por `|`.
 - `WebApiClient` agrega cada respuesta a `BagContainer` sin límite, y cada `WebApiConsumerContext` crea su propio `HttpClient`.

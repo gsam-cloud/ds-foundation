@@ -48,12 +48,6 @@ namespace DS.Foundation.Data.FluentMigrator
             return this;
         }
 
-        public FluentMigratorUpdater ScanInExecutingAssembly()
-        {
-            this.assemblies = new Assembly[] { Assembly.GetExecutingAssembly() };
-            return this;
-        }
-
         public FluentMigratorUpdater ScanInCallingAssembly()
         {
             this.assemblies = new Assembly[] { Assembly.GetCallingAssembly() };
