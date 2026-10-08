@@ -1,0 +1,324 @@
+DS.Foundation.WebApi.Auth.IWebApiAuthorizer
+DS.Foundation.WebApi.Auth.IWebApiAuthorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
+DS.Foundation.WebApi.Auth.WebApiAuthData
+DS.Foundation.WebApi.Auth.WebApiAuthData.AccessToken.get -> string
+DS.Foundation.WebApi.Auth.WebApiAuthData.AccessToken.set -> void
+DS.Foundation.WebApi.Auth.WebApiAuthData.RefreshToken.get -> string
+DS.Foundation.WebApi.Auth.WebApiAuthData.RefreshToken.set -> void
+DS.Foundation.WebApi.Auth.WebApiAuthData.WebApiAuthData() -> void
+DS.Foundation.WebApi.Auth.WebApiNopAuthorizer
+DS.Foundation.WebApi.Auth.WebApiNopAuthorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
+DS.Foundation.WebApi.Auth.WebApiNopAuthorizer.WebApiNopAuthorizer() -> void
+DS.Foundation.WebApi.Authorizer.OAuth2WebApiConsumer<T>
+DS.Foundation.WebApi.Authorizer.OAuth2WebApiConsumer<T>.OAuth2WebApiConsumer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context) -> void
+DS.Foundation.WebApi.Authorizer.SignInDto
+DS.Foundation.WebApi.Authorizer.SignInDto.Password.get -> string
+DS.Foundation.WebApi.Authorizer.SignInDto.Password.set -> void
+DS.Foundation.WebApi.Authorizer.SignInDto.SignInDto() -> void
+DS.Foundation.WebApi.Authorizer.SignInDto.Username.get -> string
+DS.Foundation.WebApi.Authorizer.SignInDto.Username.set -> void
+DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer
+DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer.WebApiBearerAuthorizer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context, string endpoint = "/api/identity/sign-in") -> void
+DS.Foundation.WebApi.Authorizer.WebApiOAuth2Authorizer
+DS.Foundation.WebApi.Authorizer.WebApiOAuth2Authorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
+DS.Foundation.WebApi.Authorizer.WebApiOAuth2Authorizer.WebApiOAuth2Authorizer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context, string endpoint, string client_id, string client_secret) -> void
+DS.Foundation.WebApi.Authorizer.WebApiSimpleAuthorizer
+DS.Foundation.WebApi.Authorizer.WebApiSimpleAuthorizer.WebApiSimpleAuthorizer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context, string endpoint = "/api/identity/sign-in") -> void
+DS.Foundation.WebApi.Client.WebApiClient<TResponse>
+DS.Foundation.WebApi.Client.WebApiClient<TResponse>.GetContext() -> DS.Foundation.WebApi.Client.WebApiClientContext
+DS.Foundation.WebApi.Client.WebApiClient<TResponse>.InternalExecute(string endpoint, System.Net.Http.HttpMethod method, object param = null, string content_type = "application/json") -> string
+DS.Foundation.WebApi.Client.WebApiClient<TResponse>.WebApiClient(DS.Foundation.WebApi.Client.WebApiClientContext context) -> void
+DS.Foundation.WebApi.Client.WebApiClientContext
+DS.Foundation.WebApi.Client.WebApiClientContext.Authentication.get -> DS.Foundation.WebApi.Security.WebApiAuthentication
+DS.Foundation.WebApi.Client.WebApiClientContext.Authentication.set -> void
+DS.Foundation.WebApi.Client.WebApiClientContext.Authorization.get -> DS.Foundation.WebApi.Security.WebApiAuthorization
+DS.Foundation.WebApi.Client.WebApiClientContext.Authorization.set -> void
+DS.Foundation.WebApi.Client.WebApiClientContext.Clone() -> DS.Foundation.WebApi.Client.WebApiClientContext
+DS.Foundation.WebApi.Client.WebApiClientContext.WebApiClientContext(int timeout = 360) -> void
+DS.Foundation.WebApi.Client.WebApiClientContext.WebApiMessages.get -> System.Collections.Generic.List<DS.Foundation.WebApi.Log.WebApiMessage>
+DS.Foundation.WebApi.Client.WebApiClientContext.WebApiMessages.set -> void
+DS.Foundation.WebApi.Client.WebApiClientContext.WebApiStatistics.get -> System.Collections.Generic.List<DS.Foundation.WebApi.Log.WebApiStatistic>
+DS.Foundation.WebApi.Client.WebApiClientContext.WebApiStatistics.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumer
+DS.Foundation.WebApi.Consumer.WebApiConsumer.WebApiConsumer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context) -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumer<T>
+DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.GetLastDataRecord() -> DS.Foundation.WebApi.DataRecord
+DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.WebApiConsumer(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context) -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase.context -> DS.Foundation.WebApi.Consumer.WebApiConsumerContext
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase.GetLastSendRecord() -> DS.Foundation.WebApi.SendRecord
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase.Send(DS.Foundation.WebApi.Consumer.WebApiRequest request) -> System.Net.Http.HttpResponseMessage
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase.SendAsync(DS.Foundation.WebApi.Consumer.WebApiRequest request, System.Threading.CancellationToken cancellation) -> System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage>
+DS.Foundation.WebApi.Consumer.WebApiConsumerBase.WebApiConsumerBase(DS.Foundation.WebApi.Consumer.WebApiConsumerContext context) -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext._timeout -> int
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.ApiCode.get -> string
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.ApiCode.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Authorizer.get -> DS.Foundation.WebApi.Auth.IWebApiAuthorizer
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Authorizer.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.BagContainer.get -> System.Collections.Generic.Dictionary<string, object>
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.BagContainer.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.BaseUrl.get -> string
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.BaseUrl.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Client.get -> DS.Foundation.WebApi.Http.IHttpClient
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.GetNextSendId() -> long
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.KeepDataRecords.get -> bool
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.KeepDataRecords.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.KeepSendRecords.get -> bool
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.KeepSendRecords.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Logger.get -> DS.Foundation.WebApi.Logger.IWebApiLogger
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Logger.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.LogLevel.get -> int
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.LogLevel.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Parameters.get -> System.Collections.Generic.Dictionary<string, string>
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Parameters.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.WebApiConsumerContext(int timeout = 360) -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest
+DS.Foundation.WebApi.Consumer.WebApiRequest.Data.get -> object
+DS.Foundation.WebApi.Consumer.WebApiRequest.Data.set -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.MediaType.get -> string
+DS.Foundation.WebApi.Consumer.WebApiRequest.MediaType.set -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.Method.get -> string
+DS.Foundation.WebApi.Consumer.WebApiRequest.Method.set -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.Segment.get -> string
+DS.Foundation.WebApi.Consumer.WebApiRequest.Segment.set -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.WebApiRequest() -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.WebApiRequest(string segment, string method, object data) -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.WebApiRequest(string segment, string method) -> void
+DS.Foundation.WebApi.Consumer.WebApiRequest.WebApiRequest(string segment) -> void
+DS.Foundation.WebApi.DataRecord
+DS.Foundation.WebApi.DataRecord.DataRecord() -> void
+DS.Foundation.WebApi.DataRecord.GenericType.get -> string
+DS.Foundation.WebApi.DataRecord.GenericType.set -> void
+DS.Foundation.WebApi.DataRecord.Key.get -> string
+DS.Foundation.WebApi.DataRecord.Key.set -> void
+DS.Foundation.WebApi.DataRecord.Type.get -> string
+DS.Foundation.WebApi.DataRecord.Type.set -> void
+DS.Foundation.WebApi.DataRecord.Value.get -> object
+DS.Foundation.WebApi.DataRecord.Value.set -> void
+DS.Foundation.WebApi.Http.HttpDataFileUploader
+DS.Foundation.WebApi.Http.HttpDataFileUploader.HttpDataFileUploader(DS.Foundation.DataIntegration.DataLaneContext context, DS.Foundation.WebApi.Logger.IWebApiLogger logger, string userAgent = "HttpUploader") -> void
+DS.Foundation.WebApi.Http.HttpDataFileUploader.SaveToTemp(DS.Foundation.DataIntegration.DataFile file, string tempFolder = "") -> string
+DS.Foundation.WebApi.Http.HttpDataFileUploader.Send(DS.Foundation.DataIntegration.DataFile dataFile, string url) -> DS.Foundation.WebApi.Logging.WebApiLogEvent
+DS.Foundation.WebApi.Http.HttpDataFileUploader.UploadMultipartRaw(byte[] file, string name, string filename, string contentType, string url) -> string
+DS.Foundation.WebApi.Http.IHttpClient
+DS.Foundation.WebApi.Http.IHttpClient.Send(System.Net.Http.HttpRequestMessage request) -> System.Net.Http.HttpResponseMessage
+DS.Foundation.WebApi.Http.IHttpClient.SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage>
+DS.Foundation.WebApi.Http.IHttpClient.Timeout.get -> System.TimeSpan
+DS.Foundation.WebApi.Http.IHttpClient.Timeout.set -> void
+DS.Foundation.WebApi.Http.SimpleHttpClient
+DS.Foundation.WebApi.Http.SimpleHttpClient.Send(System.Net.Http.HttpRequestMessage request) -> System.Net.Http.HttpResponseMessage
+DS.Foundation.WebApi.Http.SimpleHttpClient.SimpleHttpClient(int timeout) -> void
+DS.Foundation.WebApi.Http.SmartHttpClient
+DS.Foundation.WebApi.Http.SmartHttpClient.Send(System.Net.Http.HttpRequestMessage request) -> System.Net.Http.HttpResponseMessage
+DS.Foundation.WebApi.Http.SmartHttpClient.SmartHttpClient() -> void
+DS.Foundation.WebApi.Log.WebApiErrorMessage
+DS.Foundation.WebApi.Log.WebApiErrorMessage.WebApiErrorMessage(string layer, System.Exception ex, string endpoint) -> void
+DS.Foundation.WebApi.Log.WebApiMessage
+DS.Foundation.WebApi.Log.WebApiMessage.Class.get -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Class.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.Endpoint.get -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Endpoint.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.GetAdminMessage() -> string
+DS.Foundation.WebApi.Log.WebApiMessage.GetUserMessage() -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Layer.get -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Layer.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.Level.get -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Level.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.Line.get -> int
+DS.Foundation.WebApi.Log.WebApiMessage.Line.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.Message.get -> string
+DS.Foundation.WebApi.Log.WebApiMessage.Message.set -> void
+DS.Foundation.WebApi.Log.WebApiMessage.WebApiMessage(System.Exception ex) -> void
+DS.Foundation.WebApi.Log.WebApiStatistic
+DS.Foundation.WebApi.Log.WebApiStatistic.Duration.get -> int
+DS.Foundation.WebApi.Log.WebApiStatistic.Duration.set -> void
+DS.Foundation.WebApi.Log.WebApiStatistic.Endpoint.get -> string
+DS.Foundation.WebApi.Log.WebApiStatistic.Endpoint.set -> void
+DS.Foundation.WebApi.Log.WebApiStatistic.WebApiStatistic() -> void
+DS.Foundation.WebApi.Logger.FileSystemWebApiLogger
+DS.Foundation.WebApi.Logger.FileSystemWebApiLogger.Error(DS.Foundation.WebApi.Logging.WebApiLogEvent evento, System.Exception exception) -> void
+DS.Foundation.WebApi.Logger.FileSystemWebApiLogger.FileSystemWebApiLogger(string basePath) -> void
+DS.Foundation.WebApi.Logger.FileSystemWebApiLogger.Information(DS.Foundation.WebApi.Logging.WebApiLogEvent evento) -> void
+DS.Foundation.WebApi.Logger.IWebApiLogger
+DS.Foundation.WebApi.Logger.IWebApiLogger.Error(DS.Foundation.WebApi.Logging.WebApiLogEvent evento, System.Exception exception) -> void
+DS.Foundation.WebApi.Logger.IWebApiLogger.Information(DS.Foundation.WebApi.Logging.WebApiLogEvent evento) -> void
+DS.Foundation.WebApi.Logger.MemoryWebApiLogger
+DS.Foundation.WebApi.Logger.MemoryWebApiLogger.MemoryWebApiLogger() -> void
+DS.Foundation.WebApi.Logger.NopWebApiLogger
+DS.Foundation.WebApi.Logger.NopWebApiLogger.NopWebApiLogger() -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent
+DS.Foundation.WebApi.Logging.WebApiLogEvent.BaseUrl.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.BaseUrl.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.CurrentLogLevel.get -> int
+DS.Foundation.WebApi.Logging.WebApiLogEvent.CurrentLogLevel.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Duration.get -> int
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Duration.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.EndPoint.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.EndPoint.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestBody.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestBody.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestBodySize.get -> long
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestBodySize.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestHeader.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestHeader.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestMethod.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpRequestMethod.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseBody.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseBody.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseBodySize.get -> long
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseBodySize.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseHeader.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseHeader.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseStatusCode.get -> int
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseStatusCode.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseStatusDescription.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.HttpResponseStatusDescription.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.TenantCode.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.TenantCode.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Timestamp.get -> System.DateTime
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Timestamp.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Username.get -> string
+DS.Foundation.WebApi.Logging.WebApiLogEvent.Username.set -> void
+DS.Foundation.WebApi.Logging.WebApiLogEvent.WebApiLogEvent() -> void
+DS.Foundation.WebApi.Notification.ISystemNotifier
+DS.Foundation.WebApi.Notification.ISystemNotifier.SendMessage(string message) -> bool
+DS.Foundation.WebApi.Notification.SlackNotifier
+DS.Foundation.WebApi.Notification.SlackNotifier.SendMessage(string message) -> bool
+DS.Foundation.WebApi.Notification.SlackNotifier.SlackNotifier(Microsoft.Extensions.Options.IOptionsSnapshot<DS.Foundation.WebApi.Notification.SlackOptions> options, Microsoft.Extensions.Logging.ILogger<DS.Foundation.WebApi.Notification.SlackNotifier> logger) -> void
+DS.Foundation.WebApi.Notification.SlackOptions
+DS.Foundation.WebApi.Notification.SlackOptions.MaxRetries.get -> int
+DS.Foundation.WebApi.Notification.SlackOptions.MaxRetries.set -> void
+DS.Foundation.WebApi.Notification.SlackOptions.RetryDelayMilliseconds.get -> int
+DS.Foundation.WebApi.Notification.SlackOptions.RetryDelayMilliseconds.set -> void
+DS.Foundation.WebApi.Notification.SlackOptions.SlackOptions() -> void
+DS.Foundation.WebApi.Notification.SlackOptions.WebhookUrl.get -> string
+DS.Foundation.WebApi.Notification.SlackOptions.WebhookUrl.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthentication
+DS.Foundation.WebApi.Security.WebApiAuthentication.Password.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthentication.Password.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthentication.Username.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthentication.Username.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthentication.WebApiAuthentication() -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization
+DS.Foundation.WebApi.Security.WebApiAuthorization.AccessToken.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthorization.AccessToken.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.Key.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthorization.Key.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.RefreshToken.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthorization.RefreshToken.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.Type.get -> string
+DS.Foundation.WebApi.Security.WebApiAuthorization.Type.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.WebApiAuthorization() -> void
+DS.Foundation.WebApi.SendRecord
+DS.Foundation.WebApi.SendRecord.HttpResponse.get -> System.Net.Http.HttpResponseMessage
+DS.Foundation.WebApi.SendRecord.HttpResponse.set -> void
+DS.Foundation.WebApi.SendRecord.HttRequest.get -> System.Net.Http.HttpRequestMessage
+DS.Foundation.WebApi.SendRecord.HttRequest.set -> void
+DS.Foundation.WebApi.SendRecord.Key.get -> string
+DS.Foundation.WebApi.SendRecord.Key.set -> void
+DS.Foundation.WebApi.SendRecord.SendRecord() -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.BaseRequestContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineActivator.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineActivator.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineCurrentDateTimeInTicks.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineCurrentDateTimeInTicks.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineIdentifier.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineIdentifier.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineName.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.MachineName.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.UserSessionID.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseRequestContract.UserSessionID.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.BaseResponseContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.Message.get -> string
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.Message.set -> void
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.Messages.get -> System.Collections.Generic.List<DS.Foundation.WebApi.Surface.Contracts.UserMessageContract>
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.Success.get -> bool
+DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract.Success.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.Code.get -> string
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.Code.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.Description.get -> string
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.Description.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.ErrorContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.ExceptionMessage.get -> string
+DS.Foundation.WebApi.Surface.Contracts.ErrorContract.ExceptionMessage.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract.BatchNumber.get -> int
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract.BatchNumber.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract.BatchSize.get -> int
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract.BatchSize.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ExtractContract.ExtractContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.RequestContract<T>
+DS.Foundation.WebApi.Surface.Contracts.RequestContract<T>.Data.get -> T
+DS.Foundation.WebApi.Surface.Contracts.RequestContract<T>.Data.set -> void
+DS.Foundation.WebApi.Surface.Contracts.RequestContract<T>.RequestContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.ResponseContract<T>
+DS.Foundation.WebApi.Surface.Contracts.ResponseContract<T>.Data.get -> T
+DS.Foundation.WebApi.Surface.Contracts.ResponseContract<T>.Data.set -> void
+DS.Foundation.WebApi.Surface.Contracts.ResponseContract<T>.ResponseContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Code.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Code.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Filters.get -> System.Collections.Generic.List<DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract>
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Filters.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Id.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Id.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeArchived.get -> bool
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeArchived.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeDeleted.get -> bool
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeDeleted.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeDisabled.get -> bool
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.IncludeDisabled.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.SearchContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Text.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchContract.Text.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Field.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Field.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Operator.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Operator.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.SearchFilterContract() -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Type.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Type.set -> void
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Value.get -> string
+DS.Foundation.WebApi.Surface.Contracts.SearchFilterContract.Value.set -> void
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Caption.get -> string
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Caption.set -> void
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Code.get -> string
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Code.set -> void
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Text.get -> string
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Text.set -> void
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Type.get -> string
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.Type.set -> void
+DS.Foundation.WebApi.Surface.Contracts.UserMessageContract.UserMessageContract() -> void
+DS.Foundation.WebApi.Surface.Extensions.ResponseContractExtensions
+override DS.Foundation.WebApi.Authorizer.OAuth2WebApiConsumer<T>.SendAsJson(string endpoint, string method = "GET", object body = null) -> T
+override DS.Foundation.WebApi.Authorizer.OAuth2WebApiConsumer<T>.SetContent(System.Net.Http.HttpRequestMessage httpRequest, object param, string content_type) -> void
+override DS.Foundation.WebApi.Client.WebApiClient<TResponse>.FillAuthorization(System.Net.Http.HttpRequestMessage request) -> void
+override DS.Foundation.WebApi.Client.WebApiClient<TResponse>.SendAsJson(string endpoint, string method = "GET", object body = null) -> TResponse
+override DS.Foundation.WebApi.Http.SmartHttpClient.SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage>
+readonly DS.Foundation.WebApi.Logger.FileSystemWebApiLogger._rootPath -> string
+static DS.Foundation.WebApi.Surface.Extensions.ResponseContractExtensions.FillWithAppEvent(this DS.Foundation.WebApi.Surface.Contracts.BaseResponseContract res, DS.Foundation.Security.AppEvent appEvent) -> void
+virtual DS.Foundation.WebApi.Authorizer.WebApiBearerAuthorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
+virtual DS.Foundation.WebApi.Authorizer.WebApiSimpleAuthorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.CurarDatos(TResponse data) -> TResponse
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.DoAfterDeserialization(TResponse data) -> void
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.DoAfterExecute(System.Net.Http.HttpResponseMessage httpResponse) -> void
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.DoBeforeDeserialization(System.Net.Http.HttpResponseMessage httpResponse) -> void
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.DoBeforeExecute(System.Net.Http.HttpRequestMessage req) -> void
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.DoInitialization() -> void
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.Execute(string endpoint, string method = "POST", object body = null) -> TResponse
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.FiltrarDatos(TResponse data) -> TResponse
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.SendAsJson(DS.Foundation.WebApi.Consumer.WebApiRequest webApiRequest) -> T
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.SendAsJson(string endpoint, string method = "GET", object body = null) -> T
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.SendAsJsonAsync(DS.Foundation.WebApi.Consumer.WebApiRequest webApiRequest, System.Threading.CancellationToken cancellation) -> System.Threading.Tasks.Task<T>
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumerBase.FillAuthorization(System.Net.Http.HttpRequestMessage request) -> void
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumerBase.SetContent(System.Net.Http.HttpRequestMessage httpRequest, object data, string mediaType) -> void
+virtual DS.Foundation.WebApi.Logger.MemoryWebApiLogger.Error(DS.Foundation.WebApi.Logging.WebApiLogEvent evento, System.Exception exception) -> void
+virtual DS.Foundation.WebApi.Logger.MemoryWebApiLogger.Information(DS.Foundation.WebApi.Logging.WebApiLogEvent evento) -> void
+virtual DS.Foundation.WebApi.Logger.NopWebApiLogger.Error(DS.Foundation.WebApi.Logging.WebApiLogEvent evento, System.Exception exception) -> void
+virtual DS.Foundation.WebApi.Logger.NopWebApiLogger.Information(DS.Foundation.WebApi.Logging.WebApiLogEvent evento) -> void

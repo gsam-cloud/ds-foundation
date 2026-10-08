@@ -1,0 +1,108 @@
+DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.MariaDB = 5 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.MySQL = 3 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.Oracle = 6 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.PostgreSQL = 2 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.SQLite = 4 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.DbEngine.SqlServer = 1 -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.ConnectionString.get -> string
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.ConnectionString.set -> void
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.DatabaseAccessPointOptions() -> void
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Engine.get -> DS.Foundation.Configuration.DbEngine
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Engine.set -> void
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Schema.get -> string
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Schema.set -> void
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Version.get -> string
+DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.Version.set -> void
+DS.Foundation.Data.Database.AbstractDbManager
+DS.Foundation.Data.Database.AbstractDbManager.AbstractDbManager(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
+DS.Foundation.Data.Database.AbstractDbManager.connectionParameters -> System.Collections.Generic.Dictionary<string, string>
+DS.Foundation.Data.Database.AbstractDbManager.connectionString -> string
+DS.Foundation.Data.Database.DatabaseAccessPointFactory
+DS.Foundation.Data.Database.DatabaseAccessPointFactory.CreateFrom(DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions options) -> DS.Foundation.Configuration.Options.DatabaseAccessPointOptions
+DS.Foundation.Data.Database.DatabaseAccessPointFactory.DatabaseAccessPointFactory(DS.Foundation.Configuration.DbEngine engine = DS.Foundation.Configuration.DbEngine.MySQL) -> void
+DS.Foundation.Data.Database.IUnitOfWork
+DS.Foundation.Data.Database.IUnitOfWork.Execute(string v) -> void
+DS.Foundation.Data.Database.MySqlDbManager
+DS.Foundation.Data.Database.MySqlDbManager.MySqlDbManager(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
+DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer
+DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer.Add(string sql) -> void
+DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer.Execute() -> void
+DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer.MultipleNonQueryOptimizer(DS.Foundation.Data.Database.IUnitOfWork unitOfWork) -> void
+DS.Foundation.Data.Database.PostgresDbManager
+DS.Foundation.Data.Database.PostgresDbManager.PostgresDbManager(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
+DS.Foundation.Data.Database.SqlServerDbManager
+DS.Foundation.Data.Database.SqlServerDbManager.SqlServerDbManager(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
+DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData
+DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.CreateWithPrimaryKey.get -> bool
+DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.CustomVersionTableMetaData() -> void
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.FluentMigratorUpdater(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.Run(string tag = "") -> void
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.ScanIn(System.Reflection.Assembly assembly) -> DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.ScanInAllAssemblies() -> DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.ScanInCallingAssembly() -> DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.ScanInExecutingAssembly() -> DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater.SetVersionTableMetaDataType(System.Type type) -> DS.Foundation.Data.FluentMigrator.FluentMigratorUpdater
+DS.Foundation.Data.FluentMigrator.IFluentMigratorRepository
+DS.Foundation.Data.ORM.AgnosticEntity<T>
+DS.Foundation.Data.ORM.AgnosticEntity<T>.AgnosticEntity() -> void
+DS.Foundation.Data.ORM.AuditableEntity<T>
+DS.Foundation.Data.ORM.AuditableEntity<T>.AuditableEntity() -> void
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWhat.get -> string
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWhat.set -> void
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWhen.get -> long
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWhen.set -> void
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWho.get -> string
+DS.Foundation.Data.ORM.AuditableEntity<T>.AudWho.set -> void
+DS.Foundation.Data.ORM.AuditableEntity<T>.Deleted.get -> bool
+DS.Foundation.Data.ORM.AuditableEntity<T>.Deleted.set -> void
+DS.Foundation.Data.ORM.DapperAuditableEntity
+DS.Foundation.Data.ORM.DapperAuditableEntity.DapperAuditableEntity() -> void
+DS.Foundation.Data.ORM.DapperGuidEntity
+DS.Foundation.Data.ORM.DapperGuidEntity.DapperGuidEntity() -> void
+DS.Foundation.Data.ORM.NHibernateEntity<T>
+DS.Foundation.Data.ORM.NHibernateEntity<T>.EntityEquals(DS.Foundation.Data.ORM.NHibernateEntity<T> other) -> bool
+DS.Foundation.Data.ORM.NHibernateEntity<T>.NHibernateEntity() -> void
+override DS.Foundation.Data.Database.MySqlDbManager.Execute(string query) -> void
+override DS.Foundation.Data.Database.MySqlDbManager.ListDatabases() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.MySqlDbManager.ListTables() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.MySqlDbManager.Reset() -> void
+override DS.Foundation.Data.Database.PostgresDbManager.Execute(string query) -> void
+override DS.Foundation.Data.Database.PostgresDbManager.ListDatabases() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.PostgresDbManager.ListTables() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.PostgresDbManager.Reset() -> void
+override DS.Foundation.Data.Database.SqlServerDbManager.Execute(string query) -> void
+override DS.Foundation.Data.Database.SqlServerDbManager.ListDatabases() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.SqlServerDbManager.ListTables() -> System.Collections.Generic.List<string>
+override DS.Foundation.Data.Database.SqlServerDbManager.Reset() -> void
+override DS.Foundation.Data.ORM.AgnosticEntity<T>.Equals(object obj) -> bool
+override DS.Foundation.Data.ORM.AgnosticEntity<T>.GetHashCode() -> int
+override DS.Foundation.Data.ORM.NHibernateEntity<T>.Equals(object obj) -> bool
+override DS.Foundation.Data.ORM.NHibernateEntity<T>.GetHashCode() -> int
+static DS.Foundation.Data.ORM.AgnosticEntity<T>.operator !=(DS.Foundation.Data.ORM.AgnosticEntity<T> x, DS.Foundation.Data.ORM.AgnosticEntity<T> y) -> bool
+static DS.Foundation.Data.ORM.AgnosticEntity<T>.operator ==(DS.Foundation.Data.ORM.AgnosticEntity<T> x, DS.Foundation.Data.ORM.AgnosticEntity<T> y) -> bool
+static DS.Foundation.Data.ORM.NHibernateEntity<T>.operator !=(DS.Foundation.Data.ORM.NHibernateEntity<T> x, DS.Foundation.Data.ORM.NHibernateEntity<T> y) -> bool
+static DS.Foundation.Data.ORM.NHibernateEntity<T>.operator ==(DS.Foundation.Data.ORM.NHibernateEntity<T> x, DS.Foundation.Data.ORM.NHibernateEntity<T> y) -> bool
+virtual DS.Foundation.Data.Database.AbstractDbManager.Execute(string query) -> void
+virtual DS.Foundation.Data.Database.AbstractDbManager.ListDatabases() -> System.Collections.Generic.List<string>
+virtual DS.Foundation.Data.Database.AbstractDbManager.ListTables() -> System.Collections.Generic.List<string>
+virtual DS.Foundation.Data.Database.AbstractDbManager.Reset() -> void
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.AppliedOnColumnName.get -> string
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.ColumnName.get -> string
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.DescriptionColumnName.get -> string
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.OwnsSchema.get -> bool
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.SchemaName.get -> string
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.TableName.get -> string
+virtual DS.Foundation.Data.FluentMigrator.CustomVersionTableMetaData.UniqueIndexName.get -> string
+virtual DS.Foundation.Data.ORM.AgnosticEntity<T>.EntityEquals(object other) -> bool
+virtual DS.Foundation.Data.ORM.AgnosticEntity<T>.Id.get -> T
+virtual DS.Foundation.Data.ORM.AgnosticEntity<T>.Id.set -> void
+virtual DS.Foundation.Data.ORM.DapperAuditableEntity.IsDeleted.get -> bool
+virtual DS.Foundation.Data.ORM.DapperAuditableEntity.IsDeleted.set -> void
+virtual DS.Foundation.Data.ORM.DapperAuditableEntity.UpdateDateTime.get -> System.DateTime
+virtual DS.Foundation.Data.ORM.DapperAuditableEntity.UpdateDateTime.set -> void
+virtual DS.Foundation.Data.ORM.NHibernateEntity<T>.Id.get -> T
+virtual DS.Foundation.Data.ORM.NHibernateEntity<T>.Id.set -> void
+virtual DS.Foundation.Data.ORM.NHibernateEntity<T>.IsTransient.get -> bool

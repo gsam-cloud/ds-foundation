@@ -1,0 +1,63 @@
+abstract DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.BuildMenuItems(string route) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
+DS.Foundation.WebApp.MainMenu.MainMenuBuilder
+DS.Foundation.WebApp.MainMenu.MainMenuBuilder.AddMenuDataSource<TDataSource>() -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
+DS.Foundation.WebApp.MainMenu.Models.Menu
+DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.get -> System.Collections.Generic.List<string>
+DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.Content.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.Content.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.ID.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.ID.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.Menu() -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.OnClick.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.OnClick.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.Order.get -> long
+DS.Foundation.WebApp.MainMenu.Models.Menu.Order.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.ParentID.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.ParentID.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.SelectedClass.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.SelectedClass.set -> void
+DS.Foundation.WebApp.MainMenu.Models.Menu.Url.get -> string
+DS.Foundation.WebApp.MainMenu.Models.Menu.Url.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Children.get -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Children.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Content.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Content.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.ID.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.ID.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.MenuViewModel() -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.OnClick.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.OnClick.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.ParentID.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.ParentID.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.SelectedClass.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.SelectedClass.set -> void
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Url.get -> string
+DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Url.set -> void
+DS.Foundation.WebApp.MainMenu.Services.IMainMenuProvider
+DS.Foundation.WebApp.MainMenu.Services.IMainMenuProvider.GetMenuAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>>
+DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource
+DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource.GetMenuItemsAsync(string route, System.Collections.Generic.IReadOnlyCollection<string> userRoles, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
+DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider
+DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.GetMenuAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>>
+DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources) -> void
+DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase
+DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GetMenuItemsAsync(string route, System.Collections.Generic.IReadOnlyCollection<string> userRoles, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
+DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.MenuDataSourceBase() -> void
+DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper
+DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.MainMenuTagHelper(Microsoft.AspNetCore.Mvc.IViewComponentHelper viewComponentHelper) -> void
+DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.ViewContext.get -> Microsoft.AspNetCore.Mvc.Rendering.ViewContext
+DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.ViewContext.set -> void
+DS.Foundation.WebApp.MainMenu.ViewComponents.MainMenuViewComponent
+DS.Foundation.WebApp.MainMenu.ViewComponents.MainMenuViewComponent.InvokeAsync() -> System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IViewComponentResult>
+DS.Foundation.WebApp.MainMenu.ViewComponents.MainMenuViewComponent.MainMenuViewComponent(DS.Foundation.WebApp.MainMenu.Services.IMainMenuProvider mainMenuProvider) -> void
+DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions
+DS.Foundation.WebApp.ServiceRepository
+DS.Foundation.WebApp.ServiceRepository.ServiceRepository() -> void
+override DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.ProcessAsync(Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext context, Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput output) -> System.Threading.Tasks.Task
+static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.FilterByRoles(System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu> items, System.Collections.Generic.IReadOnlyCollection<string> userRoles) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
+static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GenerateId(string content) -> string
+static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.IsSelected(string route, string url) -> bool
+static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.SelectedClass(string route, string url) -> string
+static DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions.AddWebAppMainMenu(this Microsoft.Extensions.DependencyInjection.IServiceCollection services) -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder

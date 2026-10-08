@@ -1,17 +1,175 @@
 # DS.Foundation
 
-Núcleo de la biblioteca fundacional DS.
+Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`SystemOptions`, `ApplicationOptions`, integración de datos), registro de servicios por escaneo de ensamblados, mensajes de usuario y eventos de aplicación, una base para procesos de integración de datos (extracción, transformación y carga) y utilidades (colas, rangos de fechas, conversión de textos, recursos embebidos, ejecución de comandos).
 
-## Target framework
+Úselo como dependencia común de las aplicaciones y de los demás paquetes `DS.Foundation.*`. Los paquetes de dominio (Data, WebApi, Authentication, etc.) lo referencian.
 
-`netstandard2.0`
+- Target framework: `netstandard2.0`.
+- Dependencias: `Microsoft.Extensions.Configuration` y `Microsoft.Extensions.Logging.Abstractions`.
 
-## Incluye
+## Instalación
 
-- Options (`ApplicationOptions`, integración de datos, criptografía)
-- `AddFoundationServices` / `AddApplicationServices`
-- Extensibilidad de componentes, criptografía, utilidades de threading y reflexión
+```xml
+<PackageReference Include="DS.Foundation" Version="8.3.3" />
+```
 
-## Dependencias NuGet típicas
+## Registro
 
-Instale los paquetes de dominio según necesidad (Data, WebApi, Authentication, etc.).
+`AddFoundationServices` y `AddApplicationServices` recorren los ensamblados de los objetos `IServiceRepository` recibidos y registran como **scoped** cada clase que implementa `IFoundationService` o `IApplicationService`, respectivamente. Cada clase se registra por su tipo concreto, no por sus interfaces.
+
+```csharp
+using DS.Foundation.Services;
+using DS.Foundation.Services.Extensions;
+
+builder.Services.AddFoundationServices(new IServiceRepository[]
+{
+    new DS.Foundation.Services.ServiceRepository(),                 // DsCryptographyService, SystemDateTimeProviderService
+    new DS.Foundation.Authentication.Services.ServiceRepository(),  // si usa DS.Foundation.Authentication
+});
+
+// Servicios propios: cualquier clase de su ensamblado que implemente IApplicationService.
+builder.Services.AddApplicationServices(new IServiceRepository[] { new MiApp.ServiceRepository() });
+```
+
+Para que su ensamblado sea escaneado, declare una clase vacía que implemente `IServiceRepository`:
+
+```csharp
+namespace MiApp
+{
+    public class ServiceRepository : DS.Foundation.Services.IServiceRepository { }
+}
+```
+
+Las clases de opciones (`SystemOptions`, `ApplicationOptions`, etc.) no se registran solas: la aplicación las enlaza con el patrón Options.
+
+```csharp
+builder.Services.Configure<SystemOptions>(builder.Configuration.GetSection("System"));
+```
+
+## Configuración
+
+### `SystemOptions`
+
+| Propiedad | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| `Code` | `string` | `""` | Sí, si usa `CookieName` |
+| `Name` | `string` | `""` | No |
+| `Environment` | `string` | `"DEFAULT"` | No |
+| `Scheduler` | `SchedulerOptions` (`Enable: bool`) | instancia vacía | No |
+| `Application` | `ApplicationOptions` | instancia vacía | No |
+| `Services` | `Dictionary<string, ServiceOptions>` (`Code`, `Name`, `BaseUrl`) | vacío | No |
+| `CookieName` | `string` (solo lectura) | `Code + "-USR-SID"` | - |
+
+### `ApplicationOptions`
+
+| Propiedad | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| `Code` | `string` | `""` | No |
+| `Name` | `string` | `""` | No |
+| `Settings` | `List<SettingOptions>` (`Key`, `Value`) | vacía | No |
+| `DataStore` | `DataStoreOptions` | instancia vacía | No |
+
+### `DataStoreOptions` (integración de datos)
+
+| Propiedad | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| `Type` | `DataStoreTypeEnum` (`Database`, `FileSystem`, `SecureFtp`, `RestApi`, `SoapWebService`, `DataLaneContext`) | `Database` | Sí |
+| `Host` | `string` | `""` | Según el tipo |
+| `Port` | `int` | `0` | Según el tipo |
+| `Path` | `string` | `""` | Según el tipo (en bases de datos, el nombre de la base) |
+| `IsPathDirectory` | `bool` | `false` | No |
+| `Filter` | `string` | `""` | No |
+| `Timeout` | `int` (segundos) | `30` | No |
+| `Security` | `DataSecurityOptions` (usuario, contraseña, API key, client id/secret, `Workspaces`) | instancia vacía | Según el tipo |
+
+`DataLaneOptions` → `DataTaskOptions` → `DataStepOptions` describen la jerarquía carril → tarea → paso. Cada nivel tiene `Code`, `Name`, `Type`, `Order` y `Enabled`. Cada paso tiene `Source` y `Destination` (`DataStoreOptions`).
+
+### `SystemDateTimeProviderService`
+
+Lee la clave `System:Date` de `IConfiguration` en el constructor.
+
+| Clave | Valores | Obligatoria |
+|---|---|---|
+| `System:Date` | `"TODAY"` o `"HOY"`: `GetNow()` devuelve `DateTime.Now`. Una fecha `yyyy-MM-dd`: `GetNow()` devuelve esa fecha con la hora actual (útil para pruebas). | **Sí**: sin la clave el constructor lanza `NullReferenceException`. |
+
+`GetNow()` devuelve hora local del servidor (`DateTime.Kind = Local`), no UTC.
+
+## Uso
+
+### Mensajes de usuario y eventos de aplicación
+
+```csharp
+using DS.Foundation.Security;
+using DS.Foundation.UserMessage;
+
+public class MensajeDeUsuario : IUserMessage
+{
+    public string Code { get; set; } = "";
+    public string Caption { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string Type { get; set; } = "";
+}
+
+public class MensajesDeVentas : UserMessageSourceBase
+{
+    public MensajesDeVentas()
+    {
+        Add(new MensajeDeUsuario { Code = "VTA-001", Caption = "Ventas", Text = "El cliente no existe.", Type = "ERROR" });
+    }
+}
+
+var repositorio = new UserMessageRepository();
+repositorio.AddSource(new MensajesDeVentas());
+
+var eventos = new AppEventFactory(repositorio);
+AppEvent evento = eventos.Create("usuario", "VTA-001");
+```
+
+`AppEvent` puede completar un contrato de respuesta con `FillWithAppEvent` (paquete DS.Foundation.WebApi).
+
+### Integración de datos
+
+`DataLaneService`, `DataTaskService` y `DataStepService` son clases base abstractas.
+
+- `Setup` guarda el contexto y, si `DataLaneContext.WorkingDirectory` está vacío, crea un directorio temporal nuevo y lo asigna.
+- `DataTaskService.Execute()` llama a `Extract()`, `Transform()` y `Load()` en ese orden. Cada uno toma de `options.Steps` el único paso con `Type` `"E"`, `"T"` o `"L"` y lo ejecuta con el `DataStepService` correspondiente.
+- La clase derivada debe asignar los campos protegidos `extractor`, `transformer` y `loader` antes de `Execute()`.
+
+### Utilidades
+
+```csharp
+var cola = new SmartQueue<int>(Enumerable.Range(1, 1000));
+IList<int> lote = cola.Dequeue(100);            // hasta 100 elementos
+
+using (var cmd = new RunCmd("git", "status"))
+{
+    int exitCode = cmd.Execute();
+    string salida = cmd.GetOutput();
+}
+
+DateTimeRange hoy = DateTimeRange.GetTodayDateTimeRange();
+string base64 = StringCodeConverter.ToBase64("texto");
+```
+
+## Errores frecuentes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `NullReferenceException` al resolver `SystemDateTimeProviderService` | Falta `System:Date` en la configuración | Agregar `"System": { "Date": "TODAY" }` |
+| `KeyNotFoundException` en `UserMessageRepository.Get` o `AppEventFactory.Create` | Ningún origen registrado contiene el código | Registrar el origen con `AddSource` o corregir el código |
+| `InvalidOperationException` en `DataTaskService.Execute` | Falta un paso `"E"`, `"T"` o `"L"`, o hay más de uno del mismo tipo | Definir exactamente un paso de cada tipo |
+| `NullReferenceException` en `DataTaskService.Execute` | La clase derivada no asignó `extractor`, `transformer` o `loader` | Asignarlos en el constructor o en `Setup` |
+| Un servicio no se resuelve por su interfaz | `AddFoundationServices`/`AddApplicationServices` registran el tipo concreto | Inyectar la clase concreta o registrar la interfaz manualmente |
+| `CryptographicException` ("Specified block size is not valid") en `Cryptography.Encrypt256`/`Decrypt256` | Estos métodos configuran el algoritmo con parámetros inválidos y fallan siempre | No usarlos |
+
+## Qué no hacer
+
+- No usar `Cryptography.Encrypt256`/`Decrypt256`: fallan siempre.
+- No usar `DsCryptographyService` ni `CryptographyOptions` para datos nuevos: ignora `IConfiguration` y usa siempre los valores por defecto de `CryptographyOptions`, que son públicos. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
+- No confiar en `AddMapsterTypeAdapters`: no realiza ningún registro (se conserva por compatibilidad).
+- No asumir que `DateTimeRange.GetThisWeekDateTimeRange()` empieza el lunes: empieza el **domingo**. Los métodos de `DateTimeRange` usan `DateTime.Now` (hora local del servidor).
+- No guardar en `SystemOptions` ni en `DataSecurityOptions` secretos en `appsettings.json` versionado: use variables de entorno o un almacén de secretos.
+
+## Cambios
+
+Ver [CHANGELOG.md](CHANGELOG.md).

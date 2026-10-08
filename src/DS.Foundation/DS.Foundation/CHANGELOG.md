@@ -1,0 +1,57 @@
+# Changelog - DS.Foundation
+
+Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
+
+## 8.3.3 - 2026-10-08
+
+### Documentación
+
+- El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
+- Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
+- Sin cambios de código ni de API pública.
+
+## Historial anterior
+
+Reconstruido desde el historial de git. Las versiones que solo actualizaban el número de versión o dependencias se agrupan como mantenimiento.
+
+### 8.3.x
+
+- 8.3.2 (2026-06-10): mantenimiento.
+- 8.3.1 (2026-05-31): alineación de versiones con la familia 8.3.
+
+### 8.2.x
+
+- 8.2.9 (2026-05-28): `ApplicationOptions.DataStore`.
+- 8.2.8 (2026-05-28): `ApplicationOptions.Settings` (`SettingOptions`).
+- 8.2.7 (2026-05-18): `SystemOptions`, `SchedulerOptions`, `ServiceOptions`.
+- 8.2.6 (2026-01-07): actualización de los componentes de extensibilidad (`Sistema`, `Subsistema`, `Modulo`, `Submodulo`).
+- 8.2.4 (2025-10-02): `DataStoreOptions.Timeout`.
+- 8.2.3 (2025-09-19): configuración de timeout para `HttpClient`.
+- 8.2.2 (2025-08-18): utilidades criptográficas Effortless (`Bytes`, `Hash`, `Strings`).
+- 8.2.1 (2025-06-25): corrección de la conversión de texto a hexadecimal (`StringCodeConverter`).
+- 8.2.0 (2025-06-22): el paquete pasa a `netstandard2.0`.
+
+### 8.1.x
+
+- 8.1.26 (2025-04-15): soporte para `HttpDataFileUploader` (paquete WebApi).
+- 8.1.12 (2025-03-06): `DataStoreOptions.Security` con datos de acceso por tipo de autenticación.
+- 8.1.11 (2025-02-26): `AppEvent` y `AppEventFactory` se mueven a `DS.Foundation.Security`.
+- 8.1.10 (2025-02-25): `UserMessageSourceBase`.
+- 8.1.9 (2025-02-19): `SmartQueue<T>`.
+- 8.1.6 - 8.1.7 (2025-02): integración de datos (`DataLaneService`, `DataTaskService`, `DataStepService`, `DataFile`).
+- 8.1.4 (2025-01-02): `RunCmd`.
+- 8.1.3 (2024-12-30): se elimina la dependencia de Newtonsoft.Json.
+- 8.1.2 (2024-10-11): actualización de dependencias con vulnerabilidades.
+- 8.1.1 (2024-08-02): un `AppEvent` puede completar un contrato de respuesta.
+- 8.1.0 (2024-07-16): se eliminan las referencias a RestSharp.
+
+### 8.0.x
+
+- 8.0.14 (2024-04-29): `AddMapsterTypeAdapters`.
+- 8.0.11 (2024-03-20): `AddApplicationServices` con ensamblados indicados por `IServiceRepository`.
+- 8.0.9 (2024-03-07): `IServiceRepository` y `AddFoundationServices` para registrar servicios con alcance (scoped).
+- 8.0.1 - 8.0.7 (2024-02/03): migración a .NET 8 y mantenimiento.
+
+### 6.0.x
+
+- 6.0.2 - 6.0.32 (2023): primeras versiones públicas: contratos de request/response, `SearchContract`, reflexión, entidades ORM, cliente WebApi, `WebApiOptions`.

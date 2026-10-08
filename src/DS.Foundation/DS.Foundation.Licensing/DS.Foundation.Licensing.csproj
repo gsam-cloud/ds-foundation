@@ -3,17 +3,12 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-    <FileVersion>8.3.1</FileVersion>
-    <AssemblyVersion>8.3.1</AssemblyVersion>
+    <FileVersion>8.3.2</FileVersion>
+    <AssemblyVersion>8.3.2</AssemblyVersion>
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Licenciamiento por hardware y claves de activación.</Description>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Management" Version="9.0.8" />

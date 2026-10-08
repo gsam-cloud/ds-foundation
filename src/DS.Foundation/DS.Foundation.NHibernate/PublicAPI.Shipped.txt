@@ -1,0 +1,14 @@
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager.BeginTransaction() -> NHibernate.ITransaction
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager.ConnectionString -> string
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager.GetSession() -> NHibernate.ISession
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager.NHibernateBusinessLogicManager(NHibernate.ISession session, Microsoft.Extensions.Logging.ILogger logger) -> void
+DS.Foundation.NHibernate.NHibernateBusinessLogicManager.Session -> NHibernate.ISession
+DS.Foundation.NHibernate.NHibernateExtensions
+DS.Foundation.NHibernate.SessionFactoryWrapper
+DS.Foundation.NHibernate.SessionFactoryWrapper.SessionFactory.get -> NHibernate.ISessionFactory
+DS.Foundation.NHibernate.SessionFactoryWrapper.SessionFactoryWrapper(NHibernate.ISessionFactory sessionFactory) -> void
+DS.Foundation.NHibernate.SessionWrapper
+DS.Foundation.NHibernate.SessionWrapper.Session.get -> NHibernate.ISession
+DS.Foundation.NHibernate.SessionWrapper.SessionWrapper(NHibernate.ISession session) -> void
+static DS.Foundation.NHibernate.NHibernateExtensions.AddNHibernate(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> Microsoft.Extensions.DependencyInjection.IServiceCollection

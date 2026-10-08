@@ -1,0 +1,49 @@
+abstract DS.Foundation.Licensing.ClaveDeActivacionBase.ObtenerFechaDeVencimiento() -> System.DateTime
+DS.Foundation.Licensing.AplicacionActivable
+DS.Foundation.Licensing.AplicacionActivable.AplicacionActivable(byte id, string nombre) -> void
+DS.Foundation.Licensing.AplicacionActivable.IdCodificado.get -> byte
+DS.Foundation.Licensing.AplicacionActivable.Nombre.get -> string
+DS.Foundation.Licensing.AutoTest
+DS.Foundation.Licensing.AutoTest.AutoTest() -> void
+DS.Foundation.Licensing.ClaveDeActivacion
+DS.Foundation.Licensing.ClaveDeActivacion.ClaveDeActivacion(string claveDeActivacion) -> void
+DS.Foundation.Licensing.ClaveDeActivacionBase
+DS.Foundation.Licensing.ClaveDeActivacionBase.Aplicacion.get -> DS.Foundation.Licensing.AplicacionActivable
+DS.Foundation.Licensing.ClaveDeActivacionBase.Aplicacion.set -> void
+DS.Foundation.Licensing.ClaveDeActivacionBase.ClaveDeActivacionBase(string claveDeActivacion) -> void
+DS.Foundation.Licensing.ClaveDeActivacionBase.ClavePlana -> string
+DS.Foundation.Licensing.ClaveDeActivacionBase.Estado.get -> DS.Foundation.Licensing.ClaveDeActivacionEstado
+DS.Foundation.Licensing.ClaveDeActivacionBase.Estado.set -> void
+DS.Foundation.Licensing.ClaveDeActivacionBase.Instalacion.get -> string
+DS.Foundation.Licensing.ClaveDeActivacionBase.Instalacion.set -> void
+DS.Foundation.Licensing.ClaveDeActivacionBase.Subclaves -> string[]
+DS.Foundation.Licensing.ClaveDeActivacionEstado
+DS.Foundation.Licensing.ClaveDeActivacionEstado.Expirada = 1 -> DS.Foundation.Licensing.ClaveDeActivacionEstado
+DS.Foundation.Licensing.ClaveDeActivacionEstado.Invalida = 0 -> DS.Foundation.Licensing.ClaveDeActivacionEstado
+DS.Foundation.Licensing.ClaveDeActivacionEstado.Valida = 2 -> DS.Foundation.Licensing.ClaveDeActivacionEstado
+DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.EstadoDelLicenciamiento.Activo = 0 -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.EstadoDelLicenciamiento.AplicacionInvalida = 3 -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.EstadoDelLicenciamiento.ClaveInvalida = 2 -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.EstadoDelLicenciamiento.Expirado = 1 -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.EstadoDelLicenciamiento.UnidadInvalida = 4 -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.GestorDeLicenciamiento
+DS.Foundation.Licensing.GestorDeLicenciamiento.DiasLicenciados.get -> int
+DS.Foundation.Licensing.GestorDeLicenciamiento.EstadoDelLicenciamiento.get -> DS.Foundation.Licensing.EstadoDelLicenciamiento
+DS.Foundation.Licensing.GestorDeLicenciamiento.GestorDeLicenciamiento(string identificador, DS.Foundation.Licensing.AplicacionActivable aplicacion, DS.Foundation.Licensing.ClaveDeActivacion claveDeActivacion) -> void
+DS.Foundation.Licensing.UnidadAnfitriona
+DS.Foundation.Licensing.UnidadAnfitriona.Identificador.get -> string
+DS.Foundation.Licensing.UnidadAnfitriona.UnidadAnfitriona(string identificador, bool valido) -> void
+DS.Foundation.Licensing.UnidadAnfitriona.Valido.get -> bool
+DS.Foundation.Licensing.UnidadAnfitrionaFactory
+DS.Foundation.Licensing.UnidadAnfitrionaFactory.UnidadAnfitrionaFactory() -> void
+override DS.Foundation.Licensing.AplicacionActivable.ToString() -> string
+override DS.Foundation.Licensing.ClaveDeActivacion.ObtenerFechaDeVencimiento() -> System.DateTime
+override DS.Foundation.Licensing.ClaveDeActivacionBase.ToString() -> string
+static DS.Foundation.Licensing.AplicacionActivable.GetById(byte idCodificado) -> DS.Foundation.Licensing.AplicacionActivable
+static DS.Foundation.Licensing.AplicacionActivable.Listar() -> System.Collections.Generic.IList<DS.Foundation.Licensing.AplicacionActivable>
+static DS.Foundation.Licensing.AutoTest.DesplazaRestoTest() -> bool
+static DS.Foundation.Licensing.AutoTest.SecretoNumero36Test() -> bool
+static DS.Foundation.Licensing.ClaveDeActivacion.Generar(string instalacion, DS.Foundation.Licensing.AplicacionActivable aplicacion, System.DateTime fechaDeVencimiento) -> DS.Foundation.Licensing.ClaveDeActivacion
+static DS.Foundation.Licensing.UnidadAnfitrionaFactory.Create() -> DS.Foundation.Licensing.UnidadAnfitriona
+static DS.Foundation.Licensing.UnidadAnfitrionaFactory.M -> string

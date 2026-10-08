@@ -1,0 +1,49 @@
+# Changelog - DS.Foundation.Authentication
+
+Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
+
+## 8.3.3 - 2026-10-08
+
+### Documentación
+
+- El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.Authentication.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
+- Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
+- Sin cambios de código ni de API pública.
+
+## 8.3.2 - 2026-05-31
+
+### Cambiado
+
+- La configuración JWT obligatoria se lee de la sección `System:Authentication:Jwt` (`JwtAuthenticationOptions.SectionName`).
+
+## 8.3.1 - 2026-05-31
+
+### Seguridad
+
+- `JsonWebTokenService` valida firma, emisor, audiencia y expiración (HMAC-SHA256) con `JwtAuthenticationOptions`.
+- `JwtAuthenticationOptions.Validate()` exige `Issuer`, `Audience` y una `SecretKey` de al menos 32 bytes.
+- `JsonWebTokenService.CreateTokenFromJwt` queda obsoleto: usar `TryValidateAndCreateUserToken`.
+- La clave de firma embebida en versiones anteriores debe considerarse comprometida.
+
+Estos cambios se documentaron como "8.4.0" en el CHANGELOG raíz, pero esa versión nunca se publicó: se publicaron como 8.3.1 y 8.3.2.
+
+## 8.3.0 - 2026-05-31
+
+### Cambiado (incompatible)
+
+- El paquete pasa a `netstandard2.0` y conserva solo JWT, `UserToken` y `ApiKeyValidator`.
+- La integración con ASP.NET Core (JwtBearer, filtros de API key, extensiones de pipeline) pasa al paquete nuevo `DS.Foundation.Authentication.AspNetCore`.
+
+## Historial anterior
+
+Reconstruido desde el historial de git. Las versiones que solo actualizaban el número de versión o dependencias se agrupan como mantenimiento.
+
+- 8.1.28 (2026-05-27): `UserHelper`.
+- 8.1.27 (2026-03-28): `UserCode` en el JWT.
+- 8.1.26 (2025-04-20): `UserToken.UserCode`.
+- 8.1.1 (2024-08-03): JwtBearer exige siempre un token válido; se eliminan `JwtAuthorization` y `DsToken`.
+- 8.1.0 (2024-07-16): se eliminan las referencias a RestSharp.
+- 8.0.19 - 8.0.26 (2024-06): JwtBearer con inyección de `UserToken`, autorización por API key, `UserToken.TenantCode`.
+- 8.0.10 - 8.0.18 (2024-04): emisión de JWT y middleware de autenticación.
+- 8.0.1 - 8.0.9 (2024-02/03): migración a .NET 8 y servicios registrables por `IServiceRepository`.
+- 6.0.28 - 6.0.30 (2023): primeras versiones.

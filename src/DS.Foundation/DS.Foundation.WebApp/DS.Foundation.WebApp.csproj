@@ -11,8 +11,8 @@
     <Authors>HQS</Authors>
     <Description>Reusable ASP.NET Core WebApp UI components (MainMenu ViewComponent, tag helpers).</Description>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <FileVersion>8.3.1</FileVersion>
-    <AssemblyVersion>8.3.1</AssemblyVersion>
+    <FileVersion>8.3.2</FileVersion>
+    <AssemblyVersion>8.3.2</AssemblyVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 

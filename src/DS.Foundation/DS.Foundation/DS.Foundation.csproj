@@ -3,16 +3,11 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.3.2</AssemblyVersion>
-    <FileVersion>8.3.2</FileVersion>
+    <AssemblyVersion>8.3.3</AssemblyVersion>
+    <FileVersion>8.3.3</FileVersion>
     <Version>$(AssemblyVersion)</Version>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Núcleo fundacional: opciones, servicios, extensibilidad y utilidades compartidas.</Description>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
 
   <ItemGroup>
     <Folder Include="AppEvent\" />

@@ -4,17 +4,12 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>8.3.2</AssemblyVersion>
-    <FileVersion>8.3.2</FileVersion>
+    <AssemblyVersion>8.3.3</AssemblyVersion>
+    <FileVersion>8.3.3</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Integración ASP.NET Core: JwtBearer, API key y autorización.</Description>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

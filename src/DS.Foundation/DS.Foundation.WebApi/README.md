@@ -1,17 +1,120 @@
 # DS.Foundation.WebApi
 
-Cliente y contratos para microservicios REST DS.
+Cliente HTTP para consumir APIs REST (en especial los microservicios DS), los contratos de request y response que esas APIs comparten, autorizadores (Bearer, OAuth2 por password, login simple), registro de requests en archivos o memoria, subida de archivos multipart y notificaciones a Slack.
 
-## Target framework
+- Target framework: `netstandard2.0` (compatible con Blazor WebAssembly mediante `IHttpClient`).
+- Dependencias: `DS.Foundation`, `Microsoft.Extensions.Options`, `System.Text.Json`.
 
-`netstandard2.0`
+## Instalación
 
-## Incluye
+```xml
+<PackageReference Include="DS.Foundation.WebApi" Version="8.3.2" />
+```
 
-- `WebApiClient`, `WebApiConsumerBase`, `IHttpClient`
-- Contratos (`ResponseContract`, `SearchContract`, …)
-- Autorizadores, logging y notificaciones
+## Registro
 
-## Dependencias
+Los clientes no se registran en DI: se crean con un contexto (`WebApiConsumerContext` o `WebApiClientContext`). Cree un contexto por API destino y reutilícelo, porque cada contexto crea su propio `HttpClient`.
 
-- DS.Foundation
+`SlackNotifier` implementa `IApplicationService`, pero el paquete no expone un `IServiceRepository`, así que regístrelo a mano:
+
+```csharp
+using DS.Foundation.WebApi.Notification;
+
+builder.Services.Configure<SlackOptions>(builder.Configuration.GetSection("Slack"));
+builder.Services.AddScoped<ISystemNotifier, SlackNotifier>(); // usa IOptionsSnapshot: debe ser scoped
+```
+
+## Configuración
+
+### `WebApiConsumerContext` / `WebApiClientContext`
+
+| Propiedad | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| constructor `timeout` | `int` (segundos) | `360` | No |
+| `BaseUrl` | `string` | `""` | Sí (se concatena con el endpoint, sin agregar `/`) |
+| `Authorizer` | `IWebApiAuthorizer` | `null` | Sí si usa `Authentication` |
+| `Logger` | `IWebApiLogger` | `NopWebApiLogger` | No |
+| `Parameters` | `Dictionary<string,string>` | vacío | No (`TENANT-CODE` se usa en los logs) |
+| `KeepSendRecords` / `KeepDataRecords` | `bool` | `false` | No |
+| `Authentication` (solo `WebApiClientContext`) | `WebApiAuthentication` (`Username`, `Password`) | `null` | No |
+| `Authorization` (solo `WebApiClientContext`) | `WebApiAuthorization` (`Key`, `Type`, `AccessToken`) | `null` | No |
+
+Con `Authorization` cargada, cada request lleva ese encabezado: si `Type` es `Bearer`, `Authorization: Bearer <AccessToken>`; si no, `<Key>: <AccessToken>`. Si solo hay `Authentication`, el primer request llama a `Authorizer.Authorize(usuario, contraseña)` y guarda el token obtenido.
+
+### `SlackOptions`
+
+| Propiedad | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| `WebhookUrl` | `string` | `""` | Sí (sin valor, `SendMessage` devuelve `false`) |
+| `MaxRetries` | `int` | `3` | No |
+| `RetryDelayMilliseconds` | `int` | `1000` | No |
+
+## Uso
+
+### Consumir un microservicio DS
+
+```csharp
+using DS.Foundation.WebApi.Authorizer;
+using DS.Foundation.WebApi.Client;
+using DS.Foundation.WebApi.Security;
+using DS.Foundation.WebApi.Surface.Contracts;
+
+var context = new WebApiClientContext(timeout: 60)
+{
+    BaseUrl = "https://ventas.ejemplo.com",
+    Authentication = new WebApiAuthentication { Username = usuario, Password = contraseña },
+};
+context.Authorizer = new WebApiBearerAuthorizer(context, "/api/identity/sign-in");
+
+var client = new WebApiClient<ResponseContract<List<PedidoDto>>>(context);
+ResponseContract<List<PedidoDto>> respuesta = client.SendAsJson("/api/pedidos", "GET");
+if (respuesta.Success) { var pedidos = respuesta.Data; }
+```
+
+`WebApiClient<T>` es sincrónico y tiene puntos de extensión virtuales (`DoBeforeExecute`, `DoAfterExecute`, `DoBeforeDeserialization`, `DoAfterDeserialization`, `FiltrarDatos`, `CurarDatos`).
+
+### Llamada asincrónica
+
+```csharp
+using DS.Foundation.WebApi.Consumer;
+
+var consumer = new WebApiConsumer<ResponseContract<PedidoDto>>(context);
+var pedido = await consumer.SendAsJsonAsync(new WebApiRequest("/api/pedidos/1", "GET"), cancellationToken);
+```
+
+`WebApiConsumer<T>` propaga las excepciones de red. La respuesta se deserializa con `System.Text.Json` sin opciones: los nombres de propiedad distinguen mayúsculas y minúsculas.
+
+### Contratos
+
+- `BaseResponseContract`: `Success`, `Message`, `Messages` (`UserMessageContract`). `ResponseContract<T>` agrega `Data`.
+- `RequestContract<T>`: `Data` más datos de la máquina y la sesión (`BaseRequestContract`).
+- `SearchContract` (`Id`, `Code`, `Text`, `Include*`, `Filters`), `ExtractContract` (`BatchSize`, `BatchNumber`) y `ErrorContract`.
+- `response.FillWithAppEvent(appEvent)` completa `Message` y `Messages` desde un `AppEvent` de DS.Foundation.
+
+### Registro de requests
+
+```csharp
+context.Logger = new FileSystemWebApiLogger(@"C:\logs\webapi"); // un JSON por request: <ruta>/<tenant>/<yyyy_MM_dd>/<endpoint>/
+```
+
+`MemoryWebApiLogger` guarda los eventos en memoria (para depuración).
+
+## Errores frecuentes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `ArgumentNullException` en `WebApiClient<T>.SendAsJson` | El request falló (red, timeout, DNS): `WebApiClient` registra el error en el logger y devuelve contenido `null`, que no se puede deserializar | Revisar el logger del contexto; usar `WebApiConsumer<T>.SendAsJsonAsync` si necesita la excepción original |
+| `JsonException` al deserializar | La respuesta no es JSON (por ejemplo, una página de error HTML) o no coincide con `T` | Verificar el endpoint y el tipo de respuesta |
+| 401 con `Authentication` cargada | `Authorizer` es `null` o el login falló: un login fallido devuelve un token vacío sin lanzar excepción | Configurar `Authorizer` y verificar las credenciales |
+| URL mal formada | `BaseUrl` y el endpoint se concatenan sin separador | Terminar `BaseUrl` sin `/` y comenzar el endpoint con `/` |
+
+## Qué no hacer
+
+- No usar `FileSystemWebApiLogger` ni `MemoryWebApiLogger` en producción con datos sensibles: guardan encabezados y cuerpos completos, incluido el encabezado `Authorization` y la contraseña enviada al autorizador.
+- No reutilizar un `WebApiClientContext` durante mucho tiempo con `WebApiClient`: cada respuesta se agrega a `BagContainer` y la memoria crece sin límite.
+- No crear un contexto por request: cada contexto crea un `HttpClient` nuevo.
+- No llamar a los métodos sincrónicos (`SendAsJson`, `Send`, `Execute`, `HttpDataFileUploader.Send`) desde código asincrónico de ASP.NET Core: bloquean el hilo. Use `SendAsJsonAsync`.
+
+## Cambios
+
+Ver [CHANGELOG.md](CHANGELOG.md).

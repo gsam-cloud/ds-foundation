@@ -1,42 +1,100 @@
 # DS.Foundation.Authentication.AspNetCore
 
-Integración con **ASP.NET Core 8** para autenticación DS.
+Protege APIs ASP.NET Core con JWT Bearer emitidos por `DS.Foundation.Authentication` (por ejemplo desde DS.Security) y con API keys en el encabezado `X-Api-Key`. Inyecta el usuario autenticado como `UserToken`.
 
-## Requisitos
+- Target framework: `net8.0`.
+- Dependencias: `DS.Foundation.Authentication`, `Microsoft.AspNetCore.Authentication.JwtBearer` 8.x.
 
-- Paquete **DS.Foundation.Authentication** (misma versión).
-- Host `net8.0` o superior.
-- Sección `System:Authentication:Jwt` en configuración (User Secrets, Key Vault, etc.).
+## Instalación
+
+```xml
+<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.3.3" />
+```
+
+Trae `DS.Foundation.Authentication` como dependencia. Si la aplicación también lo referencia en forma directa, use la misma versión.
 
 ## Registro
 
 ```csharp
-builder.Services.AddJwtAuthentication(builder.Configuration); // emisión/validación fuera del pipeline
-builder.Services.AddJwtBearerAuthentication(builder.Configuration);
-builder.Services.AddApiKeyAuthentication();
-builder.Services.AddJwtBearerAuthorization(builder.Configuration);
+using DS.Foundation.Authentication.ApiKeyAuthentication;
+using DS.Foundation.Authentication.JwtBearerAuthentication;
+
+builder.Services.AddJwtBearerAuthentication(builder.Configuration); // valida la configuración JWT al arrancar
+builder.Services.AddJwtBearerAuthorization(builder.Configuration);  // política por defecto: usuario autenticado por JwtBearer
+builder.Services.AddApiKeyAuthentication();                         // solo si usa [ApiKey]
 
 var app = builder.Build();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers().RequireAuthorization();
 ```
 
-`UseJwtBearerAuthorization` solo invoca `UseAuthorization()` por compatibilidad. El orden correcto es `UseAuthentication()` antes de `UseAuthorization()`.
+`AddJwtBearerAuthentication`:
 
-## Contenido
+- Llama a `AddJwtAuthentication`, valida `System:Authentication:Jwt` y lanza una excepción en el arranque si falta algún dato.
+- Registra el esquema `JwtBearerDefaults.AuthenticationScheme` validando firma, emisor, audiencia, expiración y algoritmo (solo HMAC-SHA256).
+- Registra `IHttpContextAccessor` y un `UserToken` **scoped** construido desde `HttpContext.User`. Es `null` cuando el request no está autenticado.
 
-- `AddJwtBearerAuthentication` — handler JwtBearer con validación criptográfica completa
-- `AddApiKeyAuthentication`, `ApiKeyAttribute`, `ApiKeyAuthorizationFilter`
-- `AddJwtBearerAuthorization` / `UseJwtBearerAuthorization`
-- Inyección de `UserToken` desde `HttpContext.User` (claims validados)
+`UseJwtBearerAuthorization(IApplicationBuilder, IConfiguration)` solo llama a `UseAuthorization()`; se mantiene por compatibilidad. `UseAuthentication()` siempre va antes de `UseAuthorization()`.
 
-## Cambio 8.4.0
+## Configuración
 
-- Eliminado `JwtBearerAuthenticationMiddleware` (parseo sin validación).
-- JwtBearer valida firma, issuer, audience y expiración.
-- `SecretKey` y demás opciones JWT deben configurarse en `System:Authentication:Jwt`.
+Usa la sección `System:Authentication:Jwt` descripta en el README de `DS.Foundation.Authentication` (`Issuer`, `Audience`, `SecretKey` de al menos 32 bytes, `TokenLifetimeMinutes`, `ClockSkewSeconds`). Además:
 
-## Cambio 8.3.0
+| Clave | Tipo | Valor por defecto | Obligatoria |
+|---|---|---|---|
+| `System:Authentication:Jwt:RequireHttpsMetadata` | `bool` | `true` | No |
+| `System:ApiKey` | `string` | sin valor | Sí si usa `[ApiKey]`: sin valor, todos los requests reciben 401 |
 
-Las extensiones de pipeline ASP.NET se movieron desde `DS.Foundation.Authentication` a este paquete.
+## Uso
+
+### Endpoint protegido con JWT
+
+```csharp
+[ApiController]
+[Route("api/pedidos")]
+public class PedidosController : ControllerBase
+{
+    private readonly UserToken _usuario;
+
+    public PedidosController(UserToken usuario) => _usuario = usuario;
+
+    [HttpGet]
+    public IActionResult Get() => Ok(new { _usuario.Username, _usuario.TenantCode });
+}
+```
+
+El cliente envía `Authorization: Bearer <jwt>`.
+
+### Endpoint protegido con API key
+
+```csharp
+[ApiKey]
+[AllowAnonymous] // si la política por defecto exige JWT y este endpoint solo usa API key
+[HttpPost("webhook")]
+public IActionResult Webhook() => Ok();
+```
+
+El cliente envía `X-Api-Key: <clave>`. Si falta o no coincide con `System:ApiKey`, la respuesta es 401.
+
+## Errores frecuentes
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `InvalidOperationException` al arrancar (`... is required` o `... at least 32 bytes`) | Configuración JWT incompleta | Completar `System:Authentication:Jwt` |
+| 401 con un token emitido por DS.Security | `Issuer`, `Audience` o `SecretKey` distintos a los del emisor, o token vencido | Usar la misma configuración que el emisor |
+| `UserToken` es `null` en el controlador | El endpoint permite anónimos o falta `UseAuthentication()` | Exigir autorización y respetar el orden del pipeline |
+| `InvalidOperationException: No service for type 'ApiKeyAuthorizationFilter'` | Se usó `[ApiKey]` sin registrar el filtro | Llamar a `AddApiKeyAuthentication()` |
+| 401 en todos los endpoints `[ApiKey]` | `System:ApiKey` vacía | Configurar la clave |
+
+## Qué no hacer
+
+- No usar `UseJwtBearerAuthorization(WebApplication, IConfiguration)`: está obsoleto. Use `UseAuthorization()` y `MapControllers().RequireAuthorization()`.
+- No leer el encabezado `Authorization` a mano para obtener el usuario: inyecte `UserToken` o use `HttpContext.User`.
+- No usar `GetCurrentJwt(HttpRequest)` de `OmniLayerCookieService`: devuelve siempre una cadena vacía.
+- No guardar `SecretKey` ni `System:ApiKey` en `appsettings.json` versionado.
+
+## Cambios
+
+Ver [CHANGELOG.md](CHANGELOG.md).

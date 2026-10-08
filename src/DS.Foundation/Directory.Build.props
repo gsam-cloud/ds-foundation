@@ -1,0 +1,14 @@
+<Project>
+
+  <!-- Applies to SDK-style projects only; the frozen .NET Framework projects keep their own settings. -->
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Packages are public: nothing in them may point to the source repository. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <IncludeSymbols>false</IncludeSymbols>
+  </PropertyGroup>
+
+</Project>

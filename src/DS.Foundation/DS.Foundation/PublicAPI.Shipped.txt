@@ -1,0 +1,470 @@
+abstract DS.Foundation.Extensibilidad.Componentes.Componente.GetItems() -> System.Collections.Generic.IEnumerable<DS.Foundation.Extensibilidad.Componentes.Componente>
+DS.Foundation.BusinessLogic.BusinessLogicManager
+DS.Foundation.BusinessLogic.BusinessLogicManager.BusinessLogicManager(Microsoft.Extensions.Logging.ILogger logger) -> void
+DS.Foundation.BusinessLogic.BusinessLogicManager.LoadParameters(System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>> parameters) -> void
+DS.Foundation.BusinessLogic.BusinessLogicManager.logger -> Microsoft.Extensions.Logging.ILogger
+DS.Foundation.BusinessLogic.BusinessLogicManager.paramRegistry -> System.Collections.Generic.Dictionary<string, string>
+DS.Foundation.BusinessLogic.IBusinessLogicManager
+DS.Foundation.BusinessLogic.IBusinessLogicManager.LoadParameters(System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>> parameters) -> void
+DS.Foundation.Collections.Generics.SmartQueue<T>
+DS.Foundation.Collections.Generics.SmartQueue<T>.Dequeue(int size) -> System.Collections.Generic.IList<T>
+DS.Foundation.Collections.Generics.SmartQueue<T>.SmartQueue() -> void
+DS.Foundation.Collections.Generics.SmartQueue<T>.SmartQueue(int capacity) -> void
+DS.Foundation.Collections.Generics.SmartQueue<T>.SmartQueue(System.Collections.Generic.IEnumerable<T> collection) -> void
+DS.Foundation.Configuration.Options.ApplicationOptions
+DS.Foundation.Configuration.Options.ApplicationOptions.ApplicationOptions() -> void
+DS.Foundation.Configuration.Options.ApplicationOptions.Code.get -> string
+DS.Foundation.Configuration.Options.ApplicationOptions.Code.set -> void
+DS.Foundation.Configuration.Options.ApplicationOptions.DataStore.get -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions
+DS.Foundation.Configuration.Options.ApplicationOptions.DataStore.set -> void
+DS.Foundation.Configuration.Options.ApplicationOptions.Name.get -> string
+DS.Foundation.Configuration.Options.ApplicationOptions.Name.set -> void
+DS.Foundation.Configuration.Options.ApplicationOptions.Settings.get -> System.Collections.Generic.List<DS.Foundation.Configuration.Options.SettingOptions>
+DS.Foundation.Configuration.Options.ApplicationOptions.Settings.set -> void
+DS.Foundation.Configuration.Options.CryptographyOptions
+DS.Foundation.Configuration.Options.CryptographyOptions.CryptographyOptions() -> void
+DS.Foundation.Configuration.Options.CryptographyOptions.InitializationVector.get -> string
+DS.Foundation.Configuration.Options.CryptographyOptions.InitializationVector.set -> void
+DS.Foundation.Configuration.Options.CryptographyOptions.Key.get -> string
+DS.Foundation.Configuration.Options.CryptographyOptions.Key.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Code.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Code.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.DataLaneOptions() -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Enabled.get -> bool
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Enabled.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.InstanceGuid.get -> System.Guid
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.InstanceGuid.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Name.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Name.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Order.get -> int
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Order.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Tasks.get -> System.Collections.Generic.List<DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions>
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Tasks.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.TenantCode.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.TenantCode.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Type.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataLaneOptions.Type.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiClientId.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiClientId.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiClientSecret.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiClientSecret.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiKeyName.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiKeyName.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiKeyValue.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.ApiKeyValue.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.AuthorizationType.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.AuthorizationType.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.BaseUrl.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.BaseUrl.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.DataSecurityOptions() -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Password.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Password.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Username.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Username.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Workspaces.get -> System.Collections.Generic.List<string>
+DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions.Workspaces.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Code.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Code.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.DataStepOptions() -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Destination.get -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Destination.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Enabled.get -> bool
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Enabled.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.InstanceGuid.get -> System.Guid
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.InstanceGuid.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Name.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Name.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Order.get -> int
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Order.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Source.get -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Source.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Type.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions.Type.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.DataStoreOptions() -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Filter.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Filter.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Host.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Host.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.IsPathDirectory.get -> bool
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.IsPathDirectory.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Path.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Path.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Port.get -> int
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Port.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Security.get -> DS.Foundation.Configuration.Options.DataIntegration.DataSecurityOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Security.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Timeout.get -> int
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Timeout.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Type.get -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions.Type.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.Database = 0 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.DataLaneContext = 5 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.FileSystem = 1 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.RestApi = 3 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.SecureFtp = 2 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum.SoapWebService = 4 -> DS.Foundation.Configuration.Options.DataIntegration.DataStoreTypeEnum
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Code.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Code.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.DataTaskOptions() -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Enabled.get -> bool
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Enabled.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.InstanceGuid.get -> System.Guid
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.InstanceGuid.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Name.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Name.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Order.get -> int
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Order.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Steps.get -> System.Collections.Generic.List<DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions>
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Steps.set -> void
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Type.get -> string
+DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions.Type.set -> void
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.CookieDomainDepth.get -> int?
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.CookieDomainDepth.set -> void
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.CookieName.get -> string
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.CookieName.set -> void
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.DsIdentityOptions() -> void
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.SignInUrl.get -> string
+DS.Foundation.Configuration.Options.DS.DsIdentityOptions.SignInUrl.set -> void
+DS.Foundation.Configuration.Options.SchedulerOptions
+DS.Foundation.Configuration.Options.SchedulerOptions.Enable.get -> bool
+DS.Foundation.Configuration.Options.SchedulerOptions.Enable.set -> void
+DS.Foundation.Configuration.Options.SchedulerOptions.SchedulerOptions() -> void
+DS.Foundation.Configuration.Options.ServiceOptions
+DS.Foundation.Configuration.Options.ServiceOptions.BaseUrl.get -> string
+DS.Foundation.Configuration.Options.ServiceOptions.BaseUrl.set -> void
+DS.Foundation.Configuration.Options.ServiceOptions.Code.get -> string
+DS.Foundation.Configuration.Options.ServiceOptions.Code.set -> void
+DS.Foundation.Configuration.Options.ServiceOptions.Name.get -> string
+DS.Foundation.Configuration.Options.ServiceOptions.Name.set -> void
+DS.Foundation.Configuration.Options.ServiceOptions.ServiceOptions() -> void
+DS.Foundation.Configuration.Options.SettingOptions
+DS.Foundation.Configuration.Options.SettingOptions.Key.get -> string
+DS.Foundation.Configuration.Options.SettingOptions.Key.set -> void
+DS.Foundation.Configuration.Options.SettingOptions.SettingOptions() -> void
+DS.Foundation.Configuration.Options.SettingOptions.Value.get -> string
+DS.Foundation.Configuration.Options.SettingOptions.Value.set -> void
+DS.Foundation.Configuration.Options.SystemOptions
+DS.Foundation.Configuration.Options.SystemOptions.Application.get -> DS.Foundation.Configuration.Options.ApplicationOptions
+DS.Foundation.Configuration.Options.SystemOptions.Application.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.Code.get -> string
+DS.Foundation.Configuration.Options.SystemOptions.Code.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.CookieName.get -> string
+DS.Foundation.Configuration.Options.SystemOptions.Environment.get -> string
+DS.Foundation.Configuration.Options.SystemOptions.Environment.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.Name.get -> string
+DS.Foundation.Configuration.Options.SystemOptions.Name.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.Scheduler.get -> DS.Foundation.Configuration.Options.SchedulerOptions
+DS.Foundation.Configuration.Options.SystemOptions.Scheduler.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.Services.get -> System.Collections.Generic.Dictionary<string, DS.Foundation.Configuration.Options.ServiceOptions>
+DS.Foundation.Configuration.Options.SystemOptions.Services.set -> void
+DS.Foundation.Configuration.Options.SystemOptions.SystemOptions() -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthKey.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthKey.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthPassword.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthPassword.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthType.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthType.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthUsername.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthUsername.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthValue.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.AuthValue.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.BaseUrl.get -> string
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.BaseUrl.set -> void
+DS.Foundation.Configuration.Options.WebApi.WebApiOptions.WebApiOptions() -> void
+DS.Foundation.DataIntegration.DataFile
+DS.Foundation.DataIntegration.DataFile.Content.get -> string
+DS.Foundation.DataIntegration.DataFile.ContentLength.get -> int
+DS.Foundation.DataIntegration.DataFile.ContentType.get -> string
+DS.Foundation.DataIntegration.DataFile.CopyTo(System.IO.Stream stream) -> void
+DS.Foundation.DataIntegration.DataFile.DataFile(string filename, string contentType, System.IO.Stream stream) -> void
+DS.Foundation.DataIntegration.DataFile.DataFile(string filename, string contentType) -> void
+DS.Foundation.DataIntegration.DataFile.DataStream.get -> System.IO.Stream
+DS.Foundation.DataIntegration.DataFile.FileName.get -> string
+DS.Foundation.DataIntegration.DataFile.Name.get -> string
+DS.Foundation.DataIntegration.DataFile.SetDataStream(System.IO.Stream stream) -> void
+DS.Foundation.DataIntegration.DataFileHttpUploader
+DS.Foundation.DataIntegration.DataFileHttpUploader.DataFileHttpUploader(string userAgent = "HttpUploader") -> void
+DS.Foundation.DataIntegration.DataFileHttpUploader.SaveToTemp(DS.Foundation.DataIntegration.DataFile file) -> string
+DS.Foundation.DataIntegration.DataFileHttpUploader.Send(DS.Foundation.DataIntegration.DataFile dataFile, string url) -> string
+DS.Foundation.DataIntegration.DataFileHttpUploader.UploadMultipartRaw(byte[] file, string name, string filename, string contentType, string url) -> string
+DS.Foundation.DataIntegration.DataLaneContext
+DS.Foundation.DataIntegration.DataLaneContext.BagContainer.get -> System.Collections.Generic.Dictionary<string, System.Collections.ICollection>
+DS.Foundation.DataIntegration.DataLaneContext.BagContainer.set -> void
+DS.Foundation.DataIntegration.DataLaneContext.DataLaneContext() -> void
+DS.Foundation.DataIntegration.DataLaneContext.Messages.get -> System.Collections.Generic.List<DS.Foundation.UserMessage.IUserMessage>
+DS.Foundation.DataIntegration.DataLaneContext.Messages.set -> void
+DS.Foundation.DataIntegration.DataLaneContext.Parameters.get -> System.Collections.Generic.Dictionary<string, string>
+DS.Foundation.DataIntegration.DataLaneContext.Parameters.set -> void
+DS.Foundation.DataIntegration.DataLaneContext.WithSqlDataRetention.get -> bool
+DS.Foundation.DataIntegration.DataLaneContext.WithSqlDataRetention.set -> void
+DS.Foundation.DataIntegration.DataLaneContext.WorkingDirectory.get -> string
+DS.Foundation.DataIntegration.DataLaneContext.WorkingDirectory.set -> void
+DS.Foundation.DateTimeManipulation.DateTimeRange
+DS.Foundation.DateTimeManipulation.DateTimeRange.DateTimeRange() -> void
+DS.Foundation.DateTimeManipulation.DateTimeRange.EndDate.get -> System.DateTime
+DS.Foundation.DateTimeManipulation.DateTimeRange.StartDate.get -> System.DateTime
+DS.Foundation.DsConvert
+DS.Foundation.DsConvert.DsConvert() -> void
+DS.Foundation.Ensambladores.ArbolDeDesensamblado
+DS.Foundation.Ensambladores.ArbolDeDesensamblado.ArbolDeDesensamblado() -> void
+DS.Foundation.Ensambladores.ArbolDeDesensamblado.DesmarcarDesensamblado(object o) -> void
+DS.Foundation.Ensambladores.ArbolDeDesensamblado.FueDesensamblado(object o) -> bool
+DS.Foundation.Ensambladores.ArbolDeDesensamblado.MarcarDesensamblado(object o) -> void
+DS.Foundation.Ensambladores.ComparadorDeItemsDesensamblados
+DS.Foundation.Ensambladores.ComparadorDeItemsDesensamblados.ComparadorDeItemsDesensamblados() -> void
+DS.Foundation.Ensambladores.ComparadorDeItemsDesensamblados.Compare(object x, object y) -> int
+DS.Foundation.Ensambladores.DinamoDataContract
+DS.Foundation.Ensambladores.DinamoDataContract.DinamoDataContract() -> void
+DS.Foundation.Ensambladores.DinamoDataContract.EsSoloId.get -> bool
+DS.Foundation.Ensambladores.DinamoDataContract.EsSoloId.set -> void
+DS.Foundation.Ensambladores.DinamoDataContract.Id.get -> System.Guid
+DS.Foundation.Ensambladores.DinamoDataContract.Id.set -> void
+DS.Foundation.Ensambladores.DinamoDataContract.TimeStamp.get -> long
+DS.Foundation.Ensambladores.DinamoDataContract.TimeStamp.set -> void
+DS.Foundation.Ensambladores.IgnorarTemporalmenteSiFueDesensamblado
+DS.Foundation.Ensambladores.IgnorarTemporalmenteSiFueDesensamblado.Dispose() -> void
+DS.Foundation.Ensambladores.IgnorarTemporalmenteSiFueDesensamblado.IgnorarTemporalmenteSiFueDesensamblado(object o) -> void
+DS.Foundation.Ensambladores.IImplementadorEnsamblador<TEntidad, TContrato>
+DS.Foundation.Ensambladores.IImplementadorEnsamblador<TEntidad, TContrato>.Desensamblar(TEntidad entidad, TContrato ejemplo) -> TContrato
+DS.Foundation.Ensambladores.IImplementadorEnsamblador<TEntidad, TContrato>.Desensamblar(TEntidad entidad) -> TContrato
+DS.Foundation.Ensambladores.IImplementadorEnsamblador<TEntidad, TContrato>.DesensamblarSoloId(TEntidad entidad) -> TContrato
+DS.Foundation.Ensambladores.IImplementadorEnsamblador<TEntidad, TContrato>.Ensamblar(TContrato contrato) -> TEntidad
+DS.Foundation.Extensibilidad.Componentes.Componente
+DS.Foundation.Extensibilidad.Componentes.Componente.Code.get -> int
+DS.Foundation.Extensibilidad.Componentes.Componente.Code.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Componente() -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Componente(DS.Foundation.Extensibilidad.Contenedor contenedor) -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.contenedor -> DS.Foundation.Extensibilidad.Contenedor
+DS.Foundation.Extensibilidad.Componentes.Componente.Description.get -> string
+DS.Foundation.Extensibilidad.Componentes.Componente.Description.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.EntryUrl.get -> string
+DS.Foundation.Extensibilidad.Componentes.Componente.EntryUrl.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.FunctionCode.get -> int
+DS.Foundation.Extensibilidad.Componentes.Componente.FunctionCode.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Icon.get -> string
+DS.Foundation.Extensibilidad.Componentes.Componente.Icon.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Id.get -> System.Guid
+DS.Foundation.Extensibilidad.Componentes.Componente.Id.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Image.get -> System.IO.MemoryStream
+DS.Foundation.Extensibilidad.Componentes.Componente.Image.set -> void
+DS.Foundation.Extensibilidad.Componentes.Componente.Name.get -> string
+DS.Foundation.Extensibilidad.Componentes.Componente.Name.set -> void
+DS.Foundation.Extensibilidad.Componentes.Modulo
+DS.Foundation.Extensibilidad.Componentes.Modulo.Items -> System.Collections.Generic.List<DS.Foundation.Extensibilidad.Componentes.Submodulo>
+DS.Foundation.Extensibilidad.Componentes.Modulo.Modulo(DS.Foundation.Extensibilidad.Contenedor contenedor) -> void
+DS.Foundation.Extensibilidad.Componentes.Sistema
+DS.Foundation.Extensibilidad.Componentes.Sistema.Sistema(DS.Foundation.Extensibilidad.Contenedor contenedor) -> void
+DS.Foundation.Extensibilidad.Componentes.Submodulo
+DS.Foundation.Extensibilidad.Componentes.Submodulo.Submodulo(DS.Foundation.Extensibilidad.Contenedor contenedor) -> void
+DS.Foundation.Extensibilidad.Componentes.Subsistema
+DS.Foundation.Extensibilidad.Componentes.Subsistema.Items -> System.Collections.Generic.List<DS.Foundation.Extensibilidad.Componentes.Modulo>
+DS.Foundation.Extensibilidad.Componentes.Subsistema.Subsistema(DS.Foundation.Extensibilidad.Contenedor contenedor) -> void
+DS.Foundation.Extensibilidad.Contenedor
+DS.Foundation.Extensibilidad.Contenedor.Contenedor() -> void
+DS.Foundation.Extensions.MapsterExtensions
+DS.Foundation.HashCodeGenerator
+DS.Foundation.HashCodeGenerator.HashCodeGenerator() -> void
+DS.Foundation.Reflection.EmbeddedResourceProvider
+DS.Foundation.Reflection.EmbeddedResourceProvider.EmbeddedResourceProvider(System.Reflection.Assembly assembly) -> void
+DS.Foundation.Reflection.EmbeddedResourceProvider.GetEmbeddedResourceAsStream(string endsWith) -> System.IO.Stream
+DS.Foundation.Reflection.EmbeddedResourceProvider.GetEmbeddedResourceAsString(string endsWith) -> string
+DS.Foundation.Reflection.EmbeddedResourceProvider.GetEmbeddedResourceAsXmlDocument(string endsWith) -> System.Xml.XmlDocument
+DS.Foundation.Reflection.FolderResourceReader
+DS.Foundation.Reflection.FolderResourceReader.FolderResourceReader() -> void
+DS.Foundation.Reflection.VersionProvider
+DS.Foundation.Reflection.VersionProvider.GetArray() -> int[]
+DS.Foundation.Reflection.VersionProvider.VersionProvider() -> void
+DS.Foundation.RunCmd
+DS.Foundation.RunCmd.Dispose() -> void
+DS.Foundation.RunCmd.Execute() -> int
+DS.Foundation.RunCmd.GetArguments() -> string
+DS.Foundation.RunCmd.GetFileName() -> string
+DS.Foundation.RunCmd.GetOutput() -> string
+DS.Foundation.RunCmd.RunCmd(string fileName, params string[] arguments) -> void
+DS.Foundation.Security.AppEvent
+DS.Foundation.Security.AppEvent.AppEvent() -> void
+DS.Foundation.Security.AppEvent.ExceptionMessage.get -> string
+DS.Foundation.Security.AppEvent.ExceptionMessage.set -> void
+DS.Foundation.Security.AppEvent.Fill(DS.Foundation.UserMessage.IUserMessage userMessage) -> void
+DS.Foundation.Security.AppEvent.GetTemplateMessage() -> string
+DS.Foundation.Security.AppEvent.ToParams() -> object[]
+DS.Foundation.Security.AppEvent.UserMessage.get -> DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.Security.AppEvent.UserMessage.set -> void
+DS.Foundation.Security.AppEvent.Username.get -> string
+DS.Foundation.Security.AppEvent.Username.set -> void
+DS.Foundation.Security.AppEventFactory
+DS.Foundation.Security.AppEventFactory.AppEventFactory(DS.Foundation.UserMessage.UserMessageRepository _userMessageRepository) -> void
+DS.Foundation.Security.AppEventFactory.Create(string username, string user_message_code, System.Exception exception) -> DS.Foundation.Security.AppEvent
+DS.Foundation.Security.AppEventFactory.Create(string username, string user_message_code) -> DS.Foundation.Security.AppEvent
+DS.Foundation.Security.Cryptography.AlgorithmPassthrough
+DS.Foundation.Security.Cryptography.AlgorithmPassthrough.AlgorithmPassthrough() -> void
+DS.Foundation.Security.Cryptography.Cryptography
+DS.Foundation.Security.Cryptography.Cryptography.Cryptography() -> void
+DS.Foundation.Security.Cryptography.DsCryptographyService
+DS.Foundation.Security.Cryptography.DsCryptographyService.CreateHash(string text) -> string
+DS.Foundation.Security.Cryptography.DsCryptographyService.Decrypt(string text) -> string
+DS.Foundation.Security.Cryptography.DsCryptographyService.DsCryptographyService(Microsoft.Extensions.Configuration.IConfiguration configuration) -> void
+DS.Foundation.Security.Cryptography.DsCryptographyService.Encrypt(string text) -> string
+DS.Foundation.Security.Cryptography.Effortless.Bytes
+DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize
+DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize.Default = 256 -> DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize
+DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize.Size128 = 128 -> DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize
+DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize.Size192 = 192 -> DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize
+DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize.Size256 = 256 -> DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize
+DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings
+DS.Foundation.Security.Cryptography.Effortless.Hash
+DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Security.Cryptography.Effortless.HashType.MD5 = 0 -> DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Security.Cryptography.Effortless.HashType.SHA1 = 1 -> DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Security.Cryptography.Effortless.HashType.SHA256 = 2 -> DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Security.Cryptography.Effortless.HashType.SHA384 = 3 -> DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Security.Cryptography.Effortless.HashType.SHA512 = 4 -> DS.Foundation.Security.Cryptography.Effortless.HashType
+DS.Foundation.Services.DataIntegration.DataLaneService
+DS.Foundation.Services.DataIntegration.DataLaneService.context -> DS.Foundation.DataIntegration.DataLaneContext
+DS.Foundation.Services.DataIntegration.DataLaneService.DataLaneService(Microsoft.Extensions.Logging.ILogger logger) -> void
+DS.Foundation.Services.DataIntegration.DataLaneService.logger -> Microsoft.Extensions.Logging.ILogger
+DS.Foundation.Services.DataIntegration.DataStepService
+DS.Foundation.Services.DataIntegration.DataStepService.context -> DS.Foundation.DataIntegration.DataLaneContext
+DS.Foundation.Services.DataIntegration.DataStepService.DataStepService(Microsoft.Extensions.Logging.ILogger logger) -> void
+DS.Foundation.Services.DataIntegration.DataStepService.logger -> Microsoft.Extensions.Logging.ILogger
+DS.Foundation.Services.DataIntegration.DataStepService.options -> DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions
+DS.Foundation.Services.DataIntegration.DataTaskService
+DS.Foundation.Services.DataIntegration.DataTaskService.context -> DS.Foundation.DataIntegration.DataLaneContext
+DS.Foundation.Services.DataIntegration.DataTaskService.DataTaskService(Microsoft.Extensions.Logging.ILogger logger) -> void
+DS.Foundation.Services.DataIntegration.DataTaskService.extractor -> DS.Foundation.Services.DataIntegration.DataStepService
+DS.Foundation.Services.DataIntegration.DataTaskService.loader -> DS.Foundation.Services.DataIntegration.DataStepService
+DS.Foundation.Services.DataIntegration.DataTaskService.logger -> Microsoft.Extensions.Logging.ILogger
+DS.Foundation.Services.DataIntegration.DataTaskService.options -> DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions
+DS.Foundation.Services.DataIntegration.DataTaskService.transformer -> DS.Foundation.Services.DataIntegration.DataStepService
+DS.Foundation.Services.Extensions.DsServiceExtensions
+DS.Foundation.Services.Extensions.IApplicationService
+DS.Foundation.Services.Extensions.IFoundationService
+DS.Foundation.Services.IServiceRepository
+DS.Foundation.Services.ServiceRepository
+DS.Foundation.Services.ServiceRepository.ServiceRepository() -> void
+DS.Foundation.Services.TimeServices.SystemDateTimeProviderService
+DS.Foundation.Services.TimeServices.SystemDateTimeProviderService.GetNow() -> System.DateTime
+DS.Foundation.Services.TimeServices.SystemDateTimeProviderService.SystemDateTimeProviderService(Microsoft.Extensions.Configuration.IConfiguration configuration) -> void
+DS.Foundation.Singleton<T>
+DS.Foundation.Singleton<T>.Singleton() -> void
+DS.Foundation.Singleton<T>.Singleton(DS.Foundation.Singleton<T> obj) -> void
+DS.Foundation.StringCodeConverter
+DS.Foundation.StringCodeConverter.StringCodeConverter() -> void
+DS.Foundation.Threading.BufferProductorConsumidor<T>
+DS.Foundation.Threading.BufferProductorConsumidor<T>.BufferProductorConsumidor(int n, int k) -> void
+DS.Foundation.Threading.BufferProductorConsumidor<T>.Distancia.get -> int
+DS.Foundation.Threading.BufferProductorConsumidor<T>.Poner(T elemento) -> bool
+DS.Foundation.Threading.BufferProductorConsumidor<T>.Sacar() -> T[]
+DS.Foundation.Threading.BufferProductorConsumidor<T>.SacarTodos() -> T[]
+DS.Foundation.UI.ISelectableElement
+DS.Foundation.UI.ISelectableElement.DisplayMember.get -> string
+DS.Foundation.UI.ISelectableElement.Id.get -> System.Guid
+DS.Foundation.UI.ISelectableElement.ValueMember.get -> object
+DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.UserMessage.IUserMessage.Caption.get -> string
+DS.Foundation.UserMessage.IUserMessage.Caption.set -> void
+DS.Foundation.UserMessage.IUserMessage.Code.get -> string
+DS.Foundation.UserMessage.IUserMessage.Code.set -> void
+DS.Foundation.UserMessage.IUserMessage.Text.get -> string
+DS.Foundation.UserMessage.IUserMessage.Text.set -> void
+DS.Foundation.UserMessage.IUserMessage.Type.get -> string
+DS.Foundation.UserMessage.IUserMessage.Type.set -> void
+DS.Foundation.UserMessage.IUserMessageSource
+DS.Foundation.UserMessage.IUserMessageSource.ContainsKey(string key) -> bool
+DS.Foundation.UserMessage.IUserMessageSource.this[string key].get -> DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.UserMessage.UserMessageRepository
+DS.Foundation.UserMessage.UserMessageRepository.AddSource(DS.Foundation.UserMessage.IUserMessageSource source) -> void
+DS.Foundation.UserMessage.UserMessageRepository.Get(string code) -> DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.UserMessage.UserMessageRepository.UserMessageRepository() -> void
+DS.Foundation.UserMessage.UserMessageSourceBase
+DS.Foundation.UserMessage.UserMessageSourceBase.Add(DS.Foundation.UserMessage.IUserMessage msg) -> void
+DS.Foundation.UserMessage.UserMessageSourceBase.ContainsKey(string key) -> bool
+DS.Foundation.UserMessage.UserMessageSourceBase.Get(string code) -> DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.UserMessage.UserMessageSourceBase.Messages.get -> System.Collections.Generic.Dictionary<string, DS.Foundation.UserMessage.IUserMessage>
+DS.Foundation.UserMessage.UserMessageSourceBase.this[string key].get -> DS.Foundation.UserMessage.IUserMessage
+DS.Foundation.UserMessage.UserMessageSourceBase.UserMessageSourceBase() -> void
+override DS.Foundation.Extensibilidad.Componentes.Modulo.GetItems() -> System.Collections.Generic.IEnumerable<DS.Foundation.Extensibilidad.Componentes.Componente>
+override DS.Foundation.Extensibilidad.Componentes.Subsistema.GetItems() -> System.Collections.Generic.IEnumerable<DS.Foundation.Extensibilidad.Componentes.Componente>
+static DS.Foundation.DateTimeManipulation.DateTimeRange.GetDateTimeRange(System.DateTime startDate, System.DateTime endDate) -> DS.Foundation.DateTimeManipulation.DateTimeRange
+static DS.Foundation.DateTimeManipulation.DateTimeRange.GetDateTimeRangeFrom(System.DateTime startDate, int days) -> DS.Foundation.DateTimeManipulation.DateTimeRange
+static DS.Foundation.DateTimeManipulation.DateTimeRange.GetThisMonthDateTimeRange() -> DS.Foundation.DateTimeManipulation.DateTimeRange
+static DS.Foundation.DateTimeManipulation.DateTimeRange.GetThisWeekDateTimeRange() -> DS.Foundation.DateTimeManipulation.DateTimeRange
+static DS.Foundation.DateTimeManipulation.DateTimeRange.GetTodayDateTimeRange() -> DS.Foundation.DateTimeManipulation.DateTimeRange
+static DS.Foundation.DsConvert.ToGuid(int value) -> System.Guid
+static DS.Foundation.Extensibilidad.Contenedor.Default.get -> DS.Foundation.Extensibilidad.Contenedor
+static DS.Foundation.Extensibilidad.Contenedor.Default.set -> void
+static DS.Foundation.Extensions.MapsterExtensions.AddMapsterTypeAdapters(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, params System.Reflection.Assembly[] assemblies) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
+static DS.Foundation.Extensions.MapsterExtensions.AddMapsterTypeAdapters(this Microsoft.Extensions.DependencyInjection.IServiceCollection services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
+static DS.Foundation.HashCodeGenerator.Get(params object[] objects) -> int
+static DS.Foundation.Reflection.FolderResourceReader.GetStream(string resourceRelativePath) -> System.IO.Stream
+static DS.Foundation.Security.Cryptography.Cryptography.Decrypt256(string text) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.Encrypt256(string text) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.GetMd5Hash(string input) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.GetMd5Hash(System.Security.Cryptography.MD5 md5Hash, string input) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.InternalHash(string input) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.ByteArrayToHex(byte[] data) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(byte[] cipherData, byte[] key, byte[] iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(byte[] cipherData, byte[] key, byte[] iv) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(string encryptedFileIn, string clearFileOut, byte[] key, byte[] iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(string encryptedFileIn, string clearFileOut, byte[] key, byte[] iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(string encryptedFileIn, string clearFileOut, string key, string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(string encryptedFileIn, System.IO.Stream clearStreamOut, string key, string iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(string encryptedFileIn, System.IO.Stream clearStreamOut, string key, string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Decrypt(System.IO.Stream encryptedStreamIn, System.IO.Stream clearStreamOut, System.Security.Cryptography.RijndaelManaged alg) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(byte[] clearData, byte[] key, byte[] iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(byte[] clearData, byte[] key, byte[] iv) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(string clearFileIn, string encryptedFileOut, byte[] key, byte[] iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(string clearFileIn, string encryptedFileOut, byte[] key, byte[] iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(string clearFileIn, string encryptedFileOut, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize, out string key, out string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(string clearFileIn, string encryptedFileOut, out string key, out string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(System.IO.Stream clearStreamIn, string encryptedFileOut, byte[] key, byte[] iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(System.IO.Stream clearStreamIn, string encryptedFileOut, byte[] key, byte[] iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(System.IO.Stream clearStreamIn, string encryptedFileOut, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize, out string key, out string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(System.IO.Stream clearStreamIn, string encryptedFileOut, out string key, out string iv) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.Encrypt(System.IO.Stream clearStreamIn, string encryptedFileOut, System.Security.Cryptography.RijndaelManaged alg) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GenerateIV() -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GenerateIV(DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GenerateKey() -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GenerateKey(DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GenerateKey(string password, string salt, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize, int iterationCount) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.GetRandomBytes(byte[] buffer) -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.HexToByteArray(string hexString) -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.ResetPaddingAndCipherModes() -> void
+static DS.Foundation.Security.Cryptography.Effortless.Bytes.SetPaddingAndCipherModes(System.Security.Cryptography.PaddingMode paddingMode, System.Security.Cryptography.CipherMode cipherMode) -> bool
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.CreatePassword(int size, bool allowPunctuation) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.CreateSalt(int numChars) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.CreateSaltFull(int numBytes) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.Decrypt(string cipherString, byte[] key, byte[] iv) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.Decrypt(string cipherString, string password, string salt, string iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize, int iterationCount) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.Encrypt(string clearString, byte[] key, byte[] iv) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.Encrypt(string clearString, string password, string salt, string iv, DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize keySize, int iterationCount) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Hash.Create(DS.Foundation.Security.Cryptography.Effortless.HashType hashType, string data, string sharedKey = "") -> byte[]
+static DS.Foundation.Security.Cryptography.Effortless.Hash.Create(DS.Foundation.Security.Cryptography.Effortless.HashType hashType, string data, string sharedKey, bool showBytes) -> string
+static DS.Foundation.Security.Cryptography.Effortless.Hash.Verify(DS.Foundation.Security.Cryptography.Effortless.HashType hashType, string data, string sharedKey, bool showBytes, string hash) -> bool
+static DS.Foundation.Services.Extensions.DsServiceExtensions.AddApplicationServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, DS.Foundation.Services.IServiceRepository[] repositories) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
+static DS.Foundation.Services.Extensions.DsServiceExtensions.AddFoundationServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, DS.Foundation.Services.IServiceRepository[] repositories) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
+static DS.Foundation.Singleton<T>.Instancia.get -> T
+static DS.Foundation.StringCodeConverter.FromBase64(string text) -> string
+static DS.Foundation.StringCodeConverter.FromHex(string hex) -> byte[]
+static DS.Foundation.StringCodeConverter.FromHexadecimal(string hex) -> string
+static DS.Foundation.StringCodeConverter.ToBase64(string text) -> string
+static DS.Foundation.StringCodeConverter.ToGuid(string text) -> System.Guid
+static DS.Foundation.StringCodeConverter.ToHexadecimal(string text) -> string
+virtual DS.Foundation.Extensibilidad.Contenedor.DisplayFormOfType(System.Type type) -> void
+virtual DS.Foundation.Services.DataIntegration.DataLaneService.Execute() -> void
+virtual DS.Foundation.Services.DataIntegration.DataLaneService.Setup(DS.Foundation.DataIntegration.DataLaneContext context) -> void
+virtual DS.Foundation.Services.DataIntegration.DataStepService.Execute() -> void
+virtual DS.Foundation.Services.DataIntegration.DataStepService.Setup(DS.Foundation.DataIntegration.DataLaneContext context, DS.Foundation.Configuration.Options.DataIntegration.DataStepOptions options) -> void
+virtual DS.Foundation.Services.DataIntegration.DataTaskService.Execute() -> void
+virtual DS.Foundation.Services.DataIntegration.DataTaskService.Extract() -> void
+virtual DS.Foundation.Services.DataIntegration.DataTaskService.Load() -> void
+virtual DS.Foundation.Services.DataIntegration.DataTaskService.Setup(DS.Foundation.DataIntegration.DataLaneContext context, DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions options) -> void
+virtual DS.Foundation.Services.DataIntegration.DataTaskService.Transform() -> void

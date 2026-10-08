@@ -1,0 +1,30 @@
+<Project>
+
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true' And '$(IsPackable)' != 'false'">
+    <DsPackageDocumentation>true</DsPackageDocumentation>
+  </PropertyGroup>
+
+  <!-- Set <XmlDocumentationComplete>true</XmlDocumentationComplete> in a package's .csproj once all its public members are documented. -->
+  <PropertyGroup Condition="'$(DsPackageDocumentation)' == 'true' And '$(XmlDocumentationComplete)' != 'true'">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- RS0037 asks to track nullability in the PublicAPI files; nullable reference types are not used in this repository. -->
+  <PropertyGroup Condition="'$(DsPackageDocumentation)' == 'true'">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
+    <NoWarn>$(NoWarn);RS0037</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(DsPackageDocumentation)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt;PublicAPI.Unshipped.txt" />
+    <None Include="README.md;CHANGELOG.md;PublicAPI.Shipped.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <Target Name="DsCheckPackageDocumentation" BeforeTargets="GenerateNuspec" Condition="'$(DsPackageDocumentation)' == 'true'">
+    <Error Condition="!Exists('README.md') Or !Exists('CHANGELOG.md') Or !Exists('PublicAPI.Shipped.txt') Or !Exists('PublicAPI.Unshipped.txt')"
+           Text="$(MSBuildProjectName) must have README.md, CHANGELOG.md, PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to its .csproj (see agents/package-documentation.md)." />
+  </Target>
+
+</Project>

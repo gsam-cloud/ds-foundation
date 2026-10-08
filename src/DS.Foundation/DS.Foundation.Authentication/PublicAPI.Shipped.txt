@@ -1,0 +1,61 @@
+const DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SectionName = "System:Authentication:Jwt" -> string
+DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator
+DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator.ApiKeyValidator(Microsoft.Extensions.Configuration.IConfiguration configuration) -> void
+DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator.IsValid(string apiKey) -> bool
+DS.Foundation.Authentication.ApiKeyAuthentication.IApiKeyValidator
+DS.Foundation.Authentication.ApiKeyAuthentication.IApiKeyValidator.IsValid(string apiKey) -> bool
+DS.Foundation.Authentication.Configuration.AuthenticationServiceCollectionExtensions
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Audience.get -> string
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Audience.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ClockSkewSeconds.get -> int
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ClockSkewSeconds.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Issuer.get -> string
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Issuer.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.JwtAuthenticationOptions() -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.RequireHttpsMetadata.get -> bool
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.RequireHttpsMetadata.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SecretKey.get -> string
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SecretKey.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.TokenLifetimeMinutes.get -> int
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.TokenLifetimeMinutes.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Validate() -> void
+DS.Foundation.Authentication.Configuration.JwtTokenValidation
+DS.Foundation.Authentication.Services.JsonWebTokenService
+DS.Foundation.Authentication.Services.JsonWebTokenService.CreateJwtFromToken(DS.Foundation.Authentication.UserToken token) -> string
+DS.Foundation.Authentication.Services.JsonWebTokenService.CreateTokenFromJwt(string jwt) -> DS.Foundation.Authentication.UserToken
+DS.Foundation.Authentication.Services.JsonWebTokenService.JsonWebTokenService(Microsoft.Extensions.Options.IOptions<DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions> options) -> void
+DS.Foundation.Authentication.Services.JsonWebTokenService.TryValidateAndCreateUserToken(string jwt, out DS.Foundation.Authentication.UserToken userToken) -> bool
+DS.Foundation.Authentication.Services.OmniLayerCookieService
+DS.Foundation.Authentication.Services.OmniLayerCookieService.GetCurrentJwt() -> string
+DS.Foundation.Authentication.Services.OmniLayerCookieService.OmniLayerCookieService() -> void
+DS.Foundation.Authentication.Services.ServiceRepository
+DS.Foundation.Authentication.Services.ServiceRepository.ServiceRepository() -> void
+DS.Foundation.Authentication.UserHelper
+DS.Foundation.Authentication.UserHelper.IsInRole(string role) -> bool
+DS.Foundation.Authentication.UserHelper.IsInRoles(params string[] roles) -> bool
+DS.Foundation.Authentication.UserHelper.Nickname.get -> string
+DS.Foundation.Authentication.UserHelper.Roles.get -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.UserHelper.UserHelper(System.Security.Claims.ClaimsPrincipal principal) -> void
+DS.Foundation.Authentication.UserHelper.UserId.get -> int
+DS.Foundation.Authentication.UserHelper.Username.get -> string
+DS.Foundation.Authentication.UserToken
+DS.Foundation.Authentication.UserToken.GetRolesAsString() -> string
+DS.Foundation.Authentication.UserToken.Roles.get -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.UserToken.Roles.set -> void
+DS.Foundation.Authentication.UserToken.SetRolesAsString(string roles) -> void
+DS.Foundation.Authentication.UserToken.TenantCode.get -> string
+DS.Foundation.Authentication.UserToken.TenantCode.set -> void
+DS.Foundation.Authentication.UserToken.UserCode.get -> string
+DS.Foundation.Authentication.UserToken.UserCode.set -> void
+DS.Foundation.Authentication.UserToken.UserId.get -> long
+DS.Foundation.Authentication.UserToken.UserId.set -> void
+DS.Foundation.Authentication.UserToken.Username.get -> string
+DS.Foundation.Authentication.UserToken.Username.set -> void
+DS.Foundation.Authentication.UserToken.UserToken() -> void
+DS.Foundation.Authentication.UserTokenMapper
+static DS.Foundation.Authentication.Configuration.AuthenticationServiceCollectionExtensions.AddJwtAuthentication(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
+static DS.Foundation.Authentication.Configuration.JwtTokenValidation.CreateValidationParameters(DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions options) -> Microsoft.IdentityModel.Tokens.TokenValidationParameters
+static DS.Foundation.Authentication.UserTokenMapper.FromClaimsPrincipal(System.Security.Claims.ClaimsPrincipal principal) -> DS.Foundation.Authentication.UserToken
+static DS.Foundation.Authentication.UserTokenMapper.FromJsonWebToken(Microsoft.IdentityModel.JsonWebTokens.JsonWebToken token) -> DS.Foundation.Authentication.UserToken
+static readonly DS.Foundation.Authentication.UserToken.AuthenticationObjectKey -> object
