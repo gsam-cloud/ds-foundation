@@ -6,7 +6,6 @@ Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y t
 
 ## Acciones manuales pendientes (fuera del alcance de los agentes)
 
-- **Revocar las credenciales de `src/DS.Foundation/push.sh`.** El script tiene en texto plano la API key de nuget.org y un token del registro NuGet de Gitea, y ambos están en el historial de git. Revocarlos, generar nuevos y pasarlos al script por variables de entorno.
 - **Rotar las credenciales de los tests** (`DS.Foundation.Test/WebApiClientTests.cs`, `DS.Foundation.Test/appsettings.json`). El historial de git no se reescribe.
 - **Cifrado:** desde DS.Foundation 8.4.0, `DsCryptographyService` lee la clave e IV de `System:Cryptography`, pero sin esa sección sigue usando los valores por defecto de `CryptographyOptions`, que son públicos porque están compilados en un paquete de nuget.org. Hay datos cifrados con ellos: configurar valores propios en cada aplicación y volver a cifrar esos datos.
 - **JWT:** cualquier cambio se planifica aparte y solo por indicación explícita.
@@ -20,7 +19,7 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
-- [ ] Publicar la versión 8.4.0 de los 9 paquetes:
+- [x] Publicar la versión 8.4.0 de los 9 paquetes:
   - DS.Foundation: correcciones de cifrado, fechas y buffer.
   - Authentication: roles por aplicación y un claim por rol.
   - Data: marca `ScanInExecutingAssembly` como obsoleto.
@@ -47,7 +46,7 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - Eliminar `DS.Foundation.Authentication.NetFramework` (placeholder vacío).
 - Dar de baja `DS.Foundation.Data.FluentMigrator` (sin código, fuera de la solución, referencia FluentMigrator 5.0.0 mientras `DS.Foundation.Data` usa 6.2.0). Decidir si se depreca en nuget.org.
 - Mover a la categoría `Integration` los tests que usan credenciales reales, leyéndolas de user secrets o variables de entorno.
-- `push.sh`: leer las credenciales de variables de entorno.
+- [x] `push.sh`: leer las credenciales de variables de entorno.
 
 ## Fase 5: convenciones de librería
 

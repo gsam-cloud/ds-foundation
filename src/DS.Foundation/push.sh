@@ -1,60 +1,74 @@
+#!/usr/bin/env bash
+set -e
+
+: "${NUGET_ORG_API_KEY:?NUGET_ORG_API_KEY is not set}"
+: "${GITEA_NUGET_API_KEY:?GITEA_NUGET_API_KEY is not set}"
+
 . clean.sh
 . build.sh
 
-echo ##################################################
-echo
+NUGET_ORG_SOURCE=https://api.nuget.org/v3/index.json
+GITEA_SOURCE=https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json
 
-dotnet nuget push **/DS.Foundation.8.4.*.nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
+if [ -t 1 ] || [ -n "$FORCE_COLOR" ]; then
+  GREEN=$'\033[32m'
+  ORANGE=$'\033[38;5;208m'
+  RED=$'\033[31m'
+  RESET=$'\033[0m'
+else
+  GREEN=
+  ORANGE=
+  RED=
+  RESET=
+fi
 
-dotnet nuget push **/DS.Foundation.8.4.*.nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
+failures=0
 
+push() {
+  local pattern=$1
+  local source=$2
+  local api_key=$3
+  local output status=0
 
-dotnet nuget push **/DS.Foundation.Authentication.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
+  echo ##################################################
+  echo
 
-dotnet nuget push **/DS.Foundation.Authentication.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
+  # --skip-duplicate devuelve 0 cuando el paquete ya existe, pero deja
+  # "Conflict" / "already exists" en la salida.
+  output=$(dotnet nuget push "$pattern" --no-symbols --api-key "$api_key" --source "$source" --skip-duplicate 2>&1) || status=$?
+  printf '%s\n' "$output"
 
-dotnet nuget push **/DS.Foundation.Authentication.AspNetCore.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
+  if [ "$status" -ne 0 ]; then
+    failures=$((failures + 1))
+    printf '%sERROR: no se pudo publicar %s en %s (codigo %s)%s\n\n' \
+      "$RED" "$pattern" "$source" "$status" "$RESET"
+  elif printf '%s' "$output" | grep -qiE 'already exists|conflict|skipping|duplicate'; then
+    printf '%sYA PUBLICADO: %s ya existe en %s%s\n\n' \
+      "$ORANGE" "$pattern" "$source" "$RESET"
+  else
+    printf '%sOK: %s publicado en %s%s\n\n' \
+      "$GREEN" "$pattern" "$source" "$RESET"
+  fi
+}
 
-dotnet nuget push **/DS.Foundation.Authentication.AspNetCore.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
+for package in \
+  DS.Foundation \
+  DS.Foundation.Authentication \
+  DS.Foundation.Authentication.AspNetCore \
+  DS.Foundation.Automation \
+  DS.Foundation.Data \
+  DS.Foundation.NHibernate \
+  DS.Foundation.WebApi \
+  DS.Foundation.WebApp \
+  DS.Foundation.Licensing
+do
+  push "**/${package}.8.4.*.nupkg" "$NUGET_ORG_SOURCE" "$NUGET_ORG_API_KEY"
+  push "**/${package}.8.4.*.nupkg" "$GITEA_SOURCE" "$GITEA_NUGET_API_KEY"
+done
 
-dotnet nuget push **/DS.Foundation.Automation.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
+if [ "$failures" -ne 0 ]; then
+  printf '%s%d publicacion(es) fallaron.%s\n' "$RED" "$failures" "$RESET"
+  exit 1
+fi
 
-dotnet nuget push **/DS.Foundation.Automation.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.Data.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.Data.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.NHibernate.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.NHibernate.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.WebApi.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.WebApi.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.WebApp.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.WebApp.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.Licensing.8.4.*nupkg --no-symbols --api-key oy2fqkr4yh35hlfi4g7qufwsb3h72nyutf2wz7mmmen76y --source https://api.nuget.org/v3/index.json --skip-duplicate
-echo
-
-dotnet nuget push **/DS.Foundation.Licensing.8.4.*nupkg --no-symbols --api-key d9abbff03f9371e3d61282614088f6ecd14b7d5f --source https://gitea.hqs.com.ar/api/packages/gst/nuget/index.json --skip-duplicate
-echo
+printf '%sTodas las publicaciones terminaron correctamente.%s\n' "$GREEN" "$RESET"
