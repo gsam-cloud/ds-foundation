@@ -31,7 +31,15 @@ DS.Foundation.Authentication.Services.OmniLayerCookieService.GetCurrentJwt() -> 
 DS.Foundation.Authentication.Services.OmniLayerCookieService.OmniLayerCookieService() -> void
 DS.Foundation.Authentication.Services.ServiceRepository
 DS.Foundation.Authentication.Services.ServiceRepository.ServiceRepository() -> void
+DS.Foundation.Authentication.UserApplicationRole
+DS.Foundation.Authentication.UserApplicationRole.ApplicationCode.get -> string
+DS.Foundation.Authentication.UserApplicationRole.ApplicationCode.set -> void
+DS.Foundation.Authentication.UserApplicationRole.Roles.get -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.UserApplicationRole.Roles.set -> void
+DS.Foundation.Authentication.UserApplicationRole.UserApplicationRole() -> void
 DS.Foundation.Authentication.UserHelper
+DS.Foundation.Authentication.UserHelper.ApplicationRoles.get -> System.Collections.Generic.List<DS.Foundation.Authentication.UserApplicationRole>
+DS.Foundation.Authentication.UserHelper.GetApplicationRoles(string applicationCode) -> System.Collections.Generic.List<string>
 DS.Foundation.Authentication.UserHelper.IsInRole(string role) -> bool
 DS.Foundation.Authentication.UserHelper.IsInRoles(params string[] roles) -> bool
 DS.Foundation.Authentication.UserHelper.Nickname.get -> string
@@ -40,6 +48,8 @@ DS.Foundation.Authentication.UserHelper.UserHelper(System.Security.Claims.Claims
 DS.Foundation.Authentication.UserHelper.UserId.get -> int
 DS.Foundation.Authentication.UserHelper.Username.get -> string
 DS.Foundation.Authentication.UserToken
+DS.Foundation.Authentication.UserToken.ApplicationRoles.get -> System.Collections.Generic.List<DS.Foundation.Authentication.UserApplicationRole>
+DS.Foundation.Authentication.UserToken.ApplicationRoles.set -> void
 DS.Foundation.Authentication.UserToken.GetRolesAsString() -> string
 DS.Foundation.Authentication.UserToken.Roles.get -> System.Collections.Generic.List<string>
 DS.Foundation.Authentication.UserToken.Roles.set -> void

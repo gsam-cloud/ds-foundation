@@ -1,4 +1,5 @@
 abstract DS.Foundation.Extensibilidad.Componentes.Componente.GetItems() -> System.Collections.Generic.IEnumerable<DS.Foundation.Extensibilidad.Componentes.Componente>
+const DS.Foundation.Configuration.Options.CryptographyOptions.SectionName = "System:Cryptography" -> string
 DS.Foundation.BusinessLogic.BusinessLogicManager
 DS.Foundation.BusinessLogic.BusinessLogicManager.BusinessLogicManager(Microsoft.Extensions.Logging.ILogger logger) -> void
 DS.Foundation.BusinessLogic.BusinessLogicManager.LoadParameters(System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>> parameters) -> void
@@ -406,7 +407,9 @@ static DS.Foundation.Extensions.MapsterExtensions.AddMapsterTypeAdapters(this Mi
 static DS.Foundation.HashCodeGenerator.Get(params object[] objects) -> int
 static DS.Foundation.Reflection.FolderResourceReader.GetStream(string resourceRelativePath) -> System.IO.Stream
 static DS.Foundation.Security.Cryptography.Cryptography.Decrypt256(string text) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.Decrypt256(string text, byte[] key, byte[] iv) -> string
 static DS.Foundation.Security.Cryptography.Cryptography.Encrypt256(string text) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.Encrypt256(string text, byte[] key, byte[] iv) -> string
 static DS.Foundation.Security.Cryptography.Cryptography.GetMd5Hash(string input) -> string
 static DS.Foundation.Security.Cryptography.Cryptography.GetMd5Hash(System.Security.Cryptography.MD5 md5Hash, string input) -> string
 static DS.Foundation.Security.Cryptography.Cryptography.InternalHash(string input) -> string

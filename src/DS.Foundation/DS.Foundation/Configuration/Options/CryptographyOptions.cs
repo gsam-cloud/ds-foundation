@@ -9,7 +9,7 @@ namespace DS.Foundation.Configuration.Options
     public class CryptographyOptions
     {
         /// <summary>
-        /// Configuration section read by <see cref="DS.Foundation.Security.Cryptography.DsCryptographyService"/>.
+        /// Configuration section read by <see cref="T:DS.Foundation.Security.Cryptography.DsCryptographyService"/>.
         /// </summary>
         public const string SectionName = "System:Cryptography";
 

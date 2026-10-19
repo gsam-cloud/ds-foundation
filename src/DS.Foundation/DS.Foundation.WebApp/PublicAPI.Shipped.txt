@@ -1,6 +1,10 @@
 abstract DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.BuildMenuItems(string route) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
 DS.Foundation.WebApp.MainMenu.MainMenuBuilder
 DS.Foundation.WebApp.MainMenu.MainMenuBuilder.AddMenuDataSource<TDataSource>() -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
+DS.Foundation.WebApp.MainMenu.MainMenuOptions
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.get -> string
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.set -> void
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.MainMenuOptions() -> void
 DS.Foundation.WebApp.MainMenu.Models.Menu
 DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.get -> System.Collections.Generic.List<string>
 DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.set -> void
@@ -42,6 +46,7 @@ DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource.GetMenuItemsAsync(string 
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.GetMenuAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>>
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources) -> void
+DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources, Microsoft.Extensions.Options.IOptions<DS.Foundation.WebApp.MainMenu.MainMenuOptions> options) -> void
 DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase
 DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GetMenuItemsAsync(string route, System.Collections.Generic.IReadOnlyCollection<string> userRoles, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
 DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.MenuDataSourceBase() -> void
@@ -61,3 +66,4 @@ static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GenerateId(stri
 static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.IsSelected(string route, string url) -> bool
 static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.SelectedClass(string route, string url) -> string
 static DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions.AddWebAppMainMenu(this Microsoft.Extensions.DependencyInjection.IServiceCollection services) -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
+static DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions.AddWebAppMainMenu(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<DS.Foundation.WebApp.MainMenu.MainMenuOptions> configure) -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
