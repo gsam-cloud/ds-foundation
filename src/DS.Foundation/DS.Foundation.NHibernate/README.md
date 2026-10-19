@@ -8,7 +8,7 @@ Registra una `ISessionFactory` y una `ISession` de NHibernate en el contenedor d
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.NHibernate" Version="8.3.2" />
+<PackageReference Include="DS.Foundation.NHibernate" Version="8.4.0" />
 ```
 
 ## Registro

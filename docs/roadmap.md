@@ -20,13 +20,12 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
-- [ ] Publicar las versiones nuevas:
-  - DS.Foundation: 8.4.0, con las correcciones de cifrado, fechas y buffer.
-  - AspNetCore: 8.3.3.
-  - Authentication: 8.4.0, con roles por aplicación.
-  - Data: 8.4.0, que marca `ScanInExecutingAssembly` como obsoleto.
-  - WebApp: 8.4.0, con el menú filtrado por rol de aplicación.
-  - El resto: 8.3.2.
+- [ ] Publicar la versión 8.4.0 de los 9 paquetes:
+  - DS.Foundation: correcciones de cifrado, fechas y buffer.
+  - Authentication: roles por aplicación y un claim por rol.
+  - Data: marca `ScanInExecutingAssembly` como obsoleto.
+  - WebApp: menú filtrado por rol de aplicación.
+  - El resto: solo documentación y alineación de versión.
 
   Orden: `DS.Foundation` primero, luego Authentication y Data, y después los paquetes que dependen de ellos.
 

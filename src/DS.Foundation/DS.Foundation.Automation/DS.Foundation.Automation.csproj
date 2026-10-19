@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <FileVersion>8.3.2</FileVersion>
-    <AssemblyVersion>8.3.2</AssemblyVersion>
+    <FileVersion>8.4.0</FileVersion>
+    <AssemblyVersion>8.4.0</AssemblyVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Version>$(AssemblyVersion)</Version>
     <Title>DS.Foundation.Automation</Title>

@@ -8,7 +8,7 @@ Contratos (DTO) compartidos entre el servicio que programa tareas de automatizac
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Automation" Version="8.3.2" />
+<PackageReference Include="DS.Foundation.Automation" Version="8.4.0" />
 ```
 
 ## Registro

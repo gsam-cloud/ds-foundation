@@ -2,13 +2,18 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.3.2 - 2026-10-08
+## 8.4.0 - 2026-10-19
+
+### Cambiado
+
+- Las dependencias pasan a `DS.Foundation` 8.4.0 y `DS.Foundation.Data` 8.4.0. Revisar sus changelogs: `DsCryptographyService` lee `System:Cryptography`, la semana de `DateTimeRange` empieza el lunes y `FluentMigratorUpdater.ScanInExecutingAssembly` queda obsoleto.
+- La versión sube a 8.4.0 para alinearse con el resto de los paquetes `DS.Foundation.*`. Sin cambios de código ni de API pública.
 
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.NHibernate.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` (primera versión).
 - Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
-- Sin cambios de código ni de API pública.
+- La versión 8.3.2 no se publicó: su contenido está incluido en esta versión.
 
 ## 8.3.1 - 2026-09-08
 

@@ -16,4 +16,6 @@ Cada paquete tiene su propia versión y su propio `CHANGELOG.md`, que además se
 
 ## Nota sobre la versión 8.4.0
 
-Este archivo documentaba los cambios de seguridad de JWT como "8.4.0". Esa versión nunca se publicó: los cambios salieron como `DS.Foundation.Authentication` 8.3.1 (validación criptográfica del JWT) y 8.3.2 (configuración en `System:Authentication:Jwt`), junto con `DS.Foundation.Authentication.AspNetCore` 8.3.1 y 8.3.2. El detalle está en los changelogs de esos paquetes.
+Antes este archivo documentaba los cambios de seguridad de JWT como "8.4.0", pero esos cambios salieron como `DS.Foundation.Authentication` 8.3.1 (validación criptográfica del JWT) y 8.3.2 (configuración en `System:Authentication:Jwt`), junto con `DS.Foundation.Authentication.AspNetCore` 8.3.1 y 8.3.2.
+
+La versión 8.4.0 publicada el 2026-10-19 es otra: todos los paquetes salen con esa versión, con la documentación empaquetada, los roles por aplicación y las correcciones descriptas en el changelog de cada paquete.
