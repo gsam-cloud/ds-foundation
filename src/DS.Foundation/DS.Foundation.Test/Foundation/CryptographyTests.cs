@@ -1,6 +1,8 @@
+using DS.Foundation.Configuration.Options;
 using DS.Foundation.Security.Cryptography;
 using DS.Foundation.Security.Cryptography.Effortless;
 using DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption;
+using Microsoft.Extensions.Configuration;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -116,13 +118,80 @@ namespace DS.Foundation.Test.FoundationTests
             Assert.Equal("900150983CD24FB0D6963F7D28E17F72", Cryptography.InternalHash("abc"));
         }
 
-        [Fact]
-        public void Cryptography_Encrypt256AndDecrypt256_AreNotUsableOnThisRuntime()
+        [Theory]
+        [InlineData(16)]
+        [InlineData(24)]
+        public void Cryptography_Encrypt256AndDecrypt256_RoundTripWithTripleDes(int keyLength)
         {
-            // TripleDES only supports 64-bit blocks, so the 128-bit block configuration is rejected.
-            Assert.ThrowsAny<CryptographicException>(() => Cryptography.Encrypt256("text"));
-            Assert.ThrowsAny<CryptographicException>(() => Cryptography.Decrypt256("dGV4dA=="));
+            var key = RandomNumberGenerator.GetBytes(keyLength);
+            var iv = RandomNumberGenerator.GetBytes(8);
+
+            var cipher = Cryptography.Encrypt256("Texto secreto ñ", key, iv);
+
+            Assert.NotEqual("Texto secreto ñ", cipher);
+            Assert.Equal(0, Convert.FromBase64String(cipher).Length % 8);
+            Assert.Equal("Texto secreto ñ", Cryptography.Decrypt256(cipher, key, iv));
+            Assert.Equal("", Cryptography.Decrypt256(Cryptography.Encrypt256("", key, iv), key, iv));
         }
+
+        [Fact]
+        public void Cryptography_Encrypt256_MatchesTripleDesCbcPkcs7()
+        {
+            var key = RandomNumberGenerator.GetBytes(24);
+            var iv = RandomNumberGenerator.GetBytes(8);
+            using var tripleDes = TripleDES.Create();
+            tripleDes.Key = key;
+
+            var expected = tripleDes.EncryptCbc(Encoding.Unicode.GetBytes("abc"), iv, PaddingMode.PKCS7);
+
+            Assert.Equal(Convert.ToBase64String(expected), Cryptography.Encrypt256("abc", key, iv));
+        }
+
+        [Fact]
+        public void Cryptography_Encrypt256AndDecrypt256_ValidateArguments()
+        {
+            var key = RandomNumberGenerator.GetBytes(24);
+            var iv = RandomNumberGenerator.GetBytes(8);
+
+            Assert.Throws<ArgumentNullException>(() => Cryptography.Encrypt256(null, key, iv));
+            Assert.Throws<ArgumentNullException>(() => Cryptography.Encrypt256("x", null, iv));
+            Assert.Throws<ArgumentException>(() => Cryptography.Encrypt256("x", new byte[32], iv));
+            Assert.Throws<ArgumentNullException>(() => Cryptography.Encrypt256("x", key, null));
+            Assert.Throws<ArgumentException>(() => Cryptography.Encrypt256("x", key, new byte[16]));
+            Assert.Throws<ArgumentNullException>(() => Cryptography.Decrypt256(null, key, iv));
+            Assert.Throws<ArgumentException>(() => Cryptography.Decrypt256("x", new byte[8], iv));
+            Assert.ThrowsAny<CryptographicException>(() => Cryptography.Encrypt256("x", new byte[24], iv));
+        }
+
+        [Fact]
+        public void Cryptography_Decrypt256_WithAnotherKey_Fails()
+        {
+            var iv = RandomNumberGenerator.GetBytes(8);
+            var cipher = Cryptography.Encrypt256("Texto secreto", RandomNumberGenerator.GetBytes(24), iv);
+
+            string decrypted = null;
+            try
+            {
+                decrypted = Cryptography.Decrypt256(cipher, RandomNumberGenerator.GetBytes(24), iv);
+            }
+            catch (CryptographicException)
+            {
+            }
+
+            Assert.NotEqual("Texto secreto", decrypted);
+        }
+
+#pragma warning disable CS0618
+        [Fact]
+        public void Cryptography_Encrypt256AndDecrypt256_WithoutKey_AreNotSupported()
+        {
+            Assert.Throws<NotSupportedException>(() => Cryptography.Encrypt256("text"));
+            Assert.Throws<NotSupportedException>(() => Cryptography.Decrypt256("dGV4dA=="));
+        }
+#pragma warning restore CS0618
+
+        private static IConfiguration CreateConfiguration(Dictionary<string, string> values) =>
+            new ConfigurationBuilder().AddInMemoryCollection(values).Build();
 
         [Fact]
         public void DsCryptographyService_HashesAndRoundTrips()
@@ -133,6 +202,40 @@ namespace DS.Foundation.Test.FoundationTests
             var cipher = service.Encrypt("Texto");
             Assert.NotEqual("Texto", cipher);
             Assert.Equal("Texto", service.Decrypt(cipher));
+        }
+
+        [Fact]
+        public void DsCryptographyService_UsesTheConfiguredKeyAndIV()
+        {
+            var key = Bytes.GenerateKey();
+            var iv = Bytes.GenerateIV();
+            var configured = new DsCryptographyService(CreateConfiguration(new Dictionary<string, string>
+            {
+                [CryptographyOptions.SectionName + ":Key"] = Convert.ToHexString(key),
+                [CryptographyOptions.SectionName + ":InitializationVector"] = Convert.ToHexString(iv),
+            }));
+
+            var cipher = configured.Encrypt("Texto");
+
+            Assert.Equal("System:Cryptography", CryptographyOptions.SectionName);
+            Assert.Equal("Texto", Strings.Decrypt(cipher, key, iv));
+            Assert.Equal("Texto", configured.Decrypt(cipher));
+        }
+
+        [Fact]
+        public void DsCryptographyService_FallsBackToTheDefaultsForMissingValues()
+        {
+            var defaults = new CryptographyOptions();
+            var key = Bytes.GenerateKey();
+            var withoutSection = new DsCryptographyService(CreateConfiguration(new Dictionary<string, string>()));
+            var onlyKey = new DsCryptographyService(CreateConfiguration(new Dictionary<string, string>
+            {
+                ["System:Cryptography:Key"] = Convert.ToHexString(key),
+                ["System:Cryptography:InitializationVector"] = " ",
+            }));
+
+            Assert.Equal("Texto", new DsCryptographyService(null).Decrypt(withoutSection.Encrypt("Texto")));
+            Assert.Equal("Texto", Strings.Decrypt(onlyKey.Encrypt("Texto"), key, Bytes.HexToByteArray(defaults.InitializationVector)));
         }
     }
 }

@@ -8,8 +8,7 @@ Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y t
 
 - **Revocar las credenciales de `src/DS.Foundation/push.sh`.** El script tiene en texto plano la API key de nuget.org y un token del registro NuGet de Gitea, y ambos están en el historial de git. Revocarlos, generar nuevos y pasarlos al script por variables de entorno.
 - **Rotar las credenciales de los tests** (`DS.Foundation.Test/WebApiClientTests.cs`, `DS.Foundation.Test/appsettings.json`). El historial de git no se reescribe.
-- **Cifrado:** `DsCryptographyService` siempre usa la clave e IV fijos de `CryptographyOptions`, que son públicos porque están compilados en un paquete de nuget.org. Hay datos cifrados con ellos.
-- **Cifrado (`Cryptography` estática):** `Encrypt256`/`Decrypt256` tienen otra clave e IV fijos en el código y además fallan siempre con `CryptographicException` (configuran TripleDES con un tamaño de bloque inválido). Decidir si se eliminan en la próxima versión mayor.
+- **Cifrado:** desde DS.Foundation 8.4.0, `DsCryptographyService` lee la clave e IV de `System:Cryptography`, pero sin esa sección sigue usando los valores por defecto de `CryptographyOptions`, que son públicos porque están compilados en un paquete de nuget.org. Hay datos cifrados con ellos: configurar valores propios en cada aplicación y volver a cifrar esos datos.
 - **JWT:** cualquier cambio se planifica aparte y solo por indicación explícita.
 
 ## Fase 1: documentación empaquetada (completa, pendiente de publicar)
@@ -22,7 +21,8 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
 - [ ] Publicar las versiones nuevas:
-  - DS.Foundation y AspNetCore: 8.3.3.
+  - DS.Foundation: 8.4.0, con las correcciones de cifrado, fechas y buffer.
+  - AspNetCore: 8.3.3.
   - Authentication: 8.4.0, con roles por aplicación.
   - Data: 8.4.0, que marca `ScanInExecutingAssembly` como obsoleto.
   - WebApp: 8.4.0, con el menú filtrado por rol de aplicación.
@@ -64,8 +64,6 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - DbManagers: `Reset` interpola el nombre de la base en `DROP DATABASE`/`CREATE DATABASE`. Separar las operaciones administrativas de las de uso normal.
 - Reemplazar `.GetAwaiter().GetResult()` y `Thread.Sleep` por código asíncrono donde haya I/O.
 - Redactar datos sensibles (headers `Authorization`, cuerpos con credenciales) en los logs de `DS.Foundation.WebApi`.
-- `SystemDateTimeProviderService`: lanza `NullReferenceException` si falta `System:Date`; dar un mensaje claro o un valor por defecto.
-- `DateTimeRange.GetThisWeekDateTimeRange`: el comentario dice que la semana empieza el lunes, pero empieza el domingo. Definir el comportamiento correcto (cambiarlo es incompatible).
 - `AddMapsterTypeAdapters` no hace nada (el código está comentado). Marcarlo `[Obsolete]`.
 - `AddNHibernate` solo carga los mapeos de su propio ensamblado y escribe el SQL en consola con PostgreSQL. Agregar una sobrecarga que reciba los ensamblados de mapeo.
 - La vista del menú de `DS.Foundation.WebApp` no dibuja `SelectedClass` ni `OnClick`.
@@ -74,7 +72,7 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 
 ## Próxima versión mayor de cada paquete
 
-- Eliminar los miembros marcados `[Obsolete]` (por ejemplo `FluentMigratorUpdater.ScanInExecutingAssembly` en `DS.Foundation.Data` 9.0.0).
+- Eliminar los miembros marcados `[Obsolete]` (por ejemplo `FluentMigratorUpdater.ScanInExecutingAssembly` en `DS.Foundation.Data` 9.0.0, y `Cryptography.Encrypt256(string)`/`Decrypt256(string)` en `DS.Foundation` 9.0.0).
 - Reducir la superficie pública: pasar a `internal` lo que los consumidores no necesitan.
 
 ## Decisiones pendientes

@@ -121,6 +121,9 @@ namespace DS.Foundation.Test.FoundationTests
             Assert.Equal(now.Date, today.StartDate);
             Assert.Equal(now.Date.AddDays(1).AddSeconds(-1), today.EndDate);
             Assert.InRange(now.Date, week.StartDate, week.EndDate);
+            Assert.Equal(DayOfWeek.Monday, week.StartDate.DayOfWeek);
+            Assert.Equal(TimeSpan.Zero, week.StartDate.TimeOfDay);
+            Assert.Equal(DayOfWeek.Sunday, week.EndDate.DayOfWeek);
             Assert.Equal(TimeSpan.FromDays(7).Subtract(TimeSpan.FromSeconds(1)), week.EndDate - week.StartDate);
             Assert.Equal(new DateTime(now.Year, now.Month, 1), month.StartDate);
             Assert.Equal(month.StartDate.AddMonths(1).AddSeconds(-1), month.EndDate);
@@ -139,7 +142,7 @@ namespace DS.Foundation.Test.FoundationTests
         }
 
         [Fact]
-        public void BufferProductorConsumidor_KeepsOneSlotFreeAndReturnsItemsInOrder()
+        public void BufferProductorConsumidor_KeepsOneSlotFree()
         {
             var buffer = new BufferProductorConsumidor<int>(5, 1);
 
@@ -149,21 +152,35 @@ namespace DS.Foundation.Test.FoundationTests
             Assert.True(buffer.Poner(4));
             Assert.False(buffer.Poner(5));
             Assert.Equal(4, buffer.Distancia);
-
-            Assert.Equal(new[] { 1, 2, 3, 4 }, buffer.Sacar());
-            Assert.Equal(0, buffer.Distancia);
         }
 
         [Fact]
-        public void BufferProductorConsumidor_Sacar_WaitsForMoreThanTheBatchSize()
+        public void BufferProductorConsumidor_Sacar_ReturnsBatchesOfTheConfiguredSizeInOrder()
         {
-            var buffer = new BufferProductorConsumidor<string>(10, 2);
+            var buffer = new BufferProductorConsumidor<int>(10, 2);
+            for (var i = 1; i <= 5; i++)
+            {
+                buffer.Poner(i);
+            }
+
+            Assert.Equal(new[] { 1, 2 }, buffer.Sacar());
+            Assert.Equal(new[] { 3, 4 }, buffer.Sacar());
+            Assert.Equal(1, buffer.Distancia);
+            Assert.Empty(buffer.Sacar());
+            Assert.Equal(1, buffer.Distancia);
+        }
+
+        [Fact]
+        public void BufferProductorConsumidor_SacarTodos_EmptiesTheBuffer()
+        {
+            var buffer = new BufferProductorConsumidor<string>(10, 5);
             buffer.Poner("a");
             buffer.Poner("b");
 
             Assert.Empty(buffer.Sacar());
             Assert.Equal(new[] { "a", "b" }, buffer.SacarTodos());
             Assert.Empty(buffer.SacarTodos());
+            Assert.Equal(0, buffer.Distancia);
         }
     }
 }

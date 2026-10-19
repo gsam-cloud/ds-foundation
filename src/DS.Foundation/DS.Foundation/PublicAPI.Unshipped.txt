@@ -1,0 +1,3 @@
+const DS.Foundation.Configuration.Options.CryptographyOptions.SectionName = "System:Cryptography" -> string
+static DS.Foundation.Security.Cryptography.Cryptography.Decrypt256(string text, byte[] key, byte[] iv) -> string
+static DS.Foundation.Security.Cryptography.Cryptography.Encrypt256(string text, byte[] key, byte[] iv) -> string

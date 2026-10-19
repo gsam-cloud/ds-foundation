@@ -2,13 +2,33 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.3.3 - 2026-10-08
+## 8.4.0 - 2026-10-19
+
+### Agregado
+
+- `Cryptography.Encrypt256(text, key, iv)` y `Cryptography.Decrypt256(text, key, iv)`: TripleDES (bloques de 64 bits, CBC, PKCS7) con una clave de 16 o 24 bytes y un IV de 8 bytes que aporta quien llama. El nombre conserva "256" por compatibilidad.
+- `CryptographyOptions.SectionName` (`"System:Cryptography"`).
+
+### Cambiado
+
+- `DsCryptographyService` lee `Key` e `InitializationVector` (hexadecimal) de la sección `System:Cryptography` de `IConfiguration`. Cada valor que falta o está vacío usa el valor por defecto de `CryptographyOptions`, así que quien no configura la sección sigue cifrando igual. **Atención:** si una aplicación ya tiene en esa sección valores distintos a los por defecto, a partir de esta versión cifra con ellos y no puede descifrar lo que cifró antes con la clave por defecto.
+- `DateTimeRange.GetThisWeekDateTimeRange()` devuelve la semana de lunes 00:00:00 a domingo 23:59:59, como decía su documentación. Antes empezaba el domingo.
+- `BufferProductorConsumidor.Sacar()` devuelve un lote de exactamente `k` elementos (el valor del constructor) cuando hay al menos `k`, y un arreglo vacío si hay menos. Antes devolvía todos los elementos y solo cuando había más de `k`.
+
+### Obsoleto
+
+- `Cryptography.Encrypt256(string)` y `Cryptography.Decrypt256(string)`: no tienen clave y lanzan `NotSupportedException`. Antes fallaban siempre con `CryptographicException`. Se quitan en la próxima versión mayor.
+
+### Corregido
+
+- `SystemDateTimeProviderService` ya no lanza `NullReferenceException` si falta `System:Date` (o si la configuración es `null`): usa la fecha actual.
+- `Cryptography` ya no tiene una clave ni un IV escritos en el código.
 
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
 - Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
-- Sin cambios de código ni de API pública.
+- La versión 8.3.3 no se publicó: su contenido está incluido en esta versión.
 
 ## Historial anterior
 

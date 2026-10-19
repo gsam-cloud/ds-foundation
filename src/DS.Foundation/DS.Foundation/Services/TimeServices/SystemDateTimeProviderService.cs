@@ -11,10 +11,15 @@ namespace DS.Foundation.Services.TimeServices
     public class SystemDateTimeProviderService : IFoundationService
     {
         private string DATE_TO_USE = "TODAY";
+        /// <summary>
+        /// Reads <c>System:Date</c>: <c>TODAY</c>/<c>HOY</c> for the current date, or a fixed date as <c>yyyy-MM-dd</c>.
+        /// When the value is missing or blank (or <paramref name="configuration"/> is null) the current date is used.
+        /// </summary>
+        /// <param name="configuration">Application configuration.</param>
         public SystemDateTimeProviderService(IConfiguration configuration)
         {
-            var token_date = configuration["System:Date"].ToString();
-            if (token_date != null)
+            var token_date = configuration?["System:Date"];
+            if (!string.IsNullOrWhiteSpace(token_date))
             {
                 this.DATE_TO_USE = token_date;
             }

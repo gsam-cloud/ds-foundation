@@ -10,7 +10,7 @@ Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`System
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation" Version="8.3.3" />
+<PackageReference Include="DS.Foundation" Version="8.4.0" />
 ```
 
 ## Registro
@@ -90,9 +90,31 @@ Lee la clave `System:Date` de `IConfiguration` en el constructor.
 
 | Clave | Valores | Obligatoria |
 |---|---|---|
-| `System:Date` | `"TODAY"` o `"HOY"`: `GetNow()` devuelve `DateTime.Now`. Una fecha `yyyy-MM-dd`: `GetNow()` devuelve esa fecha con la hora actual (útil para pruebas). | **Sí**: sin la clave el constructor lanza `NullReferenceException`. |
+| `System:Date` | `"TODAY"` o `"HOY"`: `GetNow()` devuelve `DateTime.Now`. Una fecha `yyyy-MM-dd`: `GetNow()` devuelve esa fecha con la hora actual (útil para pruebas). | No: si falta o está vacía, se usa la fecha actual. |
 
 `GetNow()` devuelve hora local del servidor (`DateTime.Kind = Local`), no UTC.
+
+### `DsCryptographyService`
+
+Cifra y descifra textos con AES (Rijndael, clave de 256 bits) y calcula hashes SHA1. Lee la clave y el IV de `IConfiguration` en el constructor.
+
+| Clave | Valor | Obligatoria |
+|---|---|---|
+| `System:Cryptography:Key` | 32 bytes en hexadecimal (64 caracteres) | No: si falta o está vacía, usa `CryptographyOptions.Key` por defecto |
+| `System:Cryptography:InitializationVector` | 16 bytes en hexadecimal (32 caracteres) | No: si falta o está vacía, usa `CryptographyOptions.InitializationVector` por defecto |
+
+Los valores por defecto son públicos (están compilados en el paquete). Configure valores propios para datos nuevos, desde variables de entorno o un almacén de secretos. Si cambia la clave, lo que se cifró con la anterior ya no se puede descifrar con el servicio.
+
+```json
+{
+  "System": {
+    "Cryptography": {
+      "Key": "<64 caracteres hexadecimales>",
+      "InitializationVector": "<32 caracteres hexadecimales>"
+    }
+  }
+}
+```
 
 ## Uso
 
@@ -148,26 +170,43 @@ using (var cmd = new RunCmd("git", "status"))
 }
 
 DateTimeRange hoy = DateTimeRange.GetTodayDateTimeRange();
+DateTimeRange semana = DateTimeRange.GetThisWeekDateTimeRange(); // lunes 00:00:00 a domingo 23:59:59
 string base64 = StringCodeConverter.ToBase64("texto");
+
+var buffer = new BufferProductorConsumidor<string>(n: 100, k: 10);
+buffer.Poner("evento");
+string[] loteDeDiez = buffer.Sacar();   // 10 elementos, o vacío si todavía hay menos de 10
+string[] resto = buffer.SacarTodos();
 ```
+
+### Cifrado TripleDES con `Cryptography`
+
+```csharp
+byte[] key = ...; // 16 o 24 bytes, desde configuración o un almacén de secretos
+byte[] iv = ...;  // 8 bytes
+string cifrado = Cryptography.Encrypt256("texto", key, iv);
+string texto = Cryptography.Decrypt256(cifrado, key, iv);
+```
+
+`Encrypt256` y `Decrypt256` usan TripleDES (bloques de 64 bits, CBC, PKCS7); el "256" del nombre se conserva por compatibilidad. Lanzan `ArgumentException` si la clave no tiene 16 o 24 bytes o el IV no tiene 8, y `CryptographicException` si la clave es débil o, al descifrar, no coincide.
 
 ## Errores frecuentes
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `NullReferenceException` al resolver `SystemDateTimeProviderService` | Falta `System:Date` en la configuración | Agregar `"System": { "Date": "TODAY" }` |
 | `KeyNotFoundException` en `UserMessageRepository.Get` o `AppEventFactory.Create` | Ningún origen registrado contiene el código | Registrar el origen con `AddSource` o corregir el código |
 | `InvalidOperationException` en `DataTaskService.Execute` | Falta un paso `"E"`, `"T"` o `"L"`, o hay más de uno del mismo tipo | Definir exactamente un paso de cada tipo |
 | `NullReferenceException` en `DataTaskService.Execute` | La clase derivada no asignó `extractor`, `transformer` o `loader` | Asignarlos en el constructor o en `Setup` |
 | Un servicio no se resuelve por su interfaz | `AddFoundationServices`/`AddApplicationServices` registran el tipo concreto | Inyectar la clase concreta o registrar la interfaz manualmente |
-| `CryptographicException` ("Specified block size is not valid") en `Cryptography.Encrypt256`/`Decrypt256` | Estos métodos configuran el algoritmo con parámetros inválidos y fallan siempre | No usarlos |
+| `NotSupportedException` en `Cryptography.Encrypt256(string)`/`Decrypt256(string)` | Las versiones sin clave están obsoletas y no funcionan | Usar `Encrypt256(text, key, iv)`/`Decrypt256(text, key, iv)` |
+| `CryptographicException` en `DsCryptographyService.Decrypt` | El texto se cifró con otra clave o IV (por ejemplo, con los valores por defecto antes de configurar `System:Cryptography`) | Descifrar con la clave original y volver a cifrar con la nueva |
 
 ## Qué no hacer
 
-- No usar `Cryptography.Encrypt256`/`Decrypt256`: fallan siempre.
-- No usar `DsCryptographyService` ni `CryptographyOptions` para datos nuevos: ignora `IConfiguration` y usa siempre los valores por defecto de `CryptographyOptions`, que son públicos. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
+- No usar `DsCryptographyService` con los valores por defecto de `CryptographyOptions` para datos nuevos: son públicos. Configure `System:Cryptography`. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
+- No escribir en el código la clave ni el IV de `Cryptography.Encrypt256`/`Decrypt256`.
 - No confiar en `AddMapsterTypeAdapters`: no realiza ningún registro (se conserva por compatibilidad).
-- No asumir que `DateTimeRange.GetThisWeekDateTimeRange()` empieza el lunes: empieza el **domingo**. Los métodos de `DateTimeRange` usan `DateTime.Now` (hora local del servidor).
+- Los métodos de `DateTimeRange` usan `DateTime.Now` (hora local del servidor).
 - No guardar en `SystemOptions` ni en `DataSecurityOptions` secretos en `appsettings.json` versionado: use variables de entorno o un almacén de secretos.
 
 ## Cambios

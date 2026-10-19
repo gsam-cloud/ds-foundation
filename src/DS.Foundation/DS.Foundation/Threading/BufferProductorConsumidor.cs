@@ -72,17 +72,17 @@ namespace DS.Foundation.Threading
 
 
         /// <summary>
-        /// Saca del buffer los elementos en un lote de tamaño constante.
+        /// Saca del buffer un lote de k elementos (el valor indicado en el constructor), en el orden en que se pusieron.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Los k elementos, o un arreglo vacío si el buffer tiene menos de k.</returns>
         public T[] Sacar()
         {
             int d = this.Distancia;
             IList<T> elementos = new List<T>();
 
-            if (d > k)
+            if (d >= k)
             {
-                for (int i = 0; i < d; i++)
+                for (int i = 0; i < k; i++)
                 {
                     uint ss = (uint)Interlocked.Increment(ref s);
                     elementos.Add(buffer[ss % n]);

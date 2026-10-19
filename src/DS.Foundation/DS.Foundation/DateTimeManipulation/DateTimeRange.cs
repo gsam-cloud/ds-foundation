@@ -69,7 +69,7 @@ namespace DS.Foundation.DateTimeManipulation
 
 
         /// <summary>
-        /// Toma la fecha del sistema y crea un DateTimeRange que abarca toda la semana
+        /// Toma la fecha del sistema y crea un DateTimeRange que abarca toda la semana, de lunes 00:00:00 a domingo 23:59:59
         /// </summary>
         /// <returns></returns>
         public static DateTimeRange GetThisWeekDateTimeRange()
@@ -78,11 +78,11 @@ namespace DS.Foundation.DateTimeManipulation
             var year = now.Year;
             var month = now.Month;
             var day = now.Day;
-            var dayOfWeek = Convert.ToInt32(now.DayOfWeek);
+            var daysSinceMonday = ((int)now.DayOfWeek + 6) % 7;
 
             var range = new DateTimeRange();
             var today = new DateTime(year, month, day, 0, 0, 0);
-            range._startDate = today.AddDays(-1 * dayOfWeek); //que la semana empiece el lunes
+            range._startDate = today.AddDays(-daysSinceMonday);
             range._endDate = range._startDate.AddDays(7).AddSeconds(-1);
 
             return range;

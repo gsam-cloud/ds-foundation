@@ -70,6 +70,27 @@ namespace DS.Foundation.Test.FoundationTests
             Assert.InRange(now, before, DateTime.Now);
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SystemDateTimeProviderService_WithoutConfiguredDate_ReturnsTheCurrentDate(bool nullConfiguration)
+        {
+            var configuration = nullConfiguration ? null : new ConfigurationBuilder().Build();
+            var before = DateTime.Now;
+
+            var now = new SystemDateTimeProviderService(configuration).GetNow();
+
+            Assert.InRange(now, before, DateTime.Now);
+        }
+
+        [Fact]
+        public void SystemDateTimeProviderService_WithBlankDate_ReturnsTheCurrentDate()
+        {
+            var before = DateTime.Now;
+
+            Assert.InRange(CreateDateProvider("  ").GetNow(), before, DateTime.Now);
+        }
+
         [Fact]
         public void SystemDateTimeProviderService_ReturnsTheConfiguredDateWithTheCurrentTime()
         {

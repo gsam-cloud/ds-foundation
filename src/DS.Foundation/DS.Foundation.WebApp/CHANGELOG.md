@@ -16,7 +16,7 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 
 ### Cambiado
 
-- La dependencia pasa de `DS.Foundation` 8.2.6 a `DS.Foundation.Authentication` 8.4.0, que trae `DS.Foundation` 8.3.3.
+- La dependencia pasa de `DS.Foundation` 8.2.6 a `DS.Foundation.Authentication` 8.4.0, que trae `DS.Foundation` 8.4.0.
 
 ### Documentación
 
