@@ -1,5 +1,7 @@
+using DS.Foundation.Authentication;
 using DS.Foundation.WebApp.MainMenu.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Options;
 using System.Security.Claims;
 
 namespace DS.Foundation.WebApp.MainMenu.Services
@@ -8,13 +10,28 @@ namespace DS.Foundation.WebApp.MainMenu.Services
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IEnumerable<IMenuDataSource> _menuDataSources;
+        private readonly MainMenuOptions _options;
 
         public MainMenuProvider(
             IHttpContextAccessor httpContextAccessor,
             IEnumerable<IMenuDataSource> menuDataSources)
+            : this(httpContextAccessor, menuDataSources, Options.Create(new MainMenuOptions()))
+        {
+        }
+
+        /// <summary>
+        /// Creates the provider. The roles passed to the data sources are the user's general roles
+        /// (<see cref="ClaimTypes.Role"/> claims, also split by '|') plus, when
+        /// <see cref="MainMenuOptions.ApplicationCode"/> is set, the user's roles in that application.
+        /// </summary>
+        public MainMenuProvider(
+            IHttpContextAccessor httpContextAccessor,
+            IEnumerable<IMenuDataSource> menuDataSources,
+            IOptions<MainMenuOptions> options)
         {
             _httpContextAccessor = httpContextAccessor;
             _menuDataSources = menuDataSources;
+            _options = options.Value;
         }
 
         public async Task<IList<MenuViewModel>> GetMenuAsync(CancellationToken cancellationToken = default)
@@ -49,11 +66,18 @@ namespace DS.Foundation.WebApp.MainMenu.Services
             return BuildMenuTree(mergedItems, null);
         }
 
-        private static IReadOnlyList<string> GetUserRoles(ClaimsPrincipal user)
+        private IReadOnlyList<string> GetUserRoles(ClaimsPrincipal user)
         {
-            return user.Claims
+            var roles = user.Claims
                 .Where(c => c.Type == ClaimTypes.Role)
-                .Select(c => c.Value)
+                .SelectMany(c => c.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+
+            if (!string.IsNullOrWhiteSpace(_options.ApplicationCode))
+            {
+                roles = roles.Concat(new UserHelper(user).GetApplicationRoles(_options.ApplicationCode));
+            }
+
+            return roles
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }

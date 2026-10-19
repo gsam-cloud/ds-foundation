@@ -39,6 +39,7 @@
     <ProjectReference Include="..\DS.Foundation.Authentication.AspNetCore\DS.Foundation.Authentication.AspNetCore.csproj" />
     <ProjectReference Include="..\DS.Foundation.Authentication\DS.Foundation.Authentication.csproj" />
     <ProjectReference Include="..\DS.Foundation.WebApi\DS.Foundation.WebApi.csproj" />
+    <ProjectReference Include="..\DS.Foundation.WebApp\DS.Foundation.WebApp.csproj" />
     <ProjectReference Include="..\DS.Foundation\DS.Foundation.csproj" />
   </ItemGroup>
 

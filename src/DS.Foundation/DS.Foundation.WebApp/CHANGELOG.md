@@ -2,13 +2,27 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.3.2 - 2026-10-08
+## 8.4.0 - 2026-10-19
+
+### Agregado
+
+- `MainMenuOptions.ApplicationCode` y la sobrecarga `AddWebAppMainMenu(Action<MainMenuOptions>)`. Si `ApplicationCode` tiene valor, los roles del usuario en esa aplicación (claim `ApplicationRoles` de `DS.Foundation.Authentication` 8.4.0) se suman a los roles generales al filtrar el menú.
+- Constructor de `MainMenuProvider` que recibe `IOptions<MainMenuOptions>`. El constructor anterior se mantiene y usa opciones vacías.
+
+### Corregido
+
+- Los roles generales que llegan en un solo claim separados por `|` (formato del JWT de `DS.Foundation.Authentication`) se separan antes de comparar con `AllowedRoles`.
+- `AddWebAppMainMenu` registra `IHttpContextAccessor`; ya no hace falta llamar a `AddHttpContextAccessor()`.
+
+### Cambiado
+
+- La dependencia pasa de `DS.Foundation` 8.2.6 a `DS.Foundation.Authentication` 8.4.0, que trae `DS.Foundation` 8.3.3.
 
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/net8.0/DS.Foundation.WebApp.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` (primera versión).
 - Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
-- Sin cambios de código ni de API pública.
+- La versión 8.3.2 no se publicó: su contenido está incluido en esta versión.
 
 ## 8.3.1 - 2026-09-08
 

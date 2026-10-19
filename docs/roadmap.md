@@ -21,7 +21,14 @@ Cada paquete publica `README.md`, XML docs, `PublicAPI.Shipped.txt` y `CHANGELOG
 - [x] Línea base de `PublicAPI.Shipped.txt` y analizador con RS0016/RS0017 como error.
 - [x] `CHANGELOG.md` por paquete, reconstruido desde el historial; el `CHANGELOG.md` raíz es un índice.
 - [x] README por paquete con estructura común.
-- [ ] Publicar las versiones de parche (DS.Foundation, Authentication y AspNetCore 8.3.3; Data 8.4.0, que marca `ScanInExecutingAssembly` como obsoleto; el resto 8.3.2). `DS.Foundation` debe publicarse antes o junto con los paquetes que dependen de él.
+- [ ] Publicar las versiones nuevas:
+  - DS.Foundation y AspNetCore: 8.3.3.
+  - Authentication: 8.4.0, con roles por aplicación.
+  - Data: 8.4.0, que marca `ScanInExecutingAssembly` como obsoleto.
+  - WebApp: 8.4.0, con el menú filtrado por rol de aplicación.
+  - El resto: 8.3.2.
+
+  Orden: `DS.Foundation` primero, luego Authentication y Data, y después los paquetes que dependen de ellos.
 
 ## Fase 2: XML docs completos
 
@@ -36,8 +43,6 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 
 - `Directory.Packages.props` con las versiones de dependencias centralizadas, sin cambiar ninguna versión.
 - `global.json` para fijar el SDK.
-- `DS.Foundation.WebApp` referencia `DS.Foundation` 8.2.6 como paquete en vez de como proyecto; alinearlo con el resto.
-
 ## Fase 4: limpieza
 
 - Eliminar `DS.Foundation.Authentication.NetFramework` (placeholder vacío).
@@ -63,7 +68,7 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - `DateTimeRange.GetThisWeekDateTimeRange`: el comentario dice que la semana empieza el lunes, pero empieza el domingo. Definir el comportamiento correcto (cambiarlo es incompatible).
 - `AddMapsterTypeAdapters` no hace nada (el código está comentado). Marcarlo `[Obsolete]`.
 - `AddNHibernate` solo carga los mapeos de su propio ensamblado y escribe el SQL en consola con PostgreSQL. Agregar una sobrecarga que reciba los ensamblados de mapeo.
-- `AddWebAppMainMenu` no registra `IHttpContextAccessor`, y la vista del menú no dibuja `SelectedClass`. El menú compara roles claim por claim, pero el JWT de `DS.Foundation.Authentication` emite los roles en un solo claim separado por `|`.
+- La vista del menú de `DS.Foundation.WebApp` no dibuja `SelectedClass` ni `OnClick`.
 - `WebApiClient` agrega cada respuesta a `BagContainer` sin límite, y cada `WebApiConsumerContext` crea su propio `HttpClient`.
 - Documentar con XML los mismos límites ya descriptos en los README.
 

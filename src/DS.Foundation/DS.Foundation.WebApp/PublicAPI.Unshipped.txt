@@ -1,0 +1,6 @@
+DS.Foundation.WebApp.MainMenu.MainMenuOptions
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.get -> string
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.set -> void
+DS.Foundation.WebApp.MainMenu.MainMenuOptions.MainMenuOptions() -> void
+DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources, Microsoft.Extensions.Options.IOptions<DS.Foundation.WebApp.MainMenu.MainMenuOptions> options) -> void
+static DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions.AddWebAppMainMenu(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<DS.Foundation.WebApp.MainMenu.MainMenuOptions> configure) -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
