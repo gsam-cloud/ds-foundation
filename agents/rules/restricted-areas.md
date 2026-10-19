@@ -11,4 +11,4 @@ Do not change behavior or public signatures in these areas unless the user expli
 ## Cryptography
 
 - `CryptographyOptions` and `DsCryptographyService`.
-- `CryptographyOptions` has default `Key` and `InitializationVector` values in code, and `DsCryptographyService` always uses them: its constructor takes `IConfiguration` but ignores it. Some applications have data encrypted with these values, so the user handles this area manually.
+- `CryptographyOptions` keeps default `Key` and `InitializationVector` values in code only so applications can decrypt data encrypted before 8.4.0. Since 8.4.0, `DsCryptographyService` requires both values in `System:Cryptography` and throws if they are missing or invalid; it never falls back to the defaults. Do not reintroduce a fallback or remove the defaults without an explicit request.
