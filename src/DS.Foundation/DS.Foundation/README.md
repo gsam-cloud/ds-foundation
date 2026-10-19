@@ -96,14 +96,16 @@ Lee la clave `System:Date` de `IConfiguration` en el constructor.
 
 ### `DsCryptographyService`
 
-Cifra y descifra textos con AES (Rijndael, clave de 256 bits) y calcula hashes SHA1. Lee la clave y el IV de `IConfiguration` en el constructor.
+Cifra y descifra textos con AES (Rijndael, clave de 256 bits) y calcula hashes SHA1. Lee la clave y el IV de `IConfiguration` en el constructor y no tiene valores por defecto: si falta alguno o es inválido, el constructor lanza `InvalidOperationException` y el servicio no se puede resolver (ni siquiera para `CreateHash`).
 
 | Clave | Valor | Obligatoria |
 |---|---|---|
-| `System:Cryptography:Key` | 32 bytes en hexadecimal (64 caracteres) | No: si falta o está vacía, usa `CryptographyOptions.Key` por defecto |
-| `System:Cryptography:InitializationVector` | 16 bytes en hexadecimal (32 caracteres) | No: si falta o está vacía, usa `CryptographyOptions.InitializationVector` por defecto |
+| `System:Cryptography:Key` | 32 bytes en hexadecimal (64 caracteres) | Sí |
+| `System:Cryptography:InitializationVector` | 16 bytes en hexadecimal (32 caracteres) | Sí |
 
-Los valores por defecto son públicos (están compilados en el paquete). Configure valores propios para datos nuevos, desde variables de entorno o un almacén de secretos. Si cambia la clave, lo que se cifró con la anterior ya no se puede descifrar con el servicio.
+Cargue los valores desde variables de entorno (`System__Cryptography__Key`) o un almacén de secretos, nunca desde un `appsettings.json` versionado. Para generarlos: `Convert.ToHexString(Bytes.GenerateKey())` y `Convert.ToHexString(Bytes.GenerateIV())` (`DS.Foundation.Security.Cryptography.Effortless`). Si cambia la clave, lo que se cifró con la anterior ya no se puede descifrar con el servicio.
+
+Migración desde versiones anteriores a 8.4.0, que cifraban con los valores por defecto de `CryptographyOptions`: para seguir descifrando esos datos, configure temporalmente `Key` e `InitializationVector` con los valores de `new CryptographyOptions()`. Esos valores son públicos, así que descifre los datos existentes y vuelva a cifrarlos con una clave propia.
 
 ```json
 {
@@ -199,11 +201,12 @@ string texto = Cryptography.Decrypt256(cifrado, key, iv);
 | `NullReferenceException` en `DataTaskService.Execute` | La clase derivada no asignó `extractor`, `transformer` o `loader` | Asignarlos en el constructor o en `Setup` |
 | Un servicio no se resuelve por su interfaz | `AddFoundationServices`/`AddApplicationServices` registran el tipo concreto | Inyectar la clase concreta o registrar la interfaz manualmente |
 | `NotSupportedException` en `Cryptography.Encrypt256(string)`/`Decrypt256(string)` | Las versiones sin clave están obsoletas y no funcionan | Usar `Encrypt256(text, key, iv)`/`Decrypt256(text, key, iv)` |
-| `CryptographicException` en `DsCryptographyService.Decrypt` | El texto se cifró con otra clave o IV (por ejemplo, con los valores por defecto antes de configurar `System:Cryptography`) | Descifrar con la clave original y volver a cifrar con la nueva |
+| `InvalidOperationException` al resolver `DsCryptographyService` | Falta `System:Cryptography:Key` o `InitializationVector`, no es hexadecimal o no tiene 32/16 bytes. El mensaje indica la clave | Configurar ambos valores (ver `DsCryptographyService`) |
+| `CryptographicException` en `DsCryptographyService.Decrypt` | El texto se cifró con otra clave o IV (por ejemplo, con los valores por defecto de una versión anterior a 8.4.0) | Descifrar con la clave original y volver a cifrar con la nueva |
 
 ## Qué no hacer
 
-- No usar `DsCryptographyService` con los valores por defecto de `CryptographyOptions` para datos nuevos: son públicos. Configure `System:Cryptography`. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
+- No configurar `System:Cryptography` con los valores por defecto de `CryptographyOptions` salvo para migrar datos antiguos: son públicos. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
 - No escribir en el código la clave ni el IV de `Cryptography.Encrypt256`/`Decrypt256`.
 - No confiar en `AddMapsterTypeAdapters`: no realiza ningún registro (se conserva por compatibilidad).
 - Los métodos de `DateTimeRange` usan `DateTime.Now` (hora local del servidor).

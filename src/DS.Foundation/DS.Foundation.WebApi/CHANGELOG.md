@@ -6,7 +6,7 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 
 ### Cambiado
 
-- La dependencia pasa a `DS.Foundation` 8.4.0. Revisar su changelog: `DsCryptographyService` lee `System:Cryptography`, la semana de `DateTimeRange` empieza el lunes y `BufferProductorConsumidor.Sacar` devuelve lotes de `k` elementos.
+- La dependencia pasa a `DS.Foundation` 8.4.0. Revisar su changelog: `DsCryptographyService` exige la clave y el IV en `System:Cryptography` (falla si faltan), la semana de `DateTimeRange` empieza el lunes y `BufferProductorConsumidor.Sacar` devuelve lotes de `k` elementos.
 - La versión sube a 8.4.0 para alinearse con el resto de los paquetes `DS.Foundation.*`. Sin cambios de código ni de API pública.
 
 ### Documentación

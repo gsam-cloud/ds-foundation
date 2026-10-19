@@ -6,7 +6,7 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 
 ### Cambiado
 
-- Las dependencias pasan a `DS.Foundation` 8.4.0 y `DS.Foundation.Data` 8.4.0. Revisar sus changelogs: `DsCryptographyService` lee `System:Cryptography`, la semana de `DateTimeRange` empieza el lunes y `FluentMigratorUpdater.ScanInExecutingAssembly` queda obsoleto.
+- Las dependencias pasan a `DS.Foundation` 8.4.0 y `DS.Foundation.Data` 8.4.0. Revisar sus changelogs: `DsCryptographyService` exige la clave y el IV en `System:Cryptography` (falla si faltan), la semana de `DateTimeRange` empieza el lunes y `FluentMigratorUpdater.ScanInExecutingAssembly` queda obsoleto.
 - La versión sube a 8.4.0 para alinearse con el resto de los paquetes `DS.Foundation.*`. Sin cambios de código ni de API pública.
 
 ### Documentación

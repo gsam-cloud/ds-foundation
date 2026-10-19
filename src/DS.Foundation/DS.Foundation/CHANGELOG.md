@@ -9,9 +9,12 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 - `Cryptography.Encrypt256(text, key, iv)` y `Cryptography.Decrypt256(text, key, iv)`: TripleDES (bloques de 64 bits, CBC, PKCS7) con una clave de 16 o 24 bytes y un IV de 8 bytes que aporta quien llama. El nombre conserva "256" por compatibilidad.
 - `CryptographyOptions.SectionName` (`"System:Cryptography"`).
 
-### Cambiado
+### Seguridad
 
-- `DsCryptographyService` lee `Key` e `InitializationVector` (hexadecimal) de la sección `System:Cryptography` de `IConfiguration`. Cada valor que falta o está vacío usa el valor por defecto de `CryptographyOptions`, así que quien no configura la sección sigue cifrando igual. **Atención:** si una aplicación ya tiene en esa sección valores distintos a los por defecto, a partir de esta versión cifra con ellos y no puede descifrar lo que cifró antes con la clave por defecto.
+- **Cambio incompatible:** `DsCryptographyService` ya no cifra con la clave y el IV por defecto de `CryptographyOptions`, que son públicos porque están compilados en el paquete. Lee `Key` (32 bytes) e `InitializationVector` (16 bytes), en hexadecimal, de la sección `System:Cryptography` de `IConfiguration`. Si falta alguno, está vacío, no es hexadecimal o no tiene el largo correcto, el constructor lanza `InvalidOperationException` indicando la clave, y con `configuration` nulo lanza `ArgumentNullException`. Las aplicaciones que resuelven el servicio deben configurar la sección antes de actualizar.
+- Para seguir descifrando datos cifrados con versiones anteriores, configurar temporalmente la sección con los valores de `new CryptographyOptions()`, y después descifrar esos datos y volver a cifrarlos con una clave propia. Las aplicaciones que ya tenían la sección con otros valores (antes se ignoraba) pasan a cifrar con ellos.
+
+### Cambiado
 - `DateTimeRange.GetThisWeekDateTimeRange()` devuelve la semana de lunes 00:00:00 a domingo 23:59:59, como decía su documentación. Antes empezaba el domingo.
 - `BufferProductorConsumidor.Sacar()` devuelve un lote de exactamente `k` elementos (el valor del constructor) cuando hay al menos `k`, y un arreglo vacío si hay menos. Antes devolvía todos los elementos y solo cuando había más de `k`.
 
