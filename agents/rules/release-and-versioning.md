@@ -1,5 +1,7 @@
 # Release and versioning
 
+Versioning: branch-pinned
+
 ## Versions
 
 - Each package has its own version (`<AssemblyVersion>` in its `.csproj`; `Version` and `FileVersion` follow it). Packages are not released as a family.
