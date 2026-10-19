@@ -2,7 +2,7 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.5.0 - 2026-10-19
+## 8.4.1 - 2026-10-19
 
 ### Cambiado
 
