@@ -14,7 +14,7 @@ namespace DS.Foundation.Data.ORM
         {
             get
             {
-                return this.Id.Equals(default(T));
+                return EqualityComparer<T>.Default.Equals(this.Id, default(T));
             }
 
         }
@@ -56,7 +56,7 @@ namespace DS.Foundation.Data.ORM
 
         public override int GetHashCode()
         {
-            //if (cachedHashCode.HasValue) return cachedHashCode.Value;
+            if (cachedHashCode.HasValue) return cachedHashCode.Value;
 
             cachedHashCode = IsTransient ? base.GetHashCode() : Id.GetHashCode();
             return cachedHashCode.Value;

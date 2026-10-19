@@ -1,6 +1,7 @@
 ﻿using DS.Foundation.Configuration;
 using DS.Foundation.Configuration.Options;
 using DS.Foundation.Configuration.Options.DataIntegration;
+using System.Data.Common;
 
 namespace DS.Foundation.Data.Database
 {
@@ -23,52 +24,52 @@ namespace DS.Foundation.Data.Database
             return dap;
         }
 
+        /// <summary>
+        /// Whether SQL Server connection strings accept the server certificate without validating it.
+        /// Defaults to <c>true</c> for compatibility; set it to <c>false</c> in production when the server has a trusted certificate.
+        /// </summary>
+        public bool TrustServerCertificate { get; set; } = true;
+
         private string GetConnectionStringFor(DataStoreOptions options)
         {
-            if (engine == DbEngine.MySQL)
+            var builder = new DbConnectionStringBuilder();
+
+            if (engine == DbEngine.MySQL || engine == DbEngine.MariaDB)
             {
-                return $"Server={options.Host};" +
-                    $"Port={options.Port};" +
-                    $"Database={options.Path};" +
-                    $"User ID={options.Security.Username};" +
-                    $"Password={options.Security.Password}";
+                builder["Server"] = options.Host;
+                builder["Port"] = options.Port;
+                builder["Database"] = options.Path;
+                builder["User ID"] = options.Security.Username;
+                builder["Password"] = options.Security.Password;
             }
             else if (engine == DbEngine.SqlServer)
             {
-                return $"Server={options.Host},{options.Port};" +
-                    $"Database={options.Path};" +
-                    $"User ID={options.Security.Username};" +
-                    $"Password={options.Security.Password};" +
-                    $"TrustServerCertificate=True;";
+                builder["Server"] = $"{options.Host},{options.Port}";
+                builder["Database"] = options.Path;
+                builder["User ID"] = options.Security.Username;
+                builder["Password"] = options.Security.Password;
+                builder["TrustServerCertificate"] = TrustServerCertificate ? "True" : "False";
             }
             else if (engine == DbEngine.PostgreSQL)
             {
-                return $"Host={options.Host};" +
-                    $"Port={options.Port};" +
-                    $"Database={options.Path};" +
-                    $"Username={options.Security.Username};" +
-                    $"Password={options.Security.Password}";
+                builder["Host"] = options.Host;
+                builder["Port"] = options.Port;
+                builder["Database"] = options.Path;
+                builder["Username"] = options.Security.Username;
+                builder["Password"] = options.Security.Password;
             }
             else if (engine == DbEngine.Oracle)
             {
-                return $"Data Source={options.Host}:{options.Port}/{options.Path};" +
-                    $"User ID={options.Security.Username};" +
-                    $"Password={options.Security.Password}";
+                builder["Data Source"] = $"{options.Host}:{options.Port}/{options.Path}";
+                builder["User ID"] = options.Security.Username;
+                builder["Password"] = options.Security.Password;
             }
             else if (engine == DbEngine.SQLite)
             {
-                return $"Data Source={options.Path};";
-            }
-            else if (engine == DbEngine.MariaDB)
-            {
-                return $"Server={options.Host};" +
-                    $"Port={options.Port};" +
-                    $"Database={options.Path};" +
-                    $"User ID={options.Security.Username};" +
-                    $"Password={options.Security.Password}";
+                builder["Data Source"] = options.Path;
             }
 
-            return "";
+            return builder.ConnectionString;
         }
 
         private string GetSchemaFor(DataStoreOptions options)

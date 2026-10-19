@@ -2,6 +2,19 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
+## 8.5.0 - 2026-10-19
+
+### Agregado
+
+- `DatabaseAccessPointFactory.TrustServerCertificate`: permite desactivar `TrustServerCertificate` en las cadenas de SQL Server. Por defecto sigue en `true`.
+
+### Corregido
+
+- `DatabaseAccessPointFactory` entrecomilla los valores con `;`, `=` o comillas: una contraseña con esos caracteres ya no rompe la cadena de conexión. Las cadenas de SQL Server y SQLite ya no terminan en `;`.
+- Los `*DbManager` interpretan la cadena con `DbConnectionStringBuilder`: aceptan valores entrecomillados y claves en cualquier combinación de mayúsculas y minúsculas.
+- `PostgresDbManager.Reset()` y `SqlServerDbManager.Reset()` se conectan a `postgres` o `master` en lugar de a la base que eliminan, entrecomillan el nombre y liberan los comandos. En PostgreSQL, un nombre con mayúsculas ahora se crea tal cual, igual que el de la cadena de conexión.
+- `NHibernateEntity<T>.GetHashCode()` vuelve a guardar el primer valor calculado: una entidad agregada a un `HashSet` o `Dictionary` antes de asignarle `Id` ya no se pierde. Un `Id` nulo (por ejemplo, `string`) ya no lanza `NullReferenceException`, ni en `NHibernateEntity<T>` ni en `AgnosticEntity<T>`.
+
 ## 8.4.0 - 2026-10-19
 
 ### Obsoleto

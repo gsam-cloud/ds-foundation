@@ -29,33 +29,41 @@ namespace DS.Foundation.Data.Database
             }
         }
 
+        /// <summary>
+        /// Drops and recreates the database of the connection string. Connects to the <c>postgres</c> maintenance database,
+        /// because PostgreSQL cannot drop the database a session is connected to. Fails if other sessions are using it.
+        /// </summary>
         public override void Reset()
         {
-            var currentDatabase = "";
+            var database = QuoteIdentifier(GetDatabaseName());
 
-            foreach (var kvp in this.connectionParameters)
+            using (var target = new Npgsql.NpgsqlConnection(this.connectionString))
             {
-                if (kvp.Key.ToLowerInvariant() == "database")
-                {
-                    currentDatabase = kvp.Value;
-                }
+                Npgsql.NpgsqlConnection.ClearPool(target);
             }
 
-            using (var cnn = new Npgsql.NpgsqlConnection())
+            var maintenance = new Npgsql.NpgsqlConnectionStringBuilder(this.connectionString) { Database = "postgres" };
+            using (var cnn = new Npgsql.NpgsqlConnection(maintenance.ConnectionString))
             {
-                cnn.ConnectionString = this.connectionString;
                 cnn.Open();
 
-                var drop = cnn.CreateCommand();
-                drop.CommandText = $"DROP DATABASE IF EXISTS  {currentDatabase}";
-                drop.ExecuteNonQuery();
+                using (var drop = cnn.CreateCommand())
+                {
+                    drop.CommandText = $"DROP DATABASE IF EXISTS {database}";
+                    drop.ExecuteNonQuery();
+                }
 
-                var create = cnn.CreateCommand();
-                create.CommandText = $"CREATE DATABASE {currentDatabase}";
-                create.ExecuteNonQuery();
-
-                cnn.Close();
+                using (var create = cnn.CreateCommand())
+                {
+                    create.CommandText = $"CREATE DATABASE {database}";
+                    create.ExecuteNonQuery();
+                }
             }
+        }
+
+        internal static string QuoteIdentifier(string name)
+        {
+            return "\"" + name.Replace("\"", "\"\"") + "\"";
         }
 
         public override List<string> ListDatabases()

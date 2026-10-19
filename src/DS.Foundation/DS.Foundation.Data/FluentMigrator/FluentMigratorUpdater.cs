@@ -92,7 +92,7 @@ namespace DS.Foundation.Data.FluentMigrator
 
         /// <summary>
         /// Update the database
-        /// </sumamry>
+        /// </summary>
         private void UpdateDatabase(IServiceProvider serviceProvider)
         {
             // Instantiate the runner
@@ -105,7 +105,7 @@ namespace DS.Foundation.Data.FluentMigrator
 
         /// <summary>
         /// Configure the dependency injection services
-        /// </sumamry>
+        /// </summary>
         private IServiceProvider CreateFluentMigrationServiceProvider(string tag)
         {
 

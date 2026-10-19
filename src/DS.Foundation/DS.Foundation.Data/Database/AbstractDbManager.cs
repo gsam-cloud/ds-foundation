@@ -1,6 +1,7 @@
 ﻿using DS.Foundation.Configuration.Options;
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,19 +10,20 @@ namespace DS.Foundation.Data.Database
 {
     public abstract class AbstractDbManager
     {
-        protected Dictionary<string, string> connectionParameters = new Dictionary<string, string>();
+        /// <summary>
+        /// Connection string parameters. Keys are case-insensitive; values are unquoted.
+        /// </summary>
+        protected Dictionary<string, string> connectionParameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         protected string connectionString = "";
 
         public AbstractDbManager(DatabaseAccessPointOptions dap)
         {
             this.connectionString = dap.ConnectionString;
-            // RemoveEmptyEntries es necesario porque en el caso de que un campo esté vacío, 
-            //  el split genera un empty string y causa index out of bounds
-            var parameters = this.connectionString.Split(';').Where(x => x.Length > 0).ToList();
-            foreach (var p in parameters)
+
+            var builder = new DbConnectionStringBuilder { ConnectionString = this.connectionString };
+            foreach (string key in builder.Keys)
             {
-                var k = p.Split('=');
-                this.connectionParameters.Add(k[0], k[1]);
+                this.connectionParameters[key] = Convert.ToString(builder[key]);
             }
         }
 
@@ -41,6 +43,18 @@ namespace DS.Foundation.Data.Database
         public virtual List<string> ListTables()
         {
             return new List<string>();
+        }
+
+        internal string GetDatabaseName()
+        {
+            string database;
+            if ((!connectionParameters.TryGetValue("Database", out database) || string.IsNullOrWhiteSpace(database))
+                && (!connectionParameters.TryGetValue("Initial Catalog", out database) || string.IsNullOrWhiteSpace(database)))
+            {
+                throw new InvalidOperationException("The connection string has no 'Database'.");
+            }
+
+            return database;
         }
     }
 }

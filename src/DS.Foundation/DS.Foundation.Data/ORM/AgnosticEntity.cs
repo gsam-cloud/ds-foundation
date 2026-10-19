@@ -17,7 +17,7 @@ namespace DS.Foundation.Data.ORM
 
         public override int GetHashCode()
         {
-            return this.Id.GetHashCode();
+            return EqualityComparer<T>.Default.GetHashCode(this.Id);
         }
 
         protected virtual bool EntityEquals(object other)
@@ -28,7 +28,7 @@ namespace DS.Foundation.Data.ORM
             }
 
             // Compare transient instances.
-            return this.Id.Equals(((AgnosticEntity<T>)other).Id);
+            return EqualityComparer<T>.Default.Equals(this.Id, ((AgnosticEntity<T>)other).Id);
 
         }
 
