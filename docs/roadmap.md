@@ -2,7 +2,7 @@
 
 Plan de evolución de las librerías según `AGENTS.md` y las reglas de `agents/`. Reemplaza a la auditoría del 2026-06-02.
 
-Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y tests en verde, y la versión del paquete afectado actualizada según SemVer.
+Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y tests en verde, y la versión del paquete afectado actualizada según `agents/rules/release-and-versioning.md`: la rama de git fija la versión mayor y menor, y cada cambio sube el último número.
 
 ## Acciones manuales pendientes (fuera del alcance de los agentes)
 
@@ -108,7 +108,7 @@ Agregado en la revisión del 2026-10-19:
 
 - `ApiKeyValidator` compara la API key con `==`: usar una comparación de tiempo constante.
 - Menú de `DS.Foundation.WebApp`: `href` acepta URLs `javascript:`. Si los ítems vienen de una base editable, es XSS almacenado. Permitir solo URLs relativas, `http` y `https` (y cuidar lo mismo al dibujar `OnClick`).
-- `UserHelper.IsInRole`/`IsInRoles` usan `ClaimsPrincipal.IsInRole`, que distingue mayúsculas y no separa el formato anterior `a|b`, mientras `UserHelper.Roles` sí lo hace. Documentar la diferencia o basarlos en `Roles` (cambio de comportamiento: versión menor con nota en el CHANGELOG).
+- `UserHelper.IsInRole`/`IsInRoles` usan `ClaimsPrincipal.IsInRole`, que distingue mayúsculas y no separa el formato anterior `a|b`, mientras `UserHelper.Roles` sí lo hace. Documentar la diferencia o basarlos en `Roles` (cambio de comportamiento: se puede hacer en la rama actual con nota en el CHANGELOG).
 - `Hash.Verify` no compara en tiempo constante. `Strings.CreatePassword(allowPunctuation: true)` solo puede agregar `/` como signo de puntuación.
 - `UnidadAnfitrionaFactory.M` (la sal del ID de máquina) es un campo público estático modificable.
 - Área JWT (solo por indicación explícita):
@@ -120,7 +120,7 @@ Agregado en la revisión del 2026-10-19:
 
 - Eliminar los miembros marcados `[Obsolete]` (por ejemplo `FluentMigratorUpdater.ScanInExecutingAssembly` en `DS.Foundation.Data` 9.0.0, y `Cryptography.Encrypt256(string)`/`Decrypt256(string)` en `DS.Foundation` 9.0.0).
 - Reducir la superficie pública: pasar a `internal` lo que los consumidores no necesitan.
-- Candidatos a marcar `[Obsolete]` en una versión menor y quitar en la mayor: `OmniLayerCookieService` y su extensión (siempre devuelven `""`), `IgnorarTemporalmenteSiFueDesensamblado` (su constructor siempre lanza excepción), `AutoTest` de Licensing y `UnidadAnfitrionaFactory.M`.
+- Candidatos a marcar `[Obsolete]` en la rama actual y quitar en la próxima versión mayor: `OmniLayerCookieService` y su extensión (siempre devuelven `""`), `IgnorarTemporalmenteSiFueDesensamblado` (su constructor siempre lanza excepción), `AutoTest` de Licensing y `UnidadAnfitrionaFactory.M`.
 
 ## Decisiones pendientes
 
@@ -128,4 +128,3 @@ Agregado en la revisión del 2026-10-19:
 - **CI.** No hay; los builds y la publicación son manuales.
 - **Claves de licencia firmadas.** `ClaveDeActivacion.Generar` es público y la clave es una sustitución fija de caracteres, sin firma: cualquiera que tenga el paquete puede generar claves válidas. Opción: firmar con ECDsa, mantener la clave privada solo en la herramienta que emite las licencias y verificar con una clave pública embebida. Rompe el formato de las claves actuales: tipo nuevo junto al actual, el actual `[Obsolete]` y eliminado en la próxima versión mayor.
 - **Cifrado autenticado en `DsCryptographyService`.** Usa el mismo IV en todos los cifrados (textos iguales dan el mismo resultado), no detecta modificaciones del texto cifrado, y `CreateHash` es SHA1 sin salt. Opción: métodos nuevos con IV aleatorio por mensaje y autenticación (por ejemplo AES-GCM), sin cambiar los actuales.
-- **Versión 8.4.0 y SemVer.** 8.4.0 cambió el constructor de `DsCryptographyService` y quitó los valores por defecto de `CryptographyOptions`, algo que SemVer reserva para una versión mayor. Fue una excepción deliberada por seguridad y está marcada como "Cambio incompatible" en el CHANGELOG. Definir si estas excepciones se aceptan como regla.

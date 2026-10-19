@@ -3,8 +3,9 @@
 ## Versions
 
 - Each package has its own version (`<AssemblyVersion>` in its `.csproj`; `Version` and `FileVersion` follow it). Packages are not released as a family.
-- Follow Semantic Versioning strictly. There is no exception for security fixes: a breaking change always waits for the package's next major version, after the member was marked `[Obsolete]` for at least one minor version.
-- When you change a package, bump its version yourself (patch, minor, or major per SemVer) and add the entry to that package's `CHANGELOG.md`. A change that only affects what is packed (docs, packed files) is a patch.
+- Versioning is Semantic Versioning, not strict: git branches fix the major and minor version. A branch named `vX.Y.0` only publishes `X.Y.z` versions (for example, branch `v8.4.0` publishes `8.4.x`).
+- When you change a package, bump its patch version yourself and add the entry to that package's `CHANGELOG.md`. This applies to fixes and to new, backward-compatible public API alike. Each package keeps its own patch number.
+- A breaking change does not go into an existing branch. Propose a backward-compatible alternative (new member next to the old one, old one marked `[Obsolete]`), or flag it so the user decides whether to open a new branch (`vX.(Y+1).0` or `v(X+1).0.0`). Never create that branch or bump the major or minor version on your own.
 - Packages reference each other with `ProjectReference`, so the published dependency gets the referenced project's version at pack time. When you bump a package that others depend on, check whether the dependents need a bump too.
 
 ## Publishing

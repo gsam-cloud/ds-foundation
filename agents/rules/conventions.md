@@ -5,7 +5,7 @@ These rules adjust the template in `AGENTS.md`. In this repository, the template
 ## Configuration
 
 - New registration extensions take only `Action<TOptions>`: `services.AddXxx(options => ...)`. The library never reads `IConfiguration` and never hardcodes configuration paths.
-- Existing public members that read `IConfiguration` (for example `ApiKeyValidator` and `SystemDateTimeProviderService`): add an `Action<TOptions>`-based alternative in a minor version, mark the old member `[Obsolete]` pointing to it, and remove it in the package's next major version. JWT and cryptography members are exempt (see `restricted-areas.md`).
+- Existing public members that read `IConfiguration` (for example `ApiKeyValidator` and `SystemDateTimeProviderService`): add an `Action<TOptions>`-based alternative in the current branch, mark the old member `[Obsolete]` pointing to it, and remove it in the package's next major version. JWT and cryptography members are exempt (see `restricted-areas.md`).
 - API key authentication stays a single key, provided by the host through options.
 
 ## Logging
