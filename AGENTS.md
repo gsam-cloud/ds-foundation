@@ -1,6 +1,6 @@
 # AGENTS.md
 Solution type: .NET class library (NuGet package)
-Version: 2.8
+Version: 2.30
 
 Agent instructions for this repository. Prefer the simplest design that correctly meets the requirement. Assume production software maintained by multiple developers for years.
 
@@ -8,26 +8,33 @@ When a one-off user request conflicts with these conventions, follow the user fo
 
 ## Project-specific context (`agents/`)
 
-This file is a shared template for this solution type and is replaced as a whole when a new version comes out. Project-specific rules live in the `agents/` folder at the repository root.
+This file is a shared template for this solution type and is replaced as a whole when a new version comes out. Project-specific instructions live in the `agents/` folder at the repository root:
 
-- At the start of every task, read every `.md` file in `agents/` and its subfolders, in alphabetical order by path, and treat them as part of these instructions.
-- If `agents/` doesn't exist or has no `.md` files, continue with this file alone.
-- When a file in `agents/` conflicts with this template, the file in `agents/` wins for this repository.
-- Add or change project rules in `agents/`, never in this `AGENTS.md`.
+- `agents/rules/*.md`: project rules. At the start of every task, read every `.md` file in `agents/rules/`, in alphabetical order, and treat them as part of these instructions.
+- `agents/skills/<name>/SKILL.md`: on-demand workflows. At the start of a task, read only the frontmatter (`name`, `description`) of each skill; read the full `SKILL.md` before running that workflow, and only when the task calls for it.
+- If `agents/` or either subfolder doesn't exist, continue without it.
+- When a rule in `agents/rules/` conflicts with this template, the rule wins for this repository.
+- Add or change project instructions in `agents/`, never in this `AGENTS.md`. Create or edit a rule or skill only when the user asks for it.
+- Keep `agents/` up to date. Before finishing a task, check whether the change made a rule or skill outdated, or introduced a decision worth keeping as a rule (a new convention, integration, or business rule). If so, tell the user what is outdated or missing and propose the exact change, but don't apply it until they approve.
+
+Format:
+
+- Rules: one topic per file, kebab-case file names (for example `purchase-orders.md`), plain Markdown with no tool-specific frontmatter.
+- Skills: one kebab-case folder per skill with a `SKILL.md` whose frontmatter has `name` and `description` (what it does and when to use it).
 
 ## Solution type: .NET class library (NuGet package)
 
 This repository is an internal .NET class library published as a NuGet package (for example the `DS.Foundation.*` packages) and consumed by our micro-applications, microservices, and modular monoliths. It has no UI, no database of its own, and is not deployed; Impeccable does not apply here.
 
-### Where the shared conventions assume an application
+### Library boundaries
 
-The conventions below are written for applications. In a library, apply them with these adjustments:
+A library runs inside someone else's host, so it leaves hosting decisions to the app:
 
-- Logging: depend on `Microsoft.Extensions.Logging.Abstractions` and log through `ILogger<T>`. Never reference Serilog or configure logging providers; the host app chooses them.
+- Logging: depend on `Microsoft.Extensions.Logging.Abstractions` and log through `ILogger<T>`. Never reference Serilog or configure logging providers.
 - Configuration: never read `IConfiguration` or environment variables directly. Expose an Options class and a registration extension (`services.AddXxx(options => ...)`) and let the host app bind it.
-- Authentication, Docker, Dokploy, and health endpoints belong to the host app, not to the library.
+- Authentication, caching, messaging, hosting, and deployment belong to the host app, not to the library.
 - Dates: take the current time from an injected `TimeProvider`. Never assume a user's time zone; receive it as a parameter or through an abstraction the host app implements.
-- Controllers, endpoints, or middleware only when integrating with ASP.NET Core is the library's purpose.
+- Reference ASP.NET Core (controllers, middleware, `Microsoft.AspNetCore.*` packages) only when integrating with ASP.NET Core is the library's purpose, and keep that integration in a separate package (for example `DS.Foundation.<Area>.AspNetCore`) so the core package stays host-agnostic.
 
 ### Public API
 
@@ -65,27 +72,32 @@ Consumers' agents read the package documentation before the source code, so it m
 - Unit-test every public behavior through the public API only.
 - Add a test that fails when the public API changes unexpectedly (the analyzers cover this when `PublicAPI.*.txt` files are maintained).
 
-## Conventions (.NET / ASP.NET Core)
+## Conventions (.NET)
 
 ### Defaults
 
-- Modern ASP.NET Core + C#.
-- Serilog for logging.
-- Authentication: JWTs are issued by DS.Security (`ds-security`), our in-house identity service. Validate them with issuer, audience, and signing key from configuration, and keep token validation in a single registration so the identity provider can change without touching business code.
-- Redis / Valkey for distributed cache and shared state; RabbitMQ for asynchronous messaging — only when the requirement needs them.
-- Docker multi-stage for deployable apps; deployments run on Dokploy. Configuration comes from environment variables and `appsettings` through `IConfiguration`.
+- Modern .NET + C#.
 - Hexagonal / Clean Architecture only when the module boundary complexity justifies the extra layers.
 - Use OpenSpec (spec-driven development) only when the user explicitly asks for it; otherwise implement directly.
 
 ### Must
 
 - Ship compiling, complete code with required usings. No pseudocode.
-- Controllers coordinate: their job is to orchestrate the operations other classes perform to fulfill the action. Keep business rules out of controllers/endpoints; push them to application/domain services.
-- Use native DI, async/await for I/O (pass `CancellationToken` through), Options pattern + `IConfiguration` for settings, structured logging with a correlation id.
+- Use native DI (`Microsoft.Extensions.DependencyInjection.Abstractions`), async I/O (see below), and the Options pattern for settings.
 - Validate inputs at the boundary; authorize with least privilege; never log or return secrets.
 - Parameterize all SQL; treat user input as untrusted (SQL injection / XSS / CSRF as applicable).
 - Put non-source agent outputs under `artifacts/<topic>/` (verify builds, dumps, logs, reports, one-off scripts). Never create root clutter folders like `_build_verify*` or `_output`. `artifacts/` is gitignored — do not commit unless asked.
   - Example: `dotnet build MyProject.csproj -o artifacts/build-verify/my-project`
+
+### Async and progressive migration
+
+- New code is async end to end for I/O (HTTP, database, files, network), passing `CancellationToken` through.
+- Migrate existing sync code when you touch it, bottom-up: I/O first, then the public API. During the transition, sync and async versions may coexist (`Get` / `GetAsync`).
+- Once the async version exists, mark the sync one `[Obsolete("Use GetAsync")]`; removing a public member is a breaking change, so follow the library versioning rules.
+- Never block on async code (`.Result`, `.Wait()`, `GetAwaiter().GetResult()`). If a sync method needs async work, migrate that method.
+- Don't fake async by wrapping sync code in `Task.Run`; keep it sync until a real async API exists.
+- CPU-only code (calculations, mapping) stays sync.
+- Expose async APIs for I/O; add sync duplicates only when consumers need them.
 
 ### Dates and time zones
 
@@ -95,8 +107,19 @@ Users work in time zones around the world. Store one standard and convert only f
 - Store calendar dates that have no time of day (invoice date, delivery date, expiration date) as `DateOnly` / `date`. Never convert them between time zones.
 - Get the current time from an injected `TimeProvider`, never `DateTime.Now`; this keeps code testable and avoids server-local time.
 - APIs exchange date-times as ISO 8601 in UTC (with the `Z` suffix) and calendar dates as `yyyy-MM-dd`.
-- Display date-times in the user's time zone and convert user input from that time zone to UTC before storing it. For now every user uses `America/Argentina/Buenos_Aires`: read it from configuration (`TimeZone:Default`), resolve it with `TimeZoneInfo.FindSystemTimeZoneById`, and get it through a single injectable service (for example `IUserTimeZoneProvider`). Never hardcode the id or call `FindSystemTimeZoneById` in scattered places, so per-user time zones can be added later by changing only that service.
 - Compute day-based filters and reports ("today's orders", "sales this month") with day boundaries in the user's time zone, not in UTC or the server's zone.
+
+### Test platform
+
+- Run tests on Microsoft.Testing.Platform (MTP), not VSTest. Enable it through the test framework (`<UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>` for xUnit v3, `<EnableMSTestRunner>true</EnableMSTestRunner>` for MSTest, `<EnableNUnitRunner>true</EnableNUnitRunner>` for NUnit) with `<OutputType>Exe</OutputType>`, and set `"test": { "runner": "Microsoft.Testing.Platform" }` in `global.json` so `dotnet test` uses it.
+- Keep the framework the repo already uses; for new test projects follow the repo's existing choice. Move existing VSTest projects to MTP when you touch them.
+- Coverage: `Microsoft.Testing.Extensions.CodeCoverage` (`--coverage --coverage-output-format cobertura`). Don't add `coverlet.collector` or `Microsoft.NET.Test.Sdk`-only setups; remove them when migrating a project.
+- Tests must run the same from Visual Studio Test Explorer, `dotnet test`, and CI.
+
+### Multitenancy
+
+
+- Stay tenant-agnostic: receive the tenant through a parameter or an abstraction supplied by the caller. Never read claims or resolve the tenant yourself.
 
 ### Internal libraries (DS.Foundation.*)
 
@@ -110,6 +133,8 @@ Before decompiling an internal package, check these sources in order:
 
 ### Must not
 
+- Create commits or push unless the user explicitly asks.
+- Create or modify files under `.cursor/` (rules, skills, `.mdc` files) unless the user explicitly asks; shared agent instructions live in `agents/`.
 - Incomplete TODOs/placeholders unless the user asks for a stub.
 - God classes, anemic “pass-through” services, duplicated logic, demo-quality shortcuts.
 - Add Repository, Unit of Work, MediatR, or FluentValidation unless they remove real pain in *this* change.
@@ -119,12 +144,12 @@ Before decompiling an internal package, check these sources in order:
 ### When relevant to the change
 
 - **Data/perf:** watch N+1 queries, missing indexes, unbounded loads; prefer batching/pooling/streaming/caching only with a measured reason.
-- **Integration:** prefer idempotent handlers, Outbox for reliable publish, retries + circuit breaker for flaky I/O, health checks for dependencies.
 - **Docs:** README / Mermaid / OpenAPI / ADR only when they help the next developer. If several designs fit, compare briefly, recommend one, justify.
+- **CHANGELOG.md:** update it only when the user explicitly asks to release a new version, following the `release-version` skill (`agents/skills/release-version/`). Never update it as part of a regular code change.
 
 ## Architecture review (when the ask is design / review / tradeoffs)
 
-Use this section when the user asks to design, review, or compare architecture (module boundaries, Controllers vs Minimal APIs, hexagonal/Clean Architecture, messaging, caching, or resilience) before or instead of writing feature code. For ordinary bugs and small features, stay on Conventions only.
+Use this section when the user asks to design, review, or compare architecture (package boundaries, public API shape, abstractions and extension points, dependencies) before or instead of writing feature code. For ordinary bugs and small features, stay on Conventions only.
 
 1. Restate the goal, actors, boundaries, and hard constraints (scale, team size, ops, existing stack).
 2. Score the current or proposed design on: maintainability, coupling, scalability, performance risk, security, and operational cost.
@@ -149,3 +174,16 @@ Use this section when the user asks to design, review, or compare architecture (
 - Do not add patterns or infrastructure “for completeness.”
 - Prefer evolving the existing style of the repo over a greenfield rewrite.
 - Keep the recommendation reversible where possible; name migration cost if it is not.
+
+## Deployment
+
+Each repository declares its deployment variant in `agents/rules/deployment.md` with a line such as `Deployment: dokploy-docker`. If it doesn't, use the default variant for this solution type, marked below. Deploy or publish only when the user asks; otherwise keep the project deployable.
+
+### Deployment variant: nuget-feed (default)
+
+Libraries published as NuGet packages to our private feed.
+
+- The package version comes from the release tag (`vX.Y.Z`), following the library versioning rules; never edit it by hand for a release.
+- Publish the package together with its symbol package, with SourceLink enabled.
+- The feed URL and API key come from configuration or CI secrets, never from the repository.
+- Never publish without an explicit request.
