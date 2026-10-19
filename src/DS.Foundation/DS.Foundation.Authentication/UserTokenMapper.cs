@@ -35,18 +35,23 @@ namespace DS.Foundation.Authentication
                 return null;
             }
 
-            var nameIdentifier = token.GetClaim(ClaimTypes.NameIdentifier)?.Value ?? "0";
+            var nameIdentifier = GetClaimValue(token, ClaimTypes.NameIdentifier) ?? "0";
             var userToken = new UserToken
             {
                 UserId = Convert.ToInt64(nameIdentifier),
                 UserCode = nameIdentifier,
-                Username = token.GetClaim(ClaimTypes.Name)?.Value ?? "",
-                TenantCode = token.GetClaim(ClaimTypes.GroupSid)?.Value ?? "",
+                Username = GetClaimValue(token, ClaimTypes.Name) ?? "",
+                TenantCode = GetClaimValue(token, ClaimTypes.GroupSid) ?? "",
             };
 
             userToken.SetRoles(token.Claims.Where(claim => claim.Type == ClaimTypes.Role).Select(claim => claim.Value));
             userToken.SetApplicationRoles(token.Claims.Where(claim => claim.Type == ApplicationRolesClaimType).Select(claim => claim.Value));
             return userToken;
+        }
+
+        private static string GetClaimValue(JsonWebToken token, string claimType)
+        {
+            return token.TryGetClaim(claimType, out var claim) ? claim.Value : null;
         }
     }
 }

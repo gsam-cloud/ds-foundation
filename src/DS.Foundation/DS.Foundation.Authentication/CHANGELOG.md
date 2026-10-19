@@ -17,6 +17,10 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 - Al leer roles generales (`TryValidateAndCreateUserToken`, `UserTokenMapper` y `UserHelper.Roles`) se aceptan los dos formatos: un claim por rol o valores separados por `|`. Los roles se recortan y no se repiten (sin distinguir mayúsculas). Un rol no puede contener `|`.
 - Compatibilidad de versiones anteriores con tokens nuevos: `FromClaimsPrincipal`, `TryValidateAndCreateUserToken` y `UserHelper` ya leían varios claims de rol, pero `UserTokenMapper.FromJsonWebToken` solo lee el primero. Conviene actualizar los consumidores que usan `FromJsonWebToken` antes de que DS.Security emita el formato nuevo.
 
+### Corregido
+
+- `UserTokenMapper.FromJsonWebToken` ya no lanza `ArgumentException` cuando al token le falta `NameIdentifier`, `Name` o `GroupSid`: usa los mismos valores por defecto que `FromClaimsPrincipal` (`0` y texto vacío).
+
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.Authentication.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
