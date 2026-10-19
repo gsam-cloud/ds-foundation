@@ -16,6 +16,7 @@
     <Content Include="appsettings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="Foundation\Resources\sample-resource.xml" />
   </ItemGroup>
 
   <ItemGroup>
