@@ -17,11 +17,11 @@ Corregir antes que el resto de las fases. Salvo que se indique, ninguna correcci
 - **Fin de soporte de .NET 8 (10/11/2026).** Planificar el paso a .NET 10 de `DS.Foundation.Authentication.AspNetCore`, `DS.Foundation.WebApp`, el proyecto de tests y las dependencias `Microsoft.Extensions.*` 8.0.x. Cambiar el target framework rompe compatibilidad para consumidores en .NET 8: decidir si se multi-apunta durante la transición.
 - **`Hash` no es thread-safe** (`Effortless/Hash.cs`): comparte una instancia de MD5/SHA1/SHA256/SHA384/SHA512 entre todos los hilos. `DsCryptographyService.CreateHash` usa la de SHA1, así que con requests concurrentes puede devolver hashes incorrectos o lanzar excepciones. Crear y descartar el algoritmo en cada llamada.
 - **Path traversal al escribir archivos:** `DataFileHttpUploader.SaveToTemp` (DS.Foundation) y `HttpDataFileUploader.SaveToTemp` (WebApi) combinan la carpeta con `file.FileName` sin validarlo, y `FileSystemWebApiLogger` hace lo mismo con `TenantCode` y el endpoint. Usar `Path.GetFileName` y verificar que la ruta final quede dentro de la carpeta.
-- **`BufferProductorConsumidor`:** `Poner` incrementa la posición antes de escribir el elemento y la verificación de "lleno" no es atómica, así que un consumidor puede leer un hueco vacío y dos productores pueden pisarse. Los contadores tampoco se reinician y desbordan después de 2³¹ inserciones. Usar un `lock`. El archivo se comparte con `DS.Foundation.NetFramework`: la corrección tiene que compilar en C# 7.3.
 - **Licenciamiento: una clave mal escrita hace caer la aplicación.** El bucle `for (i <= 36)` de `EncriptadorAlfanumerico.cs:92` se sale de la tabla. También lanzan excepción las minúsculas, una cantidad de grupos distinta de 3, una aplicación no registrada (`KeyNotFoundException`) y un número de días fuera de rango. Normalizar la entrada y marcar la clave como `Invalida` en lugar de lanzar excepciones.
 - **Licenciamiento: `CPUScanner` ejecuta código máquina** x86/x64 en memoria ejecutable sin verificar `VirtualAlloc`. En ARM64, o si un antivirus bloquea esa memoria, el proceso termina sin poder capturar el error. Verificar sistema operativo, arquitectura y puntero nulo, o reemplazar CPUID por un identificador estable.
-- **WebApi: los tokens OAuth2 no vencen nunca.** El primer token queda cacheado en el contexto: no se usan `expires_in` ni el refresh token, y un login fallido cachea un token vacío. Guardar el vencimiento y volver a autorizar al vencer o al recibir 401.
-- **WebApi: `WebApiOAuth2Authorizer` guarda usuario y contraseña en un campo compartido**, así que dos llamadas concurrentes a `Authorize` pueden mezclar credenciales. Usar variables locales.
+- **WebApi: un 401 no renueva el token.** Desde 8.5.0 el token se renueva al vencer (`ExpiresAt`), pero si el servidor lo revoca antes, los requests siguen fallando con 401 hasta que vence. Renovar y reintentar una vez al recibir 401 (hay que poder reconstruir el contenido del request). El refresh token se devuelve, pero la renovación vuelve a usar usuario y contraseña.
+
+Corregido en DS.Foundation 8.4.1, DS.Foundation.Data 8.5.0 y DS.Foundation.WebApi 8.5.0 (ver cada `CHANGELOG.md`): `BufferProductorConsumidor`, `RunCmd` (salida de errores y `ExitCode`), `DateTimeRange.GetDateTimeRange`, `Bytes` (`FileMode` y modo global en `DsCryptographyService`), cadenas de conexión y `TrustServerCertificate`, `Reset()` de PostgreSQL y SQL Server, `GetHashCode` de las entidades, vencimiento de tokens OAuth2, credenciales compartidas en `WebApiOAuth2Authorizer`, claves de `MemoryWebApiLogger` y `BagContainer`, `Clone()`, `SlackNotifier` y la recursión entre `SendAsync` y `Authorize`.
 
 ## Fase 1: documentación empaquetada (completa, pendiente de publicar)
 
@@ -80,9 +80,8 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 
 - `WebApiClient`: dejar de ocultar errores de transporte y validar la respuesta antes de deserializar.
 - `MySqlDbManager.ListDatabases`: escribe los nombres en consola y devuelve siempre una lista vacía.
-- `AbstractDbManager`: parsea la connection string con `Split`, lo que falla con valores que contienen `=` o `;`. Usar `DbConnectionStringBuilder`.
-- DbManagers: `Reset` interpola el nombre de la base en `DROP DATABASE`/`CREATE DATABASE`. Separar las operaciones administrativas de las de uso normal.
-- Reemplazar `.GetAwaiter().GetResult()` y `Thread.Sleep` por código asíncrono donde haya I/O.
+- DbManagers: `MySqlDbManager.Reset` interpola el nombre de la base sin comillas (PostgreSQL y SQL Server lo entrecomillan desde Data 8.5.0), y ningún `Reset` puede borrar una base con otras sesiones abiertas. Separar las operaciones administrativas de las de uso normal.
+- Reemplazar `.GetAwaiter().GetResult()` por código asíncrono donde haya I/O. `SlackNotifier.SendMessage` sigue siendo sincrónico porque lo exige `ISystemNotifier`: agregar `SendMessageAsync` a la interfaz en la próxima versión mayor.
 - Redactar datos sensibles (headers `Authorization`, cuerpos con credenciales) en los logs de `DS.Foundation.WebApi`.
 - `AddMapsterTypeAdapters` no hace nada (el código está comentado). Marcarlo `[Obsolete]`.
 - `AddNHibernate` solo carga los mapeos de su propio ensamblado y escribe el SQL en consola con PostgreSQL. Agregar una sobrecarga que reciba los ensamblados de mapeo.
@@ -92,17 +91,8 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 
 Agregado en la revisión del 2026-10-19:
 
-- `RunCmd`: redirige la salida de errores sin leerla (se cuelga cuando ese buffer se llena), lee `ExitCode` sin `WaitForExit()`, une los argumentos sin comillas y no tiene timeout.
-- `Reset()` de PostgreSQL y SQL Server se conecta a la misma base que intenta borrar, y esos motores no lo permiten. Conectarse a `postgres` o `master`.
-- `NHibernateEntity.GetHashCode` cambia cuando la entidad recibe `Id` (el cacheo está comentado), así que las entidades se pierden dentro de `HashSet`/`ISet`. Con `Id` nulo lanza `NullReferenceException`, igual que `AgnosticEntity`.
-- `DateTimeRange.GetDateTimeRange` calcula los días con `(fin - inicio).Days`: de las 23:00 a la 01:00 del día siguiente devuelve un solo día.
-- `Bytes`: el cifrado a archivo abre la salida con `FileMode.OpenOrCreate`, que no trunca, y las sobrecargas con stream cierran el stream de quien llama. El padding y el modo de cifrado son estáticos y globales: `SetPaddingAndCipherModes` afecta a todo el proceso, incluido `DsCryptographyService`. Agregar sobrecargas que los reciban por parámetro y marcar el setter `[Obsolete]`.
-- `DatabaseAccessPointFactory` concatena los valores en la cadena de conexión: una contraseña con `;` o `=` la rompe. Usar el `DbConnectionStringBuilder` de cada motor. Además fija `TrustServerCertificate=True` para SQL Server: agregar una opción para controlarlo.
-- WebApi:
-  - `MemoryWebApiLogger` y `BagContainer` usan claves basadas en ticks que chocan, y el fallo convierte una request exitosa en excepción.
-  - `Clone()` comparte un `Dictionary` que no es thread-safe.
-  - `SlackNotifier` crea un `HttpClient` por intento sin descartarlo, y con el timeout por defecto (360 s) y 3 intentos puede bloquear un hilo cerca de 18 minutos.
-  - Si el authorizer comparte contexto con `BagContainer["Authentication"]`, `SendAsync` y `Authorize` se llaman entre sí hasta un stack overflow.
+- `RunCmd`: une los argumentos sin comillas y no tiene timeout.
+- `Bytes`: las sobrecargas con stream cierran el stream de quien llama, y `SetPaddingAndCipherModes` sigue cambiando el modo de todo el proceso para quien use `Bytes` directamente (`DsCryptographyService` ya no se ve afectado). Agregar sobrecargas públicas que reciban padding y modo por parámetro y marcar el setter `[Obsolete]`.
 - `DataFileHttpUploader` (DS.Foundation):
   - Captura todas las excepciones, las escribe en consola, devuelve `""` y no verifica el código HTTP.
   - `UploadMultipartRaw` decodifica los bytes del archivo como texto, lo que corrompe los binarios.
@@ -112,7 +102,7 @@ Agregado en la revisión del 2026-10-19:
 - `AddFoundationServices`/`AddApplicationServices` registran clases abstractas y genéricas abiertas, y duplican registros si reciben dos veces el mismo ensamblado.
 - `FolderResourceReader.GetStream` abre los archivos con acceso de escritura: falla con archivos de solo lectura y los bloquea.
 - Licenciamiento: el ID de máquina depende en la práctica de la MAC del primer adaptador activo (`CPU0` es solo el fabricante) y cambia con VPN o Wi-Fi. Elegir el adaptador de forma determinista o usar otra fuente estable. Cambiar la fuente cambia los IDs existentes.
-- Tests unitarios para Data (cadenas de conexión, igualdad de entidades), Licensing (generar y validar claves, entradas inválidas, vencimiento) y NHibernate, que hoy no tienen ninguno.
+- Tests unitarios para Data (los `*DbManager` contra una base real), Licensing (generar y validar claves, entradas inválidas, vencimiento) y NHibernate, que hoy no tienen ninguno.
 
 ## Fase 7: seguridad
 
