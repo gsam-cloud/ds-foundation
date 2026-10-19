@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
@@ -29,9 +30,16 @@ namespace DS.Foundation.Authentication.Services
             {
                 new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
                 new Claim(ClaimTypes.Name, token.Username),
-                new Claim(ClaimTypes.Role, token.GetRolesAsString()),
                 new Claim(ClaimTypes.GroupSid, token.TenantCode),
             };
+
+            if (token.Roles != null)
+            {
+                foreach (var role in token.Roles.Where(role => !string.IsNullOrWhiteSpace(role)))
+                {
+                    claims.Add(new Claim(ClaimTypes.Role, role));
+                }
+            }
 
             if (token.ApplicationRoles != null)
             {

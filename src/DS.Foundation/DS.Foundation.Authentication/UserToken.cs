@@ -88,21 +88,24 @@ namespace DS.Foundation.Authentication
                 .ToList();
         }
 
-        internal void SetRoles(ClaimsPrincipal principal)
+        /// <summary>
+        /// Replaces <see cref="Roles"/> with the values of the <see cref="ClaimTypes.Role"/> claims, one role per claim.
+        /// Values containing '|' (format used before 8.4.0) are split. Roles are trimmed and deduplicated (case-insensitive).
+        /// </summary>
+        internal void SetRoles(IEnumerable<string> roleClaimValues)
         {
-            var roleClaims = principal.FindAll(ClaimTypes.Role).Select(claim => claim.Value).ToList();
-            if (roleClaims.Count == 0)
-            {
-                return;
-            }
+            this.Roles = ParseRoleClaimValues(roleClaimValues);
+        }
 
-            if (roleClaims.Count == 1 && roleClaims[0].Contains("|"))
-            {
-                this.SetRolesAsString(roleClaims[0]);
-                return;
-            }
-
-            this.Roles = roleClaims;
+        internal static List<string> ParseRoleClaimValues(IEnumerable<string> roleClaimValues)
+        {
+            return roleClaimValues
+                .Where(value => value != null)
+                .SelectMany(value => value.Split('|'))
+                .Select(role => role.Trim())
+                .Where(role => role.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
         }
 
     }

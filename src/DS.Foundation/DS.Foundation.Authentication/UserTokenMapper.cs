@@ -22,7 +22,7 @@ namespace DS.Foundation.Authentication
             userToken.UserCode = nameIdentifier;
             userToken.Username = principal.FindFirst(ClaimTypes.Name)?.Value ?? "";
             userToken.TenantCode = principal.FindFirst(ClaimTypes.GroupSid)?.Value ?? "";
-            userToken.SetRoles(principal);
+            userToken.SetRoles(principal.FindAll(ClaimTypes.Role).Select(claim => claim.Value));
             userToken.SetApplicationRoles(principal.FindAll(ApplicationRolesClaimType).Select(claim => claim.Value));
 
             return userToken;
@@ -44,7 +44,7 @@ namespace DS.Foundation.Authentication
                 TenantCode = token.GetClaim(ClaimTypes.GroupSid)?.Value ?? "",
             };
 
-            userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role)?.Value ?? "");
+            userToken.SetRoles(token.Claims.Where(claim => claim.Type == ClaimTypes.Role).Select(claim => claim.Value));
             userToken.SetApplicationRoles(token.Claims.Where(claim => claim.Type == ApplicationRolesClaimType).Select(claim => claim.Value));
             return userToken;
         }

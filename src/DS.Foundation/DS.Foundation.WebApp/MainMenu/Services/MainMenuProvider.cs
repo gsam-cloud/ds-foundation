@@ -68,13 +68,12 @@ namespace DS.Foundation.WebApp.MainMenu.Services
 
         private IReadOnlyList<string> GetUserRoles(ClaimsPrincipal user)
         {
-            var roles = user.Claims
-                .Where(c => c.Type == ClaimTypes.Role)
-                .SelectMany(c => c.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            var userHelper = new UserHelper(user);
+            IEnumerable<string> roles = userHelper.Roles;
 
             if (!string.IsNullOrWhiteSpace(_options.ApplicationCode))
             {
-                roles = roles.Concat(new UserHelper(user).GetApplicationRoles(_options.ApplicationCode));
+                roles = roles.Concat(userHelper.GetApplicationRoles(_options.ApplicationCode));
             }
 
             return roles

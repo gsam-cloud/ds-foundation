@@ -59,7 +59,7 @@ Cada ítem se define en código:
 
 ### Roles que se usan para filtrar
 
-1. Roles generales: cada claim `ClaimTypes.Role`, separando por `|` los que traen varios roles en un solo claim (formato del JWT de `DS.Foundation.Authentication`).
+1. Roles generales: `UserHelper.Roles`, es decir un rol por claim `ClaimTypes.Role`. También acepta el formato anterior a `DS.Foundation.Authentication` 8.4.0, con varios roles separados por `|` en un solo claim.
 2. Roles de aplicación: si `ApplicationCode` tiene valor, los roles de la entrada de `ApplicationRoles` con ese código (`UserHelper.GetApplicationRoles`).
 
 `AllowedRoles` se compara contra la unión de ambos.

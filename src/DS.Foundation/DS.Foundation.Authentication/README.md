@@ -95,7 +95,7 @@ string jwt = jsonWebTokenService.CreateJwtFromToken(userToken);
 El token incluye estos claims:
 
 - `ClaimTypes.NameIdentifier` (`UserId`), `ClaimTypes.Name` (`Username`) y `ClaimTypes.GroupSid` (`TenantCode`).
-- Un único `ClaimTypes.Role` con los roles generales (`Roles`) separados por `|`.
+- Un `ClaimTypes.Role` por cada rol general (`Roles`). En el JWT, un rol queda como texto y varios como arreglo, por ejemplo `["admin","ventas"]`. Así funcionan `User.IsInRole("admin")` y `[Authorize(Roles = "admin")]`.
 - `ApplicationRoles`, solo si hay roles de aplicación. Lleva un objeto JSON por aplicación, por ejemplo `{"A":"CRM","R":["ventas"]}`. Con una aplicación el valor es ese objeto; con varias, un arreglo de objetos. Estos roles no se agregan a `ClaimTypes.Role`.
 
 Las fechas `iat` y `exp` se calculan en UTC.
@@ -112,6 +112,7 @@ if (jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken token))
 `TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido, firmado con otra clave o con un claim `ApplicationRoles` que no es JSON válido. Al reconstruir el token:
 
 - `UserCode` toma el valor de `UserId` como texto.
+- `Roles` acepta un claim por rol o el formato anterior a 8.4.0, un único claim con los roles separados por `|`. Los roles se recortan y no se repiten (sin distinguir mayúsculas), así que un rol no puede contener `|`.
 - Las entradas de `ApplicationRoles` con el mismo `ApplicationCode` (sin distinguir mayúsculas) se unen en una sola, sin roles repetidos.
 
 ### Roles por aplicación

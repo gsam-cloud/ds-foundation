@@ -11,7 +11,7 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 
 ### Corregido
 
-- Los roles generales que llegan en un solo claim separados por `|` (formato del JWT de `DS.Foundation.Authentication`) se separan antes de comparar con `AllowedRoles`.
+- Los roles generales se leen con `UserHelper.Roles`: acepta un claim por rol (formato de `DS.Foundation.Authentication` 8.4.0) y también los roles separados por `|` en un solo claim (formato anterior), que antes no coincidían con `AllowedRoles`.
 - `AddWebAppMainMenu` registra `IHttpContextAccessor`; ya no hace falta llamar a `AddHttpContextAccessor()`.
 
 ### Cambiado

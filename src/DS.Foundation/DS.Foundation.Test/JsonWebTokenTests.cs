@@ -46,9 +46,60 @@ namespace DS.Foundation.Test
             Assert.Equal("ADMIN", token.ApplicationRoles[1].Roles[0]);
 
             var mapped = Authentication.UserTokenMapper.FromJsonWebToken(new JsonWebToken(jwt));
-            Assert.Equal("A", mapped.Roles[0]);
+            Assert.Equal(new[] { "A", "B", "C" }, mapped.Roles);
             Assert.Equal(2, mapped.ApplicationRoles.Count);
             Assert.Equal("ERP", mapped.ApplicationRoles[1].ApplicationCode);
+        }
+
+        [Fact]
+        public void JsonWebTokenTest_EmitsOneRoleClaimPerRole()
+        {
+            var service = _serviceContainer.GetService<JsonWebTokenService>();
+            var jwt = service.CreateJwtFromToken(new Authentication.UserToken()
+            {
+                Username = "UserCode",
+                Roles = new List<string>() { "A", "B" }
+            });
+
+            var roleClaims = new JsonWebToken(jwt).Claims.Where(claim => claim.Type == ClaimTypes.Role).Select(claim => claim.Value);
+            Assert.Equal(new[] { "A", "B" }, roleClaims);
+
+            var principal = new ClaimsPrincipal(new ClaimsIdentity(new JsonWebToken(jwt).Claims, "Test"));
+            Assert.True(principal.IsInRole("B"));
+        }
+
+        [Fact]
+        public void JsonWebTokenTest_ReadsRolesSeparatedByPipe()
+        {
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", false)
+                .Build();
+            var jwtOptions = configuration.GetSection(JwtAuthenticationOptions.SectionName).Get<JwtAuthenticationOptions>();
+
+            var legacyJwt = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new Claim[]
+                {
+                    new Claim(ClaimTypes.NameIdentifier, "1"),
+                    new Claim(ClaimTypes.Name, "UserCode"),
+                    new Claim(ClaimTypes.Role, "A|B"),
+                    new Claim(ClaimTypes.GroupSid, "TenantCode"),
+                }),
+                Issuer = jwtOptions.Issuer,
+                Audience = jwtOptions.Audience,
+                Expires = DateTime.UtcNow.AddMinutes(5),
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+                    SecurityAlgorithms.HmacSha256),
+            });
+
+            var service = _serviceContainer.GetService<JsonWebTokenService>();
+            var validated = service.TryValidateAndCreateUserToken(legacyJwt, out var token);
+
+            Assert.True(validated);
+            Assert.Equal(new[] { "A", "B" }, token.Roles);
+            Assert.Equal(new[] { "A", "B" }, Authentication.UserTokenMapper.FromJsonWebToken(new JsonWebToken(legacyJwt)).Roles);
         }
 
         [Fact]

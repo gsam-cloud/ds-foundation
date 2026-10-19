@@ -17,7 +17,11 @@ namespace DS.Foundation.Authentication
         public int UserId => int.Parse(GetClaimValue(ClaimTypes.NameIdentifier) ?? "0");
         public string Username => GetClaimValue(ClaimTypes.Name) ?? "";
         public string Nickname => GetClaimValue("Nickname") ?? "";
-        public List<string> Roles => principal.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
+        /// <summary>
+        /// Gets the general roles, one per <see cref="ClaimTypes.Role"/> claim. Values containing '|'
+        /// (format used before 8.4.0) are split. Roles are trimmed and deduplicated (case-insensitive).
+        /// </summary>
+        public List<string> Roles => UserToken.ParseRoleClaimValues(principal.FindAll(ClaimTypes.Role).Select(r => r.Value));
         /// <summary>
         /// Gets the roles grouped by application, read from the ApplicationRoles claims. Empty when the claim is missing.
         /// </summary>

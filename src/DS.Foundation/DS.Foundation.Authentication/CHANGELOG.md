@@ -11,6 +11,12 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 - `JsonWebTokenService` y `UserTokenMapper` leen y escriben el claim nuevo. Al leerlo, las entradas con el mismo `ApplicationCode` (sin distinguir mayúsculas) se unen y sus roles no se repiten.
 - Compatibilidad: las aplicaciones con versiones anteriores ignoran el claim nuevo, y los tokens emitidos por versiones anteriores producen `ApplicationRoles` vacío.
 
+### Cambiado
+
+- `JsonWebTokenService.CreateJwtFromToken` emite un claim `ClaimTypes.Role` por cada rol general, en lugar de un único claim con los roles separados por `|`. En el JWT, un rol queda como texto y varios como arreglo, y `ClaimsPrincipal.IsInRole` y `[Authorize(Roles = ...)]` funcionan sin procesar nada a mano. Los roles vacíos no se emiten.
+- Al leer roles generales (`TryValidateAndCreateUserToken`, `UserTokenMapper` y `UserHelper.Roles`) se aceptan los dos formatos: un claim por rol o valores separados por `|`. Los roles se recortan y no se repiten (sin distinguir mayúsculas). Un rol no puede contener `|`.
+- Compatibilidad de versiones anteriores con tokens nuevos: `FromClaimsPrincipal`, `TryValidateAndCreateUserToken` y `UserHelper` ya leían varios claims de rol, pero `UserTokenMapper.FromJsonWebToken` solo lee el primero. Conviene actualizar los consumidores que usan `FromJsonWebToken` antes de que DS.Security emita el formato nuevo.
+
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.Authentication.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
