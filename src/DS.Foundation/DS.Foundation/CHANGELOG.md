@@ -7,14 +7,21 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 ### Agregado
 
 - `Cryptography.Encrypt256(text, key, iv)` y `Cryptography.Decrypt256(text, key, iv)`: TripleDES (bloques de 64 bits, CBC, PKCS7) con una clave de 16 o 24 bytes y un IV de 8 bytes que aporta quien llama. El nombre conserva "256" por compatibilidad.
-- `CryptographyOptions.SectionName` (`"System:Cryptography"`).
+- `CryptographyOptions.SectionName` (`"System:Cryptography"`): sección sugerida para enlazar `CryptographyOptions`.
+- Dependencia de `Microsoft.Extensions.Options` 8.0.2. `AddFoundationServices` llama a `AddOptions()`.
 
 ### Seguridad
 
-- **Cambio incompatible:** `DsCryptographyService` ya no cifra con la clave y el IV por defecto de `CryptographyOptions`, que son públicos porque están compilados en el paquete. Lee `Key` (32 bytes) e `InitializationVector` (16 bytes), en hexadecimal, de la sección `System:Cryptography` de `IConfiguration`. Si falta alguno, está vacío, no es hexadecimal o no tiene el largo correcto, el constructor lanza `InvalidOperationException` indicando la clave, y con `configuration` nulo lanza `ArgumentNullException`. Las aplicaciones que resuelven el servicio deben configurar la sección antes de actualizar.
-- Para seguir descifrando datos cifrados con versiones anteriores, configurar temporalmente la sección con los valores de `new CryptographyOptions()`, y después descifrar esos datos y volver a cifrarlos con una clave propia. Las aplicaciones que ya tenían la sección con otros valores (antes se ignoraba) pasan a cifrar con ellos.
+- **Cambio incompatible:** `DsCryptographyService` ya no cifra con una clave y un IV por defecto, que eran públicos porque estaban compilados en el paquete.
+  - El constructor pasa de `DsCryptographyService(IConfiguration)` a `DsCryptographyService(IOptions<CryptographyOptions>)`.
+  - `CryptographyOptions.Key` e `InitializationVector` ya no tienen valor por defecto (son `null`).
+  - La aplicación debe cargar `Key` (32 bytes) e `InitializationVector` (16 bytes), en hexadecimal, por ejemplo con `services.Configure<CryptographyOptions>(configuration.GetSection(CryptographyOptions.SectionName))`.
+  - Si falta alguno, está vacío, no es hexadecimal o no tiene el largo correcto, el constructor lanza `InvalidOperationException` indicando la propiedad. Si las opciones son nulas, lanza `ArgumentNullException`.
+  - Las aplicaciones que resuelven el servicio deben cargar `CryptographyOptions` antes de actualizar.
+- Para seguir descifrando datos cifrados con versiones anteriores, cargar temporalmente la clave y el IV que traía `CryptographyOptions` en la versión 8.3.2, y después descifrar esos datos y volver a cifrarlos con una clave propia.
 
 ### Cambiado
+
 - `DateTimeRange.GetThisWeekDateTimeRange()` devuelve la semana de lunes 00:00:00 a domingo 23:59:59, como decía su documentación. Antes empezaba el domingo.
 - `BufferProductorConsumidor.Sacar()` devuelve un lote de exactamente `k` elementos (el valor del constructor) cuando hay al menos `k`, y un arreglo vacío si hay menos. Antes devolvía todos los elementos y solo cuando había más de `k`.
 

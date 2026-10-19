@@ -163,16 +163,12 @@ namespace DS.Foundation.Test.FoundationTests
             var service = new ServiceOptions();
             var webApi = new WebApiOptions();
             var identity = new DsIdentityOptions { SignInUrl = "/signin", CookieName = "c", CookieDomainDepth = 2 };
-            var cryptography = new CryptographyOptions();
-
             Assert.Equal("", setting.Key + setting.Value);
             Assert.Equal("", service.Code + service.Name + service.BaseUrl);
             Assert.Equal("", webApi.BaseUrl + webApi.AuthType + webApi.AuthKey + webApi.AuthValue + webApi.AuthUsername + webApi.AuthPassword);
             Assert.Equal("/signin", identity.SignInUrl);
             Assert.Equal("c", identity.CookieName);
             Assert.Equal(2, identity.CookieDomainDepth);
-            Assert.Equal(64, cryptography.Key.Length);
-            Assert.Equal(32, cryptography.InitializationVector.Length);
         }
 
         [Fact]

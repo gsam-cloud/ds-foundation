@@ -7,7 +7,7 @@ Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y t
 ## Acciones manuales pendientes (fuera del alcance de los agentes)
 
 - **Rotar las credenciales de los tests** (`DS.Foundation.Test/WebApiClientTests.cs`, `DS.Foundation.Test/appsettings.json`). El historial de git no se reescribe.
-- **Cifrado:** desde DS.Foundation 8.4.0, `DsCryptographyService` exige la clave e IV en `System:Cryptography` y falla si faltan. Antes de actualizar cada aplicación que lo usa, configurar valores propios. Los datos cifrados con los valores por defecto de `CryptographyOptions` (públicos, compilados en un paquete de nuget.org) se descifran configurando temporalmente esos valores y se vuelven a cifrar con la clave propia.
+- **Cifrado:** desde DS.Foundation 8.4.0, `DsCryptographyService` recibe `IOptions<CryptographyOptions>`, que ya no tiene clave ni IV por defecto, y falla si la aplicación no los carga. Antes de actualizar cada aplicación que lo usa, cargar valores propios con `services.Configure<CryptographyOptions>(...)`. Los datos cifrados con la clave por defecto de la versión 8.3.2 (pública, compilada en un paquete de nuget.org) se descifran cargando temporalmente esa clave y se vuelven a cifrar con la propia.
 - **JWT:** cualquier cambio se planifica aparte y solo por indicación explícita.
 
 ## Fase 1: documentación empaquetada (completa, pendiente de publicar)

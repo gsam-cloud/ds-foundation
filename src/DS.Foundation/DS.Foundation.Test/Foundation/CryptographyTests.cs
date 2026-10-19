@@ -2,7 +2,11 @@ using DS.Foundation.Configuration.Options;
 using DS.Foundation.Security.Cryptography;
 using DS.Foundation.Security.Cryptography.Effortless;
 using DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption;
+using DS.Foundation.Services;
+using DS.Foundation.Services.Extensions;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -190,22 +194,13 @@ namespace DS.Foundation.Test.FoundationTests
         }
 #pragma warning restore CS0618
 
-        private static IConfiguration CreateConfiguration(Dictionary<string, string> values) =>
-            new ConfigurationBuilder().AddInMemoryCollection(values).Build();
-
-        private static IConfiguration CreateCryptographyConfiguration(string key, string iv)
-        {
-            var values = new Dictionary<string, string>();
-            if (key != null) values[CryptographyOptions.SectionName + ":Key"] = key;
-            if (iv != null) values[CryptographyOptions.SectionName + ":InitializationVector"] = iv;
-            return CreateConfiguration(values);
-        }
+        private static DsCryptographyService CreateService(string key, string iv) =>
+            new DsCryptographyService(Options.Create(new CryptographyOptions { Key = key, InitializationVector = iv }));
 
         [Fact]
         public void DsCryptographyService_HashesAndRoundTrips()
         {
-            var service = new DsCryptographyService(CreateCryptographyConfiguration(
-                Convert.ToHexString(Bytes.GenerateKey()), Convert.ToHexString(Bytes.GenerateIV())));
+            var service = CreateService(Convert.ToHexString(Bytes.GenerateKey()), Convert.ToHexString(Bytes.GenerateIV()));
 
             Assert.Equal(Convert.ToHexString(SHA1.HashData(Encoding.Unicode.GetBytes("abc"))), service.CreateHash("abc"));
             var cipher = service.Encrypt("Texto");
@@ -218,41 +213,63 @@ namespace DS.Foundation.Test.FoundationTests
         {
             var key = Bytes.GenerateKey();
             var iv = Bytes.GenerateIV();
-            var configured = new DsCryptographyService(CreateCryptographyConfiguration(
-                Convert.ToHexString(key).ToLowerInvariant(), " " + Convert.ToHexString(iv) + " "));
+            var configured = CreateService(Convert.ToHexString(key).ToLowerInvariant(), " " + Convert.ToHexString(iv) + " ");
 
             var cipher = configured.Encrypt("Texto");
 
-            Assert.Equal("System:Cryptography", CryptographyOptions.SectionName);
             Assert.Equal("Texto", Strings.Decrypt(cipher, key, iv));
             Assert.Equal("Texto", configured.Decrypt(cipher));
         }
 
         [Fact]
-        public void DsCryptographyService_DoesNotUseTheCryptographyOptionsDefaults()
+        public void CryptographyOptions_HasNoDefaultKeyOrIV()
         {
-            var defaults = new CryptographyOptions();
-            var service = new DsCryptographyService(CreateCryptographyConfiguration(
-                Convert.ToHexString(Bytes.GenerateKey()), Convert.ToHexString(Bytes.GenerateIV())));
-            var cipher = service.Encrypt("Texto");
+            var options = new CryptographyOptions();
 
-            string decryptedWithDefaults;
-            try
-            {
-                decryptedWithDefaults = Strings.Decrypt(cipher, Bytes.HexToByteArray(defaults.Key), Bytes.HexToByteArray(defaults.InitializationVector));
-            }
-            catch (CryptographicException)
-            {
-                decryptedWithDefaults = null;
-            }
-
-            Assert.NotEqual("Texto", decryptedWithDefaults);
+            Assert.Null(options.Key);
+            Assert.Null(options.InitializationVector);
+            Assert.Equal("System:Cryptography", CryptographyOptions.SectionName);
         }
 
         [Fact]
-        public void DsCryptographyService_RejectsNullConfiguration()
+        public void DsCryptographyService_RejectsNullOptions()
         {
             Assert.Throws<ArgumentNullException>(() => new DsCryptographyService(null));
+            Assert.Throws<ArgumentNullException>(() => new DsCryptographyService(Options.Create<CryptographyOptions>(null)));
+        }
+
+        [Fact]
+        public void DsCryptographyService_ResolvesFromDependencyInjectionWithBoundOptions()
+        {
+            var key = Bytes.GenerateKey();
+            var iv = Bytes.GenerateIV();
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string>
+            {
+                [CryptographyOptions.SectionName + ":Key"] = Convert.ToHexString(key),
+                [CryptographyOptions.SectionName + ":InitializationVector"] = Convert.ToHexString(iv),
+            }).Build();
+            var services = new ServiceCollection()
+                .AddFoundationServices(new IServiceRepository[] { new DS.Foundation.Services.ServiceRepository() });
+            services.Configure<CryptographyOptions>(configuration.GetSection(CryptographyOptions.SectionName));
+
+            using var provider = services.BuildServiceProvider();
+            using var scope = provider.CreateScope();
+            var service = scope.ServiceProvider.GetRequiredService<DsCryptographyService>();
+
+            Assert.Equal("Texto", Strings.Decrypt(service.Encrypt("Texto"), key, iv));
+        }
+
+        [Fact]
+        public void DsCryptographyService_FailsToResolveWhenTheOptionsAreNotLoaded()
+        {
+            var services = new ServiceCollection()
+                .AddFoundationServices(new IServiceRepository[] { new DS.Foundation.Services.ServiceRepository() });
+
+            using var provider = services.BuildServiceProvider();
+            using var scope = provider.CreateScope();
+
+            var exception = Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<DsCryptographyService>());
+            Assert.Contains("CryptographyOptions.Key", exception.Message);
         }
 
         public static TheoryData<string, string, string> InvalidCryptographyConfigurations
@@ -263,28 +280,26 @@ namespace DS.Foundation.Test.FoundationTests
                 var iv = new string('b', 32);
                 return new TheoryData<string, string, string>
                 {
-                    { null, null, "System:Cryptography:Key" },
-                    { null, iv, "System:Cryptography:Key" },
-                    { " ", iv, "System:Cryptography:Key" },
-                    { key, null, "System:Cryptography:InitializationVector" },
-                    { key, "", "System:Cryptography:InitializationVector" },
-                    { new string('z', 64), iv, "System:Cryptography:Key" },
-                    { "abc", iv, "System:Cryptography:Key" },
-                    { new string('a', 32), iv, "System:Cryptography:Key" },
-                    { key, new string('b', 64), "System:Cryptography:InitializationVector" },
+                    { null, null, "CryptographyOptions.Key" },
+                    { null, iv, "CryptographyOptions.Key" },
+                    { " ", iv, "CryptographyOptions.Key" },
+                    { key, null, "CryptographyOptions.InitializationVector" },
+                    { key, "", "CryptographyOptions.InitializationVector" },
+                    { new string('z', 64), iv, "CryptographyOptions.Key" },
+                    { "abc", iv, "CryptographyOptions.Key" },
+                    { new string('a', 32), iv, "CryptographyOptions.Key" },
+                    { key, new string('b', 64), "CryptographyOptions.InitializationVector" },
                 };
             }
         }
 
         [Theory]
         [MemberData(nameof(InvalidCryptographyConfigurations))]
-        public void DsCryptographyService_FailsWhenKeyOrIVIsMissingOrInvalid(string key, string iv, string expectedSetting)
+        public void DsCryptographyService_FailsWhenKeyOrIVIsMissingOrInvalid(string key, string iv, string expectedProperty)
         {
-            var configuration = CreateCryptographyConfiguration(key, iv);
+            var exception = Assert.Throws<InvalidOperationException>(() => CreateService(key, iv));
 
-            var exception = Assert.Throws<InvalidOperationException>(() => new DsCryptographyService(configuration));
-
-            Assert.Contains("'" + expectedSetting + "'", exception.Message);
+            Assert.StartsWith(expectedProperty + " ", exception.Message);
         }
     }
 }

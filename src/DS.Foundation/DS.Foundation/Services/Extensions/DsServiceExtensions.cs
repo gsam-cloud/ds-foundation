@@ -29,6 +29,8 @@ namespace DS.Foundation.Services.Extensions
             var types = assemblies.SelectMany(s => s.GetTypes())
                                         .Where(p => type.IsAssignableFrom(p) && p.IsClass);
 
+            services.AddOptions();
+
             foreach (var t in types)
             {
                 services.AddScoped(t);

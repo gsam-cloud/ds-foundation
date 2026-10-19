@@ -5,7 +5,7 @@ Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`System
 Úselo como dependencia común de las aplicaciones y de los demás paquetes `DS.Foundation.*`. Los paquetes de dominio (Data, WebApi, Authentication, etc.) lo referencian.
 
 - Target framework: `netstandard2.0`.
-- Dependencias: `Microsoft.Extensions.Configuration` y `Microsoft.Extensions.Logging.Abstractions`.
+- Dependencias: `Microsoft.Extensions.Configuration`, `Microsoft.Extensions.Logging.Abstractions` y `Microsoft.Extensions.Options`.
 
 ## Instalación
 
@@ -44,6 +44,9 @@ Las clases de opciones (`SystemOptions`, `ApplicationOptions`, etc.) no se regis
 
 ```csharp
 builder.Services.Configure<SystemOptions>(builder.Configuration.GetSection("System"));
+
+// Obligatorio si la aplicación resuelve DsCryptographyService (ver Configuración).
+builder.Services.Configure<CryptographyOptions>(builder.Configuration.GetSection(CryptographyOptions.SectionName));
 ```
 
 ## Configuración
@@ -96,27 +99,37 @@ Lee la clave `System:Date` de `IConfiguration` en el constructor.
 
 ### `DsCryptographyService`
 
-Cifra y descifra textos con AES (Rijndael, clave de 256 bits) y calcula hashes SHA1. Lee la clave y el IV de `IConfiguration` en el constructor y no tiene valores por defecto: si falta alguno o es inválido, el constructor lanza `InvalidOperationException` y el servicio no se puede resolver (ni siquiera para `CreateHash`).
+Cifra y descifra textos con AES (Rijndael, clave de 256 bits) y calcula hashes SHA1. Recibe `IOptions<CryptographyOptions>` y no lee `IConfiguration`.
 
-| Clave | Valor | Obligatoria |
+**La aplicación que usa DS.Foundation debe cargar `CryptographyOptions`.** No hay valores por defecto: si falta `Key` o `InitializationVector`, o alguno es inválido, el constructor lanza `InvalidOperationException` (el mensaje indica la propiedad) y el servicio no se puede resolver, ni siquiera para `CreateHash`.
+
+| Propiedad | Valor | Obligatoria |
 |---|---|---|
-| `System:Cryptography:Key` | 32 bytes en hexadecimal (64 caracteres) | Sí |
-| `System:Cryptography:InitializationVector` | 16 bytes en hexadecimal (32 caracteres) | Sí |
+| `CryptographyOptions.Key` | 32 bytes en hexadecimal (64 caracteres) | Sí |
+| `CryptographyOptions.InitializationVector` | 16 bytes en hexadecimal (32 caracteres) | Sí |
 
-Cargue los valores desde variables de entorno (`System__Cryptography__Key`) o un almacén de secretos, nunca desde un `appsettings.json` versionado. Para generarlos: `Convert.ToHexString(Bytes.GenerateKey())` y `Convert.ToHexString(Bytes.GenerateIV())` (`DS.Foundation.Security.Cryptography.Effortless`). Si cambia la clave, lo que se cifró con la anterior ya no se puede descifrar con el servicio.
+Desde una sección de configuración (`CryptographyOptions.SectionName` es `"System:Cryptography"`; puede usar otra):
 
-Migración desde versiones anteriores a 8.4.0, que cifraban con los valores por defecto de `CryptographyOptions`: para seguir descifrando esos datos, configure temporalmente `Key` e `InitializationVector` con los valores de `new CryptographyOptions()`. Esos valores son públicos, así que descifre los datos existentes y vuelva a cifrarlos con una clave propia.
+```csharp
+using DS.Foundation.Configuration.Options;
 
-```json
-{
-  "System": {
-    "Cryptography": {
-      "Key": "<64 caracteres hexadecimales>",
-      "InitializationVector": "<32 caracteres hexadecimales>"
-    }
-  }
-}
+builder.Services.Configure<CryptographyOptions>(
+    builder.Configuration.GetSection(CryptographyOptions.SectionName));
 ```
+
+O con valores que la aplicación obtiene de otra fuente (por ejemplo, un almacén de secretos):
+
+```csharp
+builder.Services.Configure<CryptographyOptions>(o =>
+{
+    o.Key = secretos.ObtenerClave();
+    o.InitializationVector = secretos.ObtenerIV();
+});
+```
+
+Cargue los valores desde variables de entorno (`System__Cryptography__Key`, `System__Cryptography__InitializationVector`) o un almacén de secretos, nunca desde un `appsettings.json` versionado. Para generarlos: `Bytes.ByteArrayToHex(Bytes.GenerateKey())` y `Bytes.ByteArrayToHex(Bytes.GenerateIV())` (`DS.Foundation.Security.Cryptography.Effortless`). Si cambia la clave, lo que se cifró con la anterior ya no se puede descifrar con el servicio.
+
+Migración desde versiones anteriores a 8.4.0: esas versiones cifraban siempre con la clave y el IV por defecto que traía `CryptographyOptions` en DS.Foundation 8.3.2, y que ya no existen. Para seguir descifrando esos datos, cargue temporalmente esos valores (están en `CryptographyOptions.cs` de la versión 8.3.2). Son públicos, así que descifre los datos existentes y vuelva a cifrarlos con una clave propia.
 
 ## Uso
 
@@ -201,12 +214,12 @@ string texto = Cryptography.Decrypt256(cifrado, key, iv);
 | `NullReferenceException` en `DataTaskService.Execute` | La clase derivada no asignó `extractor`, `transformer` o `loader` | Asignarlos en el constructor o en `Setup` |
 | Un servicio no se resuelve por su interfaz | `AddFoundationServices`/`AddApplicationServices` registran el tipo concreto | Inyectar la clase concreta o registrar la interfaz manualmente |
 | `NotSupportedException` en `Cryptography.Encrypt256(string)`/`Decrypt256(string)` | Las versiones sin clave están obsoletas y no funcionan | Usar `Encrypt256(text, key, iv)`/`Decrypt256(text, key, iv)` |
-| `InvalidOperationException` al resolver `DsCryptographyService` | Falta `System:Cryptography:Key` o `InitializationVector`, no es hexadecimal o no tiene 32/16 bytes. El mensaje indica la clave | Configurar ambos valores (ver `DsCryptographyService`) |
+| `InvalidOperationException` al resolver `DsCryptographyService` | La aplicación no cargó `CryptographyOptions.Key` o `InitializationVector`, o el valor no es hexadecimal o no tiene 32/16 bytes. El mensaje indica la propiedad | Cargar ambos valores con `services.Configure<CryptographyOptions>(...)` (ver `DsCryptographyService`) |
 | `CryptographicException` en `DsCryptographyService.Decrypt` | El texto se cifró con otra clave o IV (por ejemplo, con los valores por defecto de una versión anterior a 8.4.0) | Descifrar con la clave original y volver a cifrar con la nueva |
 
 ## Qué no hacer
 
-- No configurar `System:Cryptography` con los valores por defecto de `CryptographyOptions` salvo para migrar datos antiguos: son públicos. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
+- No cargar en `CryptographyOptions` la clave y el IV de versiones anteriores a 8.4.0 salvo para migrar datos antiguos: son públicos. `DsCryptographyService.CreateHash` usa SHA1, y los helpers MD5 de `Cryptography` tampoco sirven para contraseñas.
 - No escribir en el código la clave ni el IV de `Cryptography.Encrypt256`/`Decrypt256`.
 - No confiar en `AddMapsterTypeAdapters`: no realiza ningún registro (se conserva por compatibilidad).
 - Los métodos de `DateTimeRange` usan `DateTime.Now` (hora local del servidor).

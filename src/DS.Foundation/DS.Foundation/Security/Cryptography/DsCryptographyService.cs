@@ -1,7 +1,7 @@
 ﻿using System;
 using DS.Foundation.Configuration.Options;
 using DS.Foundation.Services.Extensions;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using DS.Foundation.Security.Cryptography.Effortless;
 using DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption;
 
@@ -17,21 +17,20 @@ namespace DS.Foundation.Security.Cryptography
         private readonly byte[] _initializationVector;
 
         /// <summary>
-        /// Reads <c>Key</c> (32 bytes) and <c>InitializationVector</c> (16 bytes), both hexadecimal, from the
-        /// <see cref="CryptographyOptions.SectionName"/> section. There are no default values: the application must configure both.
+        /// Uses the <see cref="CryptographyOptions.Key"/> (32 bytes) and <see cref="CryptographyOptions.InitializationVector"/>
+        /// (16 bytes), both hexadecimal, loaded by the host application. There are no default values.
         /// </summary>
-        /// <param name="configuration">Application configuration.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="configuration"/> is null.</exception>
+        /// <param name="options">Cryptography options configured by the host application.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="options"/> or its value is null.</exception>
         /// <exception cref="InvalidOperationException">
         /// <c>Key</c> or <c>InitializationVector</c> is missing, blank, not hexadecimal, or has the wrong length.
         /// </exception>
-        public DsCryptographyService(IConfiguration configuration)
+        public DsCryptographyService(IOptions<CryptographyOptions> options)
         {
-            if (configuration == null) throw new ArgumentNullException(nameof(configuration));
+            if (options?.Value == null) throw new ArgumentNullException(nameof(options));
 
-            var section = configuration.GetSection(CryptographyOptions.SectionName);
-            _key = ReadHex(section, nameof(CryptographyOptions.Key), KeyLength);
-            _initializationVector = ReadHex(section, nameof(CryptographyOptions.InitializationVector), InitializationVectorLength);
+            _key = ParseHex(options.Value.Key, nameof(CryptographyOptions.Key), KeyLength);
+            _initializationVector = ParseHex(options.Value.InitializationVector, nameof(CryptographyOptions.InitializationVector), InitializationVectorLength);
         }
 
         public string CreateHash(string text)
@@ -49,15 +48,14 @@ namespace DS.Foundation.Security.Cryptography
             return Strings.Decrypt(text, _key, _initializationVector);
         }
 
-        private static byte[] ReadHex(IConfigurationSection section, string name, int expectedLength)
+        private static byte[] ParseHex(string value, string name, int expectedLength)
         {
-            var path = CryptographyOptions.SectionName + ":" + name;
-            var value = section[name];
+            var property = nameof(CryptographyOptions) + "." + name;
 
             if (string.IsNullOrWhiteSpace(value))
             {
                 throw new InvalidOperationException(
-                    $"'{path}' is not configured. Configure {expectedLength} bytes in hexadecimal ({expectedLength * 2} characters).");
+                    $"{property} is not configured. Load {expectedLength} bytes in hexadecimal ({expectedLength * 2} characters) into {nameof(CryptographyOptions)}.");
             }
 
             byte[] bytes;
@@ -67,13 +65,13 @@ namespace DS.Foundation.Security.Cryptography
             }
             catch (Exception ex) when (ex is FormatException || ex is OverflowException || ex is ApplicationException || ex is ArgumentException)
             {
-                throw new InvalidOperationException($"'{path}' is not a valid hexadecimal value.", ex);
+                throw new InvalidOperationException($"{property} is not a valid hexadecimal value.", ex);
             }
 
             if (bytes.Length != expectedLength)
             {
                 throw new InvalidOperationException(
-                    $"'{path}' must be {expectedLength} bytes in hexadecimal ({expectedLength * 2} characters), but has {bytes.Length} bytes.");
+                    $"{property} must be {expectedLength} bytes in hexadecimal ({expectedLength * 2} characters), but has {bytes.Length} bytes.");
             }
 
             return bytes;

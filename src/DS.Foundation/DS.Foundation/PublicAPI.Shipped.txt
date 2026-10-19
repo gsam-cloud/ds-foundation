@@ -312,7 +312,7 @@ DS.Foundation.Security.Cryptography.Cryptography.Cryptography() -> void
 DS.Foundation.Security.Cryptography.DsCryptographyService
 DS.Foundation.Security.Cryptography.DsCryptographyService.CreateHash(string text) -> string
 DS.Foundation.Security.Cryptography.DsCryptographyService.Decrypt(string text) -> string
-DS.Foundation.Security.Cryptography.DsCryptographyService.DsCryptographyService(Microsoft.Extensions.Configuration.IConfiguration configuration) -> void
+DS.Foundation.Security.Cryptography.DsCryptographyService.DsCryptographyService(Microsoft.Extensions.Options.IOptions<DS.Foundation.Configuration.Options.CryptographyOptions> options) -> void
 DS.Foundation.Security.Cryptography.DsCryptographyService.Encrypt(string text) -> string
 DS.Foundation.Security.Cryptography.Effortless.Bytes
 DS.Foundation.Security.Cryptography.Effortless.Bytes.KeySize

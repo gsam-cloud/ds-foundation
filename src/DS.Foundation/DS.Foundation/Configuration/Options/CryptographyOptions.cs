@@ -1,20 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DS.Foundation.Configuration.Options
+﻿namespace DS.Foundation.Configuration.Options
 {
+    /// <summary>
+    /// Key and initialization vector used by <see cref="T:DS.Foundation.Security.Cryptography.DsCryptographyService"/>.
+    /// There are no default values: the host application must load both, for example with
+    /// <c>services.Configure&lt;CryptographyOptions&gt;(configuration.GetSection(CryptographyOptions.SectionName))</c>.
+    /// </summary>
     public class CryptographyOptions
     {
         /// <summary>
-        /// Configuration section read by <see cref="T:DS.Foundation.Security.Cryptography.DsCryptographyService"/>.
+        /// Suggested configuration section for binding these options.
         /// </summary>
         public const string SectionName = "System:Cryptography";
 
-        public string Key { get; set; } = "BB4936C2EBC62B9BCE3CF7B81572C3EBADAA638FDE9FEBCA57886A4961D8A439";
+        /// <summary>
+        /// AES key: 32 bytes in hexadecimal (64 characters). Required.
+        /// </summary>
+        public string Key { get; set; }
 
-        public string InitializationVector { get; set; } = "B71C967D5EA2F69EE97FC54D63B29435";
+        /// <summary>
+        /// AES initialization vector: 16 bytes in hexadecimal (32 characters). Required.
+        /// </summary>
+        public string InitializationVector { get; set; }
     }
 }
