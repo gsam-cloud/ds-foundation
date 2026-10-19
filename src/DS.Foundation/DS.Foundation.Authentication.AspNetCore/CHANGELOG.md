@@ -2,6 +2,12 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
+## 8.4.1 - 2026-10-19
+
+### Corregido
+
+- Alinea en 8.2.1 todos los paquetes de IdentityModel. `Microsoft.AspNetCore.Authentication.JwtBearer` 8.0.10 traía `Microsoft.IdentityModel.Protocols.OpenIdConnect`, `Microsoft.IdentityModel.Protocols` y `System.IdentityModel.Tokens.Jwt` en 7.1.2, mientras `DS.Foundation.Authentication` usa `Microsoft.IdentityModel.Tokens` y `JsonWebTokens` 8.2.1. Microsoft no soporta mezclar versiones de estos paquetes. Ahora el paquete referencia `Microsoft.IdentityModel.Protocols.OpenIdConnect` y `System.IdentityModel.Tokens.Jwt` 8.2.1 en forma directa. Sin cambios de código ni de API pública.
+
 ## 8.4.0 - 2026-10-19
 
 ### Cambiado

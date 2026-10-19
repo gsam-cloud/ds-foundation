@@ -3,15 +3,17 @@
 Protege APIs ASP.NET Core con JWT Bearer emitidos por `DS.Foundation.Authentication` (por ejemplo desde DS.Security) y con API keys en el encabezado `X-Api-Key`. Inyecta el usuario autenticado como `UserToken`.
 
 - Target framework: `net8.0`.
-- Dependencias: `DS.Foundation.Authentication`, `Microsoft.AspNetCore.Authentication.JwtBearer` 8.x.
+- Dependencias: `DS.Foundation.Authentication`, `Microsoft.AspNetCore.Authentication.JwtBearer` 8.x y los paquetes `Microsoft.IdentityModel.*` / `System.IdentityModel.Tokens.Jwt` en 8.2.1.
 
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.4.0" />
+<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.4.1" />
 ```
 
 Trae `DS.Foundation.Authentication` como dependencia. Si la aplicación también lo referencia en forma directa, use la misma versión.
+
+Todos los paquetes `Microsoft.IdentityModel.*` y `System.IdentityModel.Tokens.Jwt` deben quedar en la misma versión: Microsoft no soporta mezclarlas, y una mezcla falla recién en tiempo de ejecución (`MissingMethodException`, `TypeLoadException` o tokens rechazados con errores `IDX...`). Si la aplicación agrega otro paquete que trae alguno de ellos (por ejemplo, `Microsoft.Identity.Web`), referencie en forma directa la versión más alta para alinearlos todos.
 
 ## Registro
 

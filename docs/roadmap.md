@@ -56,7 +56,7 @@ Quitar la supresión de CS1591 paquete por paquete a medida que se documenta.
 - `global.json` para fijar el SDK, con `"test": { "runner": "Microsoft.Testing.Platform" }`.
 - Tests en Microsoft.Testing.Platform (hoy usan VSTest con `Microsoft.NET.Test.Sdk` y `xunit.runner.visualstudio`) y cobertura con `Microsoft.Testing.Extensions.CodeCoverage` en lugar de `coverlet.collector`. xunit 2.x está marcado como obsoleto (deprecated): evaluar `xunit.v3`.
 - Metadatos de los paquetes en `Directory.Build.props`: `Authors` (hoy es igual al id del paquete) y licencia (`PackageLicenseExpression` o `PackageLicenseFile`). `DS.Foundation.NHibernate` tiene la descripción "Package Description".
-- `Microsoft.IdentityModel.*`: `DS.Foundation.Authentication.AspNetCore` mezcla 8.2.1 con 7.1.2 (traída por JwtBearer 8.0.10). Microsoft exige que todos esos paquetes estén en la misma versión. Es área JWT: decidirlo junto con el paso a .NET 10.
+- `Microsoft.IdentityModel.*`: desde `DS.Foundation.Authentication.AspNetCore` 8.4.1 todos quedan en 8.2.1, con referencias directas a `Protocols.OpenIdConnect` y `System.IdentityModel.Tokens.Jwt` porque JwtBearer 8.0.10 pide 7.1.2. Al pasar a .NET 10, quitar esas referencias si JwtBearer 10.x ya trae la misma versión que `DS.Foundation.Authentication`, o actualizarlas juntas. `JwtBearerIntegrationTests.IdentityModelAssemblies_ShareOneVersion` falla si vuelven a mezclarse.
 - `System.Management` está en 9.0.8 cuando el resto de las dependencias está en 8.x, y solo lo usa `HDScanner`, que es código muerto. Quitar la dependencia.
 - El proyecto de tests tiene versión 8.3.0. `push.sh` publica `8.4.*` escrito a mano y sin correr los tests antes.
 ## Fase 4: limpieza
@@ -114,7 +114,7 @@ Agregado en la revisión del 2026-10-19:
 - Área JWT (solo por indicación explícita):
   - `JwtAuthenticationOptions.Validate()` no valida `ClockSkewSeconds` ni `TokenLifetimeMinutes`: un valor negativo hace que se rechace cualquier token sin ningún error visible.
   - Un `NameIdentifier` no numérico lanza `FormatException`, también dentro de `TryValidateAndCreateUserToken` y en el `UserToken` scoped de AspNetCore.
-  - No hay tests para `ApiKeyAuthorizationFilter`, para el rechazo de algoritmos distintos de HS256 (incluido `alg: none`) ni para el `UserToken` con requests anónimas.
+  - No hay tests para `ApiKeyAuthorizationFilter`, para el rechazo de algoritmos firmados distintos de HS256 (por ejemplo HS512) ni para el `UserToken` con requests anónimas. El rechazo de tokens sin firma (`alg: none`) ya está cubierto en `JwtBearerIntegrationTests`.
 
 ## Próxima versión mayor de cada paquete
 
