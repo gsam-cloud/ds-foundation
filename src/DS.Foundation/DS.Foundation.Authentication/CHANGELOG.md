@@ -2,13 +2,20 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
-## 8.3.3 - 2026-10-08
+## 8.4.0 - 2026-10-19
+
+### Agregado
+
+- `UserToken.ApplicationRoles` (`List<UserApplicationRole>`, con `ApplicationCode` y `Roles`): roles del usuario agrupados por aplicación. Viajan en el claim JWT `ApplicationRoles`, separado de `ClaimTypes.Role`.
+- `UserToken.Roles` sigue conteniendo solo los roles generales.
+- `JsonWebTokenService` y `UserTokenMapper` leen y escriben el claim nuevo. Al leerlo, las entradas con el mismo `ApplicationCode` (sin distinguir mayúsculas) se unen y sus roles no se repiten.
+- Compatibilidad: las aplicaciones con versiones anteriores ignoran el claim nuevo, y los tokens emitidos por versiones anteriores producen `ApplicationRoles` vacío.
 
 ### Documentación
 
 - El paquete incluye la documentación XML (`lib/netstandard2.0/DS.Foundation.Authentication.xml`), este `CHANGELOG.md`, `PublicAPI.Shipped.txt` con la API pública y un `README.md` reorganizado.
 - Los metadatos del paquete ya no incluyen la URL ni el commit del repositorio de origen.
-- Sin cambios de código ni de API pública.
+- La versión 8.3.3 no se publicó: su contenido está incluido en esta versión.
 
 ## 8.3.2 - 2026-05-31
 

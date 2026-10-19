@@ -7,6 +7,8 @@ namespace DS.Foundation.Authentication
 {
     public static class UserTokenMapper
     {
+        internal const string ApplicationRolesClaimType = "ApplicationRoles";
+
         public static UserToken FromClaimsPrincipal(ClaimsPrincipal principal)
         {
             if (principal == null || principal.Identity == null || !principal.Identity.IsAuthenticated)
@@ -20,7 +22,8 @@ namespace DS.Foundation.Authentication
             userToken.UserCode = nameIdentifier;
             userToken.Username = principal.FindFirst(ClaimTypes.Name)?.Value ?? "";
             userToken.TenantCode = principal.FindFirst(ClaimTypes.GroupSid)?.Value ?? "";
-            SetRoles(userToken, principal);
+            userToken.SetRoles(principal);
+            userToken.SetApplicationRoles(principal.FindAll(ApplicationRolesClaimType).Select(claim => claim.Value));
 
             return userToken;
         }
@@ -42,24 +45,8 @@ namespace DS.Foundation.Authentication
             };
 
             userToken.SetRolesAsString(token.GetClaim(ClaimTypes.Role)?.Value ?? "");
+            userToken.SetApplicationRoles(token.Claims.Where(claim => claim.Type == ApplicationRolesClaimType).Select(claim => claim.Value));
             return userToken;
-        }
-
-        private static void SetRoles(UserToken userToken, ClaimsPrincipal principal)
-        {
-            var roleClaims = principal.FindAll(ClaimTypes.Role).Select(claim => claim.Value).ToList();
-            if (roleClaims.Count == 0)
-            {
-                return;
-            }
-
-            if (roleClaims.Count == 1 && roleClaims[0].Contains("|"))
-            {
-                userToken.SetRolesAsString(roleClaims[0]);
-                return;
-            }
-
-            userToken.Roles = roleClaims;
         }
     }
 }

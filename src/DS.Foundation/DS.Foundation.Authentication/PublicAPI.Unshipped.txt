@@ -1,0 +1,10 @@
+DS.Foundation.Authentication.UserApplicationRole
+DS.Foundation.Authentication.UserApplicationRole.ApplicationCode.get -> string
+DS.Foundation.Authentication.UserApplicationRole.ApplicationCode.set -> void
+DS.Foundation.Authentication.UserApplicationRole.Roles.get -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.UserApplicationRole.Roles.set -> void
+DS.Foundation.Authentication.UserApplicationRole.UserApplicationRole() -> void
+DS.Foundation.Authentication.UserHelper.ApplicationRoles.get -> System.Collections.Generic.List<DS.Foundation.Authentication.UserApplicationRole>
+DS.Foundation.Authentication.UserHelper.GetApplicationRoles(string applicationCode) -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.UserToken.ApplicationRoles.get -> System.Collections.Generic.List<DS.Foundation.Authentication.UserApplicationRole>
+DS.Foundation.Authentication.UserToken.ApplicationRoles.set -> void

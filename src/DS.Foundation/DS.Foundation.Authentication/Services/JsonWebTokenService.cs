@@ -4,8 +4,10 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 
 namespace DS.Foundation.Authentication.Services
 {
@@ -23,15 +25,28 @@ namespace DS.Foundation.Authentication.Services
         {
             _options.Validate();
 
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
+                new Claim(ClaimTypes.Name, token.Username),
+                new Claim(ClaimTypes.Role, token.GetRolesAsString()),
+                new Claim(ClaimTypes.GroupSid, token.TenantCode),
+            };
+
+            if (token.ApplicationRoles != null)
+            {
+                foreach (var applicationRole in token.ApplicationRoles)
+                {
+                    claims.Add(new Claim(
+                        UserTokenMapper.ApplicationRolesClaimType,
+                        JsonSerializer.Serialize(applicationRole),
+                        JsonClaimValueTypes.Json));
+                }
+            }
+
             var descriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(new Claim[]
-                {
-                    new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
-                    new Claim(ClaimTypes.Name, token.Username),
-                    new Claim(ClaimTypes.Role, token.GetRolesAsString()),
-                    new Claim(ClaimTypes.GroupSid, token.TenantCode),
-                }),
+                Subject = new ClaimsIdentity(claims),
                 Issuer = _options.Issuer,
                 IssuedAt = DateTime.UtcNow,
                 Audience = _options.Audience,
@@ -71,6 +86,10 @@ namespace DS.Foundation.Authentication.Services
                 return false;
             }
             catch (ArgumentException)
+            {
+                return false;
+            }
+            catch (JsonException)
             {
                 return false;
             }

@@ -23,7 +23,12 @@ namespace DS.Foundation.Test
             {
                 Username = "UserCode",
                 TenantCode = "TenantCode",
-                Roles = new List<string>() { "A", "B", "C" }
+                Roles = new List<string>() { "A", "B", "C" },
+                ApplicationRoles = new List<Authentication.UserApplicationRole>
+                {
+                    new Authentication.UserApplicationRole { ApplicationCode = "CRM", Roles = new List<string> { "SELLER" } },
+                    new Authentication.UserApplicationRole { ApplicationCode = "ERP", Roles = new List<string> { "ADMIN" } }
+                }
             });
 
             var validated = service.TryValidateAndCreateUserToken(jwt, out var token);
@@ -34,6 +39,38 @@ namespace DS.Foundation.Test
             Assert.Equal("A", token.Roles[0]);
             Assert.Equal("B", token.Roles[1]);
             Assert.Equal("C", token.Roles[2]);
+            Assert.Equal(2, token.ApplicationRoles.Count);
+            Assert.Equal("CRM", token.ApplicationRoles[0].ApplicationCode);
+            Assert.Equal("SELLER", token.ApplicationRoles[0].Roles[0]);
+            Assert.Equal("ERP", token.ApplicationRoles[1].ApplicationCode);
+            Assert.Equal("ADMIN", token.ApplicationRoles[1].Roles[0]);
+
+            var mapped = Authentication.UserTokenMapper.FromJsonWebToken(new JsonWebToken(jwt));
+            Assert.Equal("A", mapped.Roles[0]);
+            Assert.Equal(2, mapped.ApplicationRoles.Count);
+            Assert.Equal("ERP", mapped.ApplicationRoles[1].ApplicationCode);
+        }
+
+        [Fact]
+        public void JsonWebTokenTest_MergesDuplicatedApplicationRoles()
+        {
+            var service = _serviceContainer.GetService<JsonWebTokenService>();
+            var jwt = service.CreateJwtFromToken(new Authentication.UserToken()
+            {
+                Username = "UserCode",
+                ApplicationRoles = new List<Authentication.UserApplicationRole>
+                {
+                    new Authentication.UserApplicationRole { ApplicationCode = "CRM", Roles = new List<string> { "SELLER" } },
+                    new Authentication.UserApplicationRole { ApplicationCode = "crm", Roles = new List<string> { "seller", "ADMIN" } }
+                }
+            });
+
+            var validated = service.TryValidateAndCreateUserToken(jwt, out var token);
+
+            Assert.True(validated);
+            var applicationRole = Assert.Single(token.ApplicationRoles);
+            Assert.Equal("CRM", applicationRole.ApplicationCode);
+            Assert.Equal(new[] { "SELLER", "ADMIN" }, applicationRole.Roles);
         }
 
         [Fact]

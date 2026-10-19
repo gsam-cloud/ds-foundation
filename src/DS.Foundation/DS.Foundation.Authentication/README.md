@@ -10,7 +10,7 @@ Emisión y validación de JWT firmados con HMAC-SHA256, el modelo de usuario aut
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="8.3.3" />
+<PackageReference Include="DS.Foundation.Authentication" Version="8.4.0" />
 ```
 
 ## Registro
@@ -82,13 +82,23 @@ var userToken = new UserToken
     UserId = 42,
     Username = "jperez",
     TenantCode = "ACME",
-    Roles = new List<string> { "admin", "ventas" },
+    Roles = new List<string> { "admin" },
+    ApplicationRoles = new List<UserApplicationRole>
+    {
+        new UserApplicationRole { ApplicationCode = "CRM", Roles = new List<string> { "ventas" } },
+    },
 };
 
 string jwt = jsonWebTokenService.CreateJwtFromToken(userToken);
 ```
 
-El token incluye estos claims: `ClaimTypes.NameIdentifier` (`UserId`), `ClaimTypes.Name` (`Username`), `ClaimTypes.GroupSid` (`TenantCode`) y un único `ClaimTypes.Role` con los roles separados por `|`. Las fechas `iat` y `exp` se calculan en UTC.
+El token incluye estos claims:
+
+- `ClaimTypes.NameIdentifier` (`UserId`), `ClaimTypes.Name` (`Username`) y `ClaimTypes.GroupSid` (`TenantCode`).
+- Un único `ClaimTypes.Role` con los roles generales (`Roles`) separados por `|`.
+- `ApplicationRoles`, solo si hay roles de aplicación. Lleva un objeto JSON por aplicación, por ejemplo `{"A":"CRM","R":["ventas"]}`. Con una aplicación el valor es ese objeto; con varias, un arreglo de objetos. Estos roles no se agregan a `ClaimTypes.Role`.
+
+Las fechas `iat` y `exp` se calculan en UTC.
 
 ### Validar un token
 
@@ -99,7 +109,21 @@ if (jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken token))
 }
 ```
 
-`TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido o firmado con otra clave. Al reconstruir el token, `UserCode` toma el valor de `UserId` como texto.
+`TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido, firmado con otra clave o con un claim `ApplicationRoles` que no es JSON válido. Al reconstruir el token:
+
+- `UserCode` toma el valor de `UserId` como texto.
+- Las entradas de `ApplicationRoles` con el mismo `ApplicationCode` (sin distinguir mayúsculas) se unen en una sola, sin roles repetidos.
+
+### Roles por aplicación
+
+```csharp
+List<string> rolesEnCrm = token.ApplicationRoles
+    .Where(x => string.Equals(x.ApplicationCode, "CRM", StringComparison.OrdinalIgnoreCase))
+    .SelectMany(x => x.Roles)
+    .ToList();
+```
+
+Los tokens emitidos por versiones anteriores a 8.4.0 no traen el claim, y `ApplicationRoles` queda vacío.
 
 ### Leer el usuario desde un `ClaimsPrincipal`
 
@@ -107,6 +131,7 @@ if (jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken token))
 var helper = new UserHelper(principal);
 int id = helper.UserId;                       // 0 si no hay claim
 bool puede = helper.IsInRoles("admin", "ventas");
+List<string> rolesEnCrm = helper.GetApplicationRoles("CRM"); // vacía si no hay claim ApplicationRoles
 
 UserToken token = UserTokenMapper.FromClaimsPrincipal(principal); // null si no está autenticado
 ```
