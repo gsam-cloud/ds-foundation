@@ -1,6 +1,7 @@
 ﻿using DS.Foundation.WebApi.Auth;
 using DS.Foundation.WebApi.Consumer;
 using DS.Foundation.WebApi.Log;
+using DS.Foundation.WebApi.Logger;
 using DS.Foundation.WebApi.Logging;
 using DS.Foundation.WebApi.Security;
 using System;
@@ -144,26 +145,18 @@ namespace DS.Foundation.WebApi.Client
                 var endpointFullname = this.context.BaseUrl + endpoint;
                 var httpRequest = new HttpRequestMessage(method, endpointFullname);
 
+                if (context.Authentication != null && AuthorizationRenewal.NeedsRenewal(context.Authorization, context.TimeProvider))
+                {
+                    var authorization = AuthorizationRenewal.Authorize(context.Authorizer, context.Authentication, "Authentication");
+                    if (authorization != null)
+                    {
+                        context.Authorization = authorization;
+                    }
+                }
+
                 if (context.Authorization != null)
                 {
                     FillAuthorization(httpRequest);
-                }
-                else
-                {
-                    if (context.Authentication != null)
-                    {
-                        var authData = context.Authorizer.Authorize(
-                            context.Authentication.Username,
-                            context.Authentication.Password);
-
-                        context.Authorization = new Security.WebApiAuthorization();
-                        context.Authorization.Key = "Authentication";
-                        context.Authorization.Type = "Bearer";
-                        context.Authorization.AccessToken = authData.AccessToken;
-                        context.Authorization.RefreshToken = authData.RefreshToken;
-
-                        FillAuthorization(httpRequest);
-                    }
                 }
 
                 if (param != null)
@@ -183,23 +176,38 @@ namespace DS.Foundation.WebApi.Client
 
                 DoAfterExecute(httpResponse);
 
-                var ticks = DateTime.UtcNow.Ticks;
-                var bagItemKey = $"{ticks}|{endpoint}";
-                this.context.BagContainer.Add(bagItemKey, httpResponse);
+                AddResponseToBag(endpoint, httpResponse);
                 content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
 
                 evento.HttpResponseHeader = httpResponse.Headers.ToString();
                 evento.HttpResponseStatusCode = (int)httpResponse.StatusCode;
                 evento.HttpResponseStatusDescription = httpResponse.StatusCode.ToString();
                 evento.HttpResponseBody = content;
-                this.context.Logger.Information(evento);
+                this.context.Logger.TryInformation(evento);
 
                 return (content, httpResponse);
             }
             catch (Exception ex)
             {
-                this.context.Logger.Error(evento, ex);
+                this.context.Logger.TryError(evento, ex);
                 return (content, httpResponse);
+            }
+        }
+
+        /// <summary>
+        /// Stores the response under <c>{UTC ticks}|{endpoint}</c>; the ticks are increased when two responses arrive in the same tick.
+        /// </summary>
+        private void AddResponseToBag(string endpoint, HttpResponseMessage httpResponse)
+        {
+            var bag = this.context.BagContainer;
+            lock (bag)
+            {
+                var ticks = this.context.TimeProvider.GetUtcNow().UtcTicks;
+                while (bag.ContainsKey($"{ticks}|{endpoint}"))
+                {
+                    ticks++;
+                }
+                bag.Add($"{ticks}|{endpoint}", httpResponse);
             }
         }
 

@@ -2,6 +2,31 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
+## 8.5.0 - 2026-10-19
+
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation` 8.4.1.
+
+### Agregado
+
+- `WebApiAuthData.ExpiresAt` y `WebApiAuthorization.ExpiresAt`: instante UTC en que vence el token.
+- `WebApiConsumerContext.TimeProvider`: reloj para calcular y verificar el vencimiento (por defecto, `TimeProvider.System`). Nueva dependencia: `Microsoft.Bcl.TimeProvider`.
+- `SlackNotifier.SendMessageAsync(mensaje, cancellationToken)` y `SlackOptions.TimeoutSeconds` (límite por intento, 10 segundos por defecto).
+
+### Corregido
+
+- Los tokens obtenidos con `Authentication` ya no quedan en caché para siempre: se renuevan 30 segundos antes de `ExpiresAt`. `WebApiOAuth2Authorizer` calcula `ExpiresAt` desde `expires_in` y devuelve el `refresh_token`.
+- Un login fallido ya no guarda un token vacío: el request sale sin autorización y el siguiente vuelve a intentar el login.
+- `WebApiOAuth2Authorizer` ya no guarda usuario y contraseña en un campo compartido: se puede usar desde varios hilos.
+- Un autorizador que comparte el contexto con el consumidor ya no provoca una recursión infinita (`StackOverflowException`).
+- `MemoryWebApiLogger` ya no falla con claves duplicadas cuando dos eventos llegan en el mismo tick y admite llamadas concurrentes.
+- `WebApiClient` ya no falla al guardar en `BagContainer` dos respuestas del mismo endpoint en el mismo tick. Las escrituras de la biblioteca en `BagContainer` se sincronizan.
+- Una excepción del `IWebApiLogger` ya no hace fallar el request.
+- `WebApiClientContext.Clone()` copia `BagContainer` en lugar de compartirlo y continúa la numeración de `SR-`/`DT-`, así que el clon se puede usar desde otro hilo.
+- `SlackNotifier` reutiliza un único `HttpClient` en lugar de crear uno por intento sin liberarlo, espera entre intentos sin bloquear el hilo (`SendMessageAsync`) y limita cada intento a `TimeoutSeconds`: antes un mensaje podía bloquear hasta 18 minutos (360 s × 3 intentos).
+- Con `Authentication` y sin `Authorizer`, el request lanza `InvalidOperationException` con un mensaje claro en lugar de `NullReferenceException`.
+
 ## 8.4.0 - 2026-10-19
 
 ### Cambiado

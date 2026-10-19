@@ -45,6 +45,11 @@ namespace DS.Foundation.WebApi.Client
 
         }
 
+        /// <summary>
+        /// Creates a context with the same settings, credentials, logger and message lists.
+        /// <see cref="WebApiConsumerContext.BagContainer"/> is copied, not shared, so the clone can be used from another thread;
+        /// entries added afterwards to one context are not visible in the other.
+        /// </summary>
         public WebApiClientContext Clone()
         {
             var clone = new WebApiClientContext(_timeout);
@@ -55,7 +60,12 @@ namespace DS.Foundation.WebApi.Client
             clone.Logger = this.Logger;
             clone.LogLevel = this.LogLevel;
             clone.ApiCode = this.ApiCode;
-            clone.BagContainer = this.BagContainer;
+            clone.TimeProvider = this.TimeProvider;
+            lock (this.BagContainer)
+            {
+                clone.BagContainer = new Dictionary<string, object>(this.BagContainer);
+            }
+            clone.ContinueSendIdsFrom(this);
             clone.WebApiMessages = this.WebApiMessages;
             clone.WebApiStatistics = this.WebApiStatistics;
 

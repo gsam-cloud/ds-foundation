@@ -11,30 +11,22 @@ namespace DS.Foundation.WebApi.Authorizer
 {
     public class WebApiOAuth2Authorizer : IWebApiAuthorizer
     {
-        private class OAuth2Request
-        {
-            public string client_secret { get; set; } = "";
-            public string grant_type { get; set; } = "password";
-            public string client_id { get; set; } = "";
-            public string username { get; set; } = "";
-            public string password { get; set; } = "";
-        }
-
         private class OAuth2Response
         {
             public string access_token { get; set; } = "";
+            public string refresh_token { get; set; } = "";
             public int expires_in { get; set; } = 0;
             public string error { get; set; } = "";
             public string error_description { get; set; } = "";
 
         }
 
-        private OAuth2WebApiConsumer<OAuth2Response> client { get; set; }
-        private OAuth2Request request { get; set; }
+        private readonly OAuth2WebApiConsumer<OAuth2Response> client;
+        private readonly WebApiConsumerContext context;
+        private readonly string endpoint;
+        private readonly string clientId;
+        private readonly string clientSecret;
 
-        private WebApiConsumerContext context { get; set; }
-
-        private string endpoint { get; set; }
         public WebApiOAuth2Authorizer(
             WebApiConsumerContext context,
             string endpoint,
@@ -44,30 +36,38 @@ namespace DS.Foundation.WebApi.Authorizer
             this.context = context;
             this.client = new OAuth2WebApiConsumer<OAuth2Response>(context);
             this.endpoint = endpoint;
-            this.request = new OAuth2Request();
-            this.request.client_id = client_id;
-            this.request.client_secret = client_secret;
+            this.clientId = client_id;
+            this.clientSecret = client_secret;
         }
 
+        /// <summary>
+        /// Requests a token with the OAuth2 password grant. Safe to call from several threads.
+        /// </summary>
+        /// <returns>
+        /// The access and refresh tokens, with <see cref="WebApiAuthData.ExpiresAt"/> computed from <c>expires_in</c>;
+        /// empty tokens when the server returns an error.
+        /// </returns>
         public WebApiAuthData Authorize(string username, string password)
         {
-            request.username = username;
-            request.password = password;
-            request.grant_type = "password";
-
             var form = new Dictionary<string, string>();
 
-            form.Add("client_secret", request.client_secret);
-            form.Add("grant_type", request.grant_type);
-            form.Add("client_id", request.client_id);
-            form.Add("username", request.username);
-            form.Add("password", request.password);
-
+            form.Add("client_secret", clientSecret);
+            form.Add("grant_type", "password");
+            form.Add("client_id", clientId);
+            form.Add("username", username);
+            form.Add("password", password);
 
             var response = client.SendAsJson(endpoint, "POST", form);
-            if (string.IsNullOrEmpty(response.error))
+            if (response != null && string.IsNullOrEmpty(response.error) && !string.IsNullOrEmpty(response.access_token))
             {
-                return new WebApiAuthData() { AccessToken = response.access_token };
+                return new WebApiAuthData()
+                {
+                    AccessToken = response.access_token,
+                    RefreshToken = response.refresh_token ?? "",
+                    ExpiresAt = response.expires_in > 0
+                        ? context.TimeProvider.GetUtcNow().AddSeconds(response.expires_in)
+                        : (DateTimeOffset?)null
+                };
             }
 
             return new WebApiAuthData();

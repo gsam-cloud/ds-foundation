@@ -11,7 +11,7 @@ Librerías fundacionales `DS.Foundation.*` para aplicaciones web y microservicio
 | [DS.Foundation.Authentication.AspNetCore](src/DS.Foundation/DS.Foundation.Authentication.AspNetCore/README.md) | net8.0 | 8.4.0 | JwtBearer y filtro de API key para ASP.NET Core |
 | [DS.Foundation.Data](src/DS.Foundation/DS.Foundation.Data/README.md) | netstandard2.0 | 8.5.0 | Puntos de acceso a bases de datos, migraciones FluentMigrator, entidades base |
 | [DS.Foundation.NHibernate](src/DS.Foundation/DS.Foundation.NHibernate/README.md) | netstandard2.0 | 8.4.0 | Registro de NHibernate en DI |
-| [DS.Foundation.WebApi](src/DS.Foundation/DS.Foundation.WebApi/README.md) | netstandard2.0 | 8.4.0 | Cliente HTTP, contratos request/response, notificaciones a Slack |
+| [DS.Foundation.WebApi](src/DS.Foundation/DS.Foundation.WebApi/README.md) | netstandard2.0 | 8.5.0 | Cliente HTTP, contratos request/response, notificaciones a Slack |
 | [DS.Foundation.WebApp](src/DS.Foundation/DS.Foundation.WebApp/README.md) | net8.0 | 8.4.0 | Menú principal para ASP.NET Core MVC, filtrado por roles generales y de aplicación |
 | [DS.Foundation.Licensing](src/DS.Foundation/DS.Foundation.Licensing/README.md) | netstandard2.0 | 8.4.0 | Licenciamiento on-premise por hardware (solo Windows) |
 | [DS.Foundation.Automation](src/DS.Foundation/DS.Foundation.Automation/README.md) | netstandard2.0 | 8.4.0 | Contratos para disparar tareas de automatización |

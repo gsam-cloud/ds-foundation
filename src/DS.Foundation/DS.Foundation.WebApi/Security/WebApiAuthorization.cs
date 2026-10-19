@@ -31,5 +31,12 @@ namespace DS.Foundation.WebApi.Security
         /// used for refreshing expired access token
         /// </summary>
         public string RefreshToken { get; set; } = "";
+
+        /// <summary>
+        /// UTC instant when <see cref="AccessToken"/> expires, or <c>null</c> when it does not expire.
+        /// When the context also has <see cref="WebApiAuthentication"/> credentials, an expired authorization is replaced
+        /// by a new one before sending the request.
+        /// </summary>
+        public DateTimeOffset? ExpiresAt { get; set; }
     }
 }

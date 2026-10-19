@@ -8,7 +8,7 @@ Cliente HTTP para consumir APIs REST (en especial los microservicios DS), los co
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.WebApi" Version="8.4.0" />
+<PackageReference Include="DS.Foundation.WebApi" Version="8.5.0" />
 ```
 
 ## Registro
@@ -37,9 +37,12 @@ builder.Services.AddScoped<ISystemNotifier, SlackNotifier>(); // usa IOptionsSna
 | `Parameters` | `Dictionary<string,string>` | vacío | No (`TENANT-CODE` se usa en los logs) |
 | `KeepSendRecords` / `KeepDataRecords` | `bool` | `false` | No |
 | `Authentication` (solo `WebApiClientContext`) | `WebApiAuthentication` (`Username`, `Password`) | `null` | No |
-| `Authorization` (solo `WebApiClientContext`) | `WebApiAuthorization` (`Key`, `Type`, `AccessToken`) | `null` | No |
+| `Authorization` (solo `WebApiClientContext`) | `WebApiAuthorization` (`Key`, `Type`, `AccessToken`, `ExpiresAt`) | `null` | No |
+| `TimeProvider` | `TimeProvider` | `TimeProvider.System` | No (reemplazar en pruebas para controlar el vencimiento de los tokens) |
 
-Con `Authorization` cargada, cada request lleva ese encabezado: si `Type` es `Bearer`, `Authorization: Bearer <AccessToken>`; si no, `<Key>: <AccessToken>`. Si solo hay `Authentication`, el primer request llama a `Authorizer.Authorize(usuario, contraseña)` y guarda el token obtenido.
+Con `Authorization` cargada, cada request lleva ese encabezado: si `Type` es `Bearer`, `Authorization: Bearer <AccessToken>`; si no, `<Key>: <AccessToken>`. Si hay `Authentication`, el request llama a `Authorizer.Authorize(usuario, contraseña)` cuando todavía no hay token o cuando el token vence en menos de 30 segundos (`ExpiresAt`), y guarda el token nuevo. `WebApiOAuth2Authorizer` calcula `ExpiresAt` a partir de `expires_in`; un token sin `ExpiresAt` no vence. Si el login falla no se guarda nada y el request sale sin encabezado de autorización; el siguiente request vuelve a intentar el login.
+
+`WebApiClientContext.Clone()` copia `BagContainer` en lugar de compartirlo: use un clon por hilo cuando necesite consumir la misma API en paralelo.
 
 ### `SlackOptions`
 
@@ -48,6 +51,9 @@ Con `Authorization` cargada, cada request lleva ese encabezado: si `Type` es `Be
 | `WebhookUrl` | `string` | `""` | Sí (sin valor, `SendMessage` devuelve `false`) |
 | `MaxRetries` | `int` | `3` | No |
 | `RetryDelayMilliseconds` | `int` | `1000` | No |
+| `TimeoutSeconds` | `int` | `10` | No (límite de cada intento) |
+
+`SendMessageAsync(mensaje, cancellationToken)` no bloquea el hilo; `SendMessage` es la versión sincrónica. Ambos devuelven `false` si Slack no responde 200 tras `MaxRetries` intentos, y como máximo tardan `MaxRetries × TimeoutSeconds` más las pausas entre intentos.
 
 ## Uso
 
@@ -97,7 +103,9 @@ var pedido = await consumer.SendAsJsonAsync(new WebApiRequest("/api/pedidos/1", 
 context.Logger = new FileSystemWebApiLogger(@"C:\logs\webapi"); // un JSON por request: <ruta>/<tenant>/<yyyy_MM_dd>/<endpoint>/
 ```
 
-`MemoryWebApiLogger` guarda los eventos en memoria (para depuración).
+`MemoryWebApiLogger` guarda los eventos en memoria (para depuración) y admite requests concurrentes.
+
+Si el logger lanza una excepción, se ignora: un fallo de registro no hace fallar el request.
 
 ## Errores frecuentes
 
@@ -105,7 +113,8 @@ context.Logger = new FileSystemWebApiLogger(@"C:\logs\webapi"); // un JSON por r
 |---|---|---|
 | `ArgumentNullException` en `WebApiClient<T>.SendAsJson` | El request falló (red, timeout, DNS): `WebApiClient` registra el error en el logger y devuelve contenido `null`, que no se puede deserializar | Revisar el logger del contexto; usar `WebApiConsumer<T>.SendAsJsonAsync` si necesita la excepción original |
 | `JsonException` al deserializar | La respuesta no es JSON (por ejemplo, una página de error HTML) o no coincide con `T` | Verificar el endpoint y el tipo de respuesta |
-| 401 con `Authentication` cargada | `Authorizer` es `null` o el login falló: un login fallido devuelve un token vacío sin lanzar excepción | Configurar `Authorizer` y verificar las credenciales |
+| 401 con `Authentication` cargada | El login falló: el autorizador devuelve un token vacío sin lanzar excepción y el request sale sin autorización | Verificar las credenciales y el endpoint del autorizador |
+| `InvalidOperationException: ... no Authorizer` | Hay `Authentication` pero `Authorizer` es `null` | Configurar `Authorizer` |
 | URL mal formada | `BaseUrl` y el endpoint se concatenan sin separador | Terminar `BaseUrl` sin `/` y comenzar el endpoint con `/` |
 
 ## Qué no hacer

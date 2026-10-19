@@ -4,6 +4,10 @@ Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompa
 
 ## 8.5.0 - 2026-10-19
 
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation` 8.4.1.
+
 ### Agregado
 
 - `DatabaseAccessPointFactory.TrustServerCertificate`: permite desactivar `TrustServerCertificate` en las cadenas de SQL Server. Por defecto sigue en `true`.

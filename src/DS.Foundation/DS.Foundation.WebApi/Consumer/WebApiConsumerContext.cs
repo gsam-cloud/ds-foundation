@@ -27,6 +27,11 @@ namespace DS.Foundation.WebApi.Consumer
             }
         }
 
+        internal void ContinueSendIdsFrom(WebApiConsumerContext other)
+        {
+            Interlocked.Exchange(ref _id, Interlocked.Read(ref other._id));
+        }
+
         protected int _timeout;
 
         public WebApiConsumerContext(int timeout = 360)
@@ -78,6 +83,11 @@ namespace DS.Foundation.WebApi.Consumer
         /// Un logger interno que si existe se puede implementar el envio de información de log a diversos destinos
         /// </summary>
         public IWebApiLogger Logger { get; set; } = new NopWebApiLogger();
+
+        /// <summary>
+        /// Clock used to compute and check access token expiration. Defaults to <see cref="System.TimeProvider.System"/>.
+        /// </summary>
+        public System.TimeProvider TimeProvider { get; set; } = System.TimeProvider.System;
 
         /// <summary>
         /// Especifica el nivel de log a partir del cual loggea información

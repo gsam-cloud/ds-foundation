@@ -60,7 +60,10 @@ namespace DS.Foundation.WebApi.Consumer
                 }
                 dataRecord.Value = result;
 
-                this.context.BagContainer.Add(dataRecord.Key, dataRecord);
+                lock (this.context.BagContainer)
+                {
+                    this.context.BagContainer.Add(dataRecord.Key, dataRecord);
+                }
             }
 
             return result;

@@ -1,0 +1,9 @@
+DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.get -> System.DateTimeOffset?
+DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.get -> System.TimeProvider
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.set -> void
+DS.Foundation.WebApi.Notification.SlackNotifier.SendMessageAsync(string message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>
+DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.get -> int
+DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.get -> System.DateTimeOffset?
+DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.set -> void
