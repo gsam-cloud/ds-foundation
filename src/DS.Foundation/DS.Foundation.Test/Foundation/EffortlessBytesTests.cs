@@ -32,6 +32,45 @@ namespace DS.Foundation.Test.FoundationTests
         }
 
         [Fact]
+        public void EncryptAndDecryptToFile_OverwriteALongerExistingFile()
+        {
+            var key = Bytes.GenerateKey();
+            var iv = Bytes.GenerateIV();
+            var clearFile = WriteClearFile();
+            var encryptedFile = FilePath("encrypted.bin");
+            var decryptedFile = FilePath("decrypted.bin");
+            File.WriteAllBytes(encryptedFile, new byte[4096]);
+            File.WriteAllBytes(decryptedFile, new byte[4096]);
+
+            Bytes.Encrypt(clearFile, encryptedFile, key, iv);
+            Bytes.Decrypt(encryptedFile, decryptedFile, key, iv);
+
+            Assert.Equal(Bytes.Encrypt(ClearData, key, iv).Length, new FileInfo(encryptedFile).Length);
+            Assert.Equal(ClearData, Bytes.Decrypt(File.ReadAllBytes(encryptedFile), key, iv));
+            Assert.Equal(ClearData, File.ReadAllBytes(decryptedFile));
+        }
+
+        [Fact]
+        public void DsCryptographyService_IgnoresTheProcessWidePaddingAndCipherMode()
+        {
+            var options = new DS.Foundation.Configuration.Options.CryptographyOptions
+            {
+                Key = Bytes.ByteArrayToHex(Bytes.GenerateKey()),
+                InitializationVector = Bytes.ByteArrayToHex(Bytes.GenerateIV()),
+            };
+            var service = new DS.Foundation.Security.Cryptography.DsCryptographyService(Microsoft.Extensions.Options.Options.Create(options));
+            var cipherWithDefaults = service.Encrypt("Texto");
+
+            Assert.True(Bytes.SetPaddingAndCipherModes(PaddingMode.PKCS7, CipherMode.ECB));
+            var cipherWhileChanged = service.Encrypt("Texto");
+            Assert.Equal("Texto", service.Decrypt(cipherWithDefaults));
+
+            Bytes.ResetPaddingAndCipherModes();
+            Assert.Equal("Texto", DS.Foundation.Security.Cryptography.Effortless.Effortless.Net.Encryption.Strings.Decrypt(
+                cipherWhileChanged, Bytes.HexToByteArray(options.Key), Bytes.HexToByteArray(options.InitializationVector)));
+        }
+
+        [Fact]
         public void GenerateKeyAndIV_ReturnSizesForTheKeySize()
         {
             Assert.Equal(32, Bytes.GenerateKey().Length);

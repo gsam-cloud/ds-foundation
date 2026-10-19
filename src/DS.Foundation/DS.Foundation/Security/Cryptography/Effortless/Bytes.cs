@@ -18,15 +18,37 @@ namespace DS.Foundation.Security.Cryptography.Effortless
 
         private const int BufferLen = 4096;
         private static readonly RNGCryptoServiceProvider Rng = new RNGCryptoServiceProvider();
-        private static PaddingMode _paddingMode = PaddingMode.ISO10126;
-        private static CipherMode _cipherMode = CipherMode.CBC;
+        internal const PaddingMode DefaultPaddingMode = PaddingMode.ISO10126;
+        internal const CipherMode DefaultCipherMode = CipherMode.CBC;
 
-        public static void ResetPaddingAndCipherModes()
+        private sealed class CipherSettings
         {
-            _paddingMode = PaddingMode.ISO10126;
-            _cipherMode = CipherMode.CBC;
+            public CipherSettings(PaddingMode paddingMode, CipherMode cipherMode)
+            {
+                PaddingMode = paddingMode;
+                CipherMode = cipherMode;
+            }
+
+            public PaddingMode PaddingMode { get; }
+            public CipherMode CipherMode { get; }
         }
 
+        private static volatile CipherSettings _settings = new CipherSettings(DefaultPaddingMode, DefaultCipherMode);
+
+        /// <summary>
+        ///     Restores the process-wide padding (ISO10126) and cipher mode (CBC) used by the overloads that don't receive them.
+        /// </summary>
+        public static void ResetPaddingAndCipherModes()
+        {
+            _settings = new CipherSettings(DefaultPaddingMode, DefaultCipherMode);
+        }
+
+        /// <summary>
+        ///     Changes the padding and cipher mode for the whole process: it affects every caller of <see cref="Bytes"/> and
+        ///     <see cref="Effortless.Net.Encryption.Strings"/>, but not <see cref="T:DS.Foundation.Security.Cryptography.DsCryptographyService"/>,
+        ///     which always uses ISO10126 and CBC.
+        /// </summary>
+        /// <returns>False, without changing anything, if the combination is not supported.</returns>
         public static bool SetPaddingAndCipherModes(PaddingMode paddingMode, CipherMode cipherMode)
         {
             if (paddingMode == PaddingMode.PKCS7 && (cipherMode == CipherMode.OFB || cipherMode == CipherMode.CTS))
@@ -38,20 +60,25 @@ namespace DS.Foundation.Security.Cryptography.Effortless
             if (paddingMode == PaddingMode.ISO10126 && (cipherMode == CipherMode.OFB || cipherMode == CipherMode.CTS))
                 return false; // invalid
 
-            _paddingMode = paddingMode;
-            _cipherMode = cipherMode;
+            _settings = new CipherSettings(paddingMode, cipherMode);
 
             return true;
         }
 
         private static RijndaelManaged GetRijndaelManaged(byte[] key, byte[] iv, KeySize keySize)
         {
+            var settings = _settings;
+            return GetRijndaelManaged(key, iv, keySize, settings.PaddingMode, settings.CipherMode);
+        }
+
+        private static RijndaelManaged GetRijndaelManaged(byte[] key, byte[] iv, KeySize keySize, PaddingMode paddingMode, CipherMode cipherMode)
+        {
             var rm = new RijndaelManaged
             {
                 KeySize = (int)keySize,
                 BlockSize = 128,
-                Padding = _paddingMode,
-                Mode = _cipherMode
+                Padding = paddingMode,
+                Mode = cipherMode
             };
 
             if (key != null)
@@ -136,6 +163,12 @@ namespace DS.Foundation.Security.Cryptography.Effortless
         /// </summary>
         public static byte[] Encrypt(byte[] clearData, byte[] key, byte[] iv, KeySize keySize)
         {
+            var settings = _settings;
+            return Encrypt(clearData, key, iv, keySize, settings.PaddingMode, settings.CipherMode);
+        }
+
+        internal static byte[] Encrypt(byte[] clearData, byte[] key, byte[] iv, KeySize keySize, PaddingMode paddingMode, CipherMode cipherMode)
+        {
             if (clearData == null || clearData.Length <= 0) throw new ArgumentNullException(nameof(clearData));
             if (key == null || key.Length <= 0) throw new ArgumentNullException(nameof(key));
             if (iv == null || iv.Length <= 0) throw new ArgumentNullException(nameof(iv));
@@ -147,7 +180,7 @@ namespace DS.Foundation.Security.Cryptography.Effortless
             // We are going to use Rijndael because it is strong and available on all platforms.
             // You can use other algorithms, to do so substitute the next line with something like
             // TripleDES alg = TripleDES.Create();
-            using (var alg = GetRijndaelManaged(key, iv, keySize))
+            using (var alg = GetRijndaelManaged(key, iv, keySize, paddingMode, cipherMode))
             {
                 // Create a CryptoStream through which we are going to be pumping our data.
                 // CryptoStreamMode.Write means that we are going to be writing data to the stream and the
@@ -182,7 +215,7 @@ namespace DS.Foundation.Security.Cryptography.Effortless
             if (alg == null) throw new ArgumentNullException(nameof(alg));
 
             // First we are going to open the file streams
-            using (var fsOut = new FileStream(encryptedFileOut, FileMode.OpenOrCreate, FileAccess.Write))
+            using (var fsOut = new FileStream(encryptedFileOut, FileMode.Create, FileAccess.Write))
             {
                 // Now create a crypto stream through which we are going to be pumping data.
                 // Our encryptedFileOut is going to be receiving the encrypted bytes.
@@ -337,6 +370,12 @@ namespace DS.Foundation.Security.Cryptography.Effortless
         /// </summary>
         public static byte[] Decrypt(byte[] cipherData, byte[] key, byte[] iv, KeySize keySize)
         {
+            var settings = _settings;
+            return Decrypt(cipherData, key, iv, keySize, settings.PaddingMode, settings.CipherMode);
+        }
+
+        internal static byte[] Decrypt(byte[] cipherData, byte[] key, byte[] iv, KeySize keySize, PaddingMode paddingMode, CipherMode cipherMode)
+        {
             if (cipherData == null) throw new ArgumentNullException(nameof(cipherData));
             if (key == null || key.Length <= 0) throw new ArgumentNullException(nameof(key));
             if (iv == null || iv.Length <= 0) throw new ArgumentNullException(nameof(iv));
@@ -350,7 +389,7 @@ namespace DS.Foundation.Security.Cryptography.Effortless
                 // We are going to use Rijndael because it is strong and available on all platforms.
                 // You can use other algorithms, to do so substitute the next line with something like
                 // TripleDES alg = TripleDES.Create();
-                using (var alg = GetRijndaelManaged(key, iv, keySize))
+                using (var alg = GetRijndaelManaged(key, iv, keySize, paddingMode, cipherMode))
                 {
                     // Create a CryptoStream through which we are going to be pumping our data.
                     // CryptoStreamMode.Write means that we are going to be writing data to the stream
@@ -427,7 +466,7 @@ namespace DS.Foundation.Security.Cryptography.Effortless
             // First we are going to open the file streams
             using (var fsIn = new FileStream(encryptedFileIn, FileMode.Open, FileAccess.Read))
             {
-                using (var fsOut = new FileStream(clearFileOut, FileMode.OpenOrCreate, FileAccess.Write))
+                using (var fsOut = new FileStream(clearFileOut, FileMode.Create, FileAccess.Write))
                 {
                     using (var alg = GetRijndaelManaged(key, iv, keySize))
                     {

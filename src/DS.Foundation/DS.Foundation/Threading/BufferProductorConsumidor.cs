@@ -10,38 +10,41 @@ namespace DS.Foundation.Threading
     /// <summary>
     /// Esta clase se utiliza para generar un buffer en memoria de n elementos.
     /// Sirve para transmitir datos entre dos procesos, sin perdidad de informacion con el minimo bloque entre procesos.
+    /// Es seguro usarla desde varios hilos productores y consumidores a la vez.
     /// </summary>
     public class BufferProductorConsumidor<T>
     {
         /// <summary>
         /// buffer interno.
         /// </summary>
-        private T[] buffer;
+        private readonly T[] buffer;
+
+        private readonly object sincronizacion = new object();
 
         /// <summary>
-        /// Puntero al slot donde se va a poner el proximo elemento.
+        /// Posicion del proximo elemento a sacar.
         /// </summary>
-        private int p = 0;
+        private int inicio = 0;
 
         /// <summary>
-        /// Puntero al slot de donde se va a sacar el proximo elemento.
+        /// Cantidad de elementos guardados.
         /// </summary>
-        private int s = 0;
+        private int cantidad = 0;
 
         /// <summary>
         /// constante que indica la cantidad de elementos que se consumen por vez.
         /// </summary>
-        private int k = 0;
+        private readonly int k = 0;
 
         /// <summary>
         /// cantidad de elementos del buffer.
         /// </summary>
-        private int n = 0;
+        private readonly int n = 0;
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="n">Cantidad maxima de elementos que puede guardar el buffer</param>
+        /// <param name="n">Cantidad de slots del buffer; guarda como maximo n - 1 elementos.</param>
         /// <param name="k">inica la cantidad de elemtos que se consumen por vez, si no existe esa cantidad de elementos se postega hasta que se cumpla la condicion</param>
         public BufferProductorConsumidor(int n, int k)
         {
@@ -57,17 +60,10 @@ namespace DS.Foundation.Threading
         /// <returns></returns>
         public T[] SacarTodos()
         {
-            int d = this.Distancia;
-            IList<T> elementos = new List<T>();
-
-            for (int i = 0; i < d; i++)
+            lock (sincronizacion)
             {
-                uint ss = (uint)Interlocked.Increment(ref s);
-                elementos.Add(buffer[ss % n]);
+                return SacarSinBloqueo(cantidad);
             }
-
-
-            return elementos.ToArray();
         }
 
 
@@ -77,42 +73,32 @@ namespace DS.Foundation.Threading
         /// <returns>Los k elementos, o un arreglo vacío si el buffer tiene menos de k.</returns>
         public T[] Sacar()
         {
-            int d = this.Distancia;
-            IList<T> elementos = new List<T>();
-
-            if (d >= k)
+            lock (sincronizacion)
             {
-                for (int i = 0; i < k; i++)
-                {
-                    uint ss = (uint)Interlocked.Increment(ref s);
-                    elementos.Add(buffer[ss % n]);
-                }
+                return k > 0 && cantidad >= k ? SacarSinBloqueo(k) : new T[0];
             }
-            else
-            {
-                elementos = new T[0];
-            }
-
-            return elementos.ToArray();
         }
 
 
         /// <summary>
-        /// Agrega un elemento al buffer, si el buffer está lleno, lo descarta y loguea en el event viewer
+        /// Agrega un elemento al buffer. Si el buffer está lleno (n - 1 elementos), lo descarta.
         /// </summary>
         /// <param name="elemento">Elemento a agregar a buffer.</param>
         /// <returns>True si pudo agregar el elemento, o false si fue descartado.</returns>
         public bool Poner(T elemento)
         {
-            if (!EstaLleno())
+            lock (sincronizacion)
             {
-                uint pp = (uint)Interlocked.Increment(ref p);
-                buffer[pp % n] = elemento;
+                if (cantidad >= n - 1)
+                {
+                    return false;
+                }
+
+                buffer[(inicio + cantidad) % n] = elemento;
+                cantidad++;
 
                 return true;
             }
-
-            return false;
         }
 
         /// <summary>
@@ -122,30 +108,27 @@ namespace DS.Foundation.Threading
         {
             get
             {
-                int d;
-
-                if (p >= s)
+                lock (sincronizacion)
                 {
-                    d = p - s;
+                    return cantidad;
                 }
-                else
-                {
-                    d = n - (p - s);
-                }
-
-                return d;
             }
         }
 
-        private bool EstaLleno()
+        private T[] SacarSinBloqueo(int cuantos)
         {
-            return Distancia == (n - 1);
-        }
+            var elementos = new T[cuantos];
 
-        private bool EstaVacio()
-        {
-            return p == s;
-        }
+            for (int i = 0; i < cuantos; i++)
+            {
+                elementos[i] = buffer[inicio];
+                buffer[inicio] = default(T);
+                inicio = (inicio + 1) % n;
+            }
 
+            cantidad -= cuantos;
+
+            return elementos;
+        }
     }
 }

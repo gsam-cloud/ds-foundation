@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using DS.Foundation.Configuration.Options;
 using DS.Foundation.Services.Extensions;
 using Microsoft.Extensions.Options;
@@ -38,14 +39,32 @@ namespace DS.Foundation.Security.Cryptography
             return Bytes.ByteArrayToHex(Hash.Create(HashType.SHA1, text));
         }
 
+        /// <summary>
+        /// Encrypts the UTF-16 bytes of <paramref name="text"/> with AES-256 (CBC, ISO10126 padding) and returns Base64.
+        /// Not affected by <see cref="Bytes.SetPaddingAndCipherModes"/>.
+        /// </summary>
+        /// <exception cref="ArgumentNullException"><paramref name="text"/> is null or empty.</exception>
         public string Encrypt(string text)
         {
-            return Strings.Encrypt(text, _key, _initializationVector);
+            if (string.IsNullOrEmpty(text)) throw new ArgumentNullException(nameof(text));
+
+            var cipherData = Bytes.Encrypt(Encoding.Unicode.GetBytes(text), _key, _initializationVector,
+                Bytes.KeySize.Default, Bytes.DefaultPaddingMode, Bytes.DefaultCipherMode);
+            return Convert.ToBase64String(cipherData);
         }
 
+        /// <summary>
+        /// Decrypts a value produced by <see cref="Encrypt"/>. Not affected by <see cref="Bytes.SetPaddingAndCipherModes"/>.
+        /// </summary>
+        /// <exception cref="ArgumentNullException"><paramref name="text"/> is null or empty.</exception>
+        /// <exception cref="System.Security.Cryptography.CryptographicException">The text was encrypted with another key or IV.</exception>
         public string Decrypt(string text)
         {
-            return Strings.Decrypt(text, _key, _initializationVector);
+            if (string.IsNullOrEmpty(text)) throw new ArgumentNullException(nameof(text));
+
+            var clearData = Bytes.Decrypt(Convert.FromBase64String(text), _key, _initializationVector,
+                Bytes.KeySize.Default, Bytes.DefaultPaddingMode, Bytes.DefaultCipherMode);
+            return Encoding.Unicode.GetString(clearData);
         }
 
         private static byte[] ParseHex(string value, string name, int expectedLength)

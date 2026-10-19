@@ -10,7 +10,7 @@ Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`System
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation" Version="8.4.0" />
+<PackageReference Include="DS.Foundation" Version="8.4.1" />
 ```
 
 ## Registro
@@ -180,14 +180,15 @@ IList<int> lote = cola.Dequeue(100);            // hasta 100 elementos
 
 using (var cmd = new RunCmd("git", "status"))
 {
-    int exitCode = cmd.Execute();
-    string salida = cmd.GetOutput();
+    int exitCode = cmd.Execute();   // espera a que termine; -1 si no pudo iniciarse
+    string salida = cmd.GetOutput(); // salida estándar; la de errores se descarta
 }
 
 DateTimeRange hoy = DateTimeRange.GetTodayDateTimeRange();
 DateTimeRange semana = DateTimeRange.GetThisWeekDateTimeRange(); // lunes 00:00:00 a domingo 23:59:59
 string base64 = StringCodeConverter.ToBase64("texto");
 
+// Seguro entre hilos; guarda hasta n - 1 elementos y Poner devuelve false si está lleno.
 var buffer = new BufferProductorConsumidor<string>(n: 100, k: 10);
 buffer.Poner("evento");
 string[] loteDeDiez = buffer.Sacar();   // 10 elementos, o vacío si todavía hay menos de 10

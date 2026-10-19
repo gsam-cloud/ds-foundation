@@ -2,6 +2,16 @@
 
 Versionado según [SemVer](https://semver.org/lang/es/): mayor = cambios incompatibles, menor = funcionalidad nueva compatible, parche = correcciones y documentación.
 
+## 8.4.1 - 2026-10-19
+
+### Corregido
+
+- `BufferProductorConsumidor` es seguro con varios productores y consumidores a la vez. Antes un consumidor podía leer un elemento todavía no escrito, dos productores podían pisarse, y los contadores desbordaban después de 2³¹ inserciones. La capacidad sigue siendo n - 1 elementos.
+- `RunCmd.Execute` ya no se cuelga cuando el programa escribe mucho en la salida de errores (ahora se lee y se descarta), y espera a que el programa termine antes de devolver el código de salida.
+- `DateTimeRange.GetDateTimeRange` cuenta los días entre las fechas sin tener en cuenta la hora: de las 23:00 de un día a la 01:00 del siguiente devuelve los dos días, no uno.
+- `Bytes.Encrypt` y `Bytes.Decrypt` hacia un archivo reemplazan el archivo existente. Antes, si ya existía y era más largo, quedaban sus bytes viejos al final.
+- `DsCryptographyService` siempre cifra con ISO10126 y CBC: `Bytes.SetPaddingAndCipherModes` ya no lo afecta. Sin cambios para quien no llama a ese método. `Bytes` lee el padding y el modo como un par, así que un cambio concurrente ya no puede dejar una combinación mezclada.
+
 ## 8.4.0 - 2026-10-19
 
 ### Agregado

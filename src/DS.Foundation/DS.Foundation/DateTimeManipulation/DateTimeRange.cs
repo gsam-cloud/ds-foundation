@@ -41,10 +41,13 @@ namespace DS.Foundation.DateTimeManipulation
             return range;
         }
 
+        /// <summary>
+        /// Creates a range from 00:00:00 of the start date to 23:59:59 of the end date. The time of day of both dates is ignored.
+        /// </summary>
         public static DateTimeRange GetDateTimeRange(DateTime startDate, DateTime endDate)
         {
-            var span = endDate.Subtract(startDate);
-            var range = GetDateTimeRangeFrom(startDate, span.Days);
+            var days = (endDate.Date - startDate.Date).Days;
+            var range = GetDateTimeRangeFrom(startDate, days);
             return range;
         }
 

@@ -29,16 +29,22 @@ namespace DS.Foundation
             info.CreateNoWindow = true;
         }
 
+        /// <summary>
+        /// Runs the program, waits for it to exit, and captures its standard output (see <see cref="GetOutput"/>).
+        /// Standard error is read and discarded so the program cannot block on a full pipe.
+        /// </summary>
+        /// <returns>The exit code, or -1 if the process could not be started.</returns>
         public int Execute()
         {
             this.process = Process.Start(info);
 
             if (process != null)
             {
-                var sw = process.StandardInput;
-                var sr = process.StandardOutput;
-                sw.Close();
-                output = sr.ReadToEnd();
+                process.ErrorDataReceived += (sender, e) => { };
+                process.BeginErrorReadLine();
+                process.StandardInput.Close();
+                output = process.StandardOutput.ReadToEnd();
+                process.WaitForExit();
                 return process.ExitCode;
             }
 
