@@ -10,7 +10,7 @@ Emisión y validación de JWT firmados con HMAC-SHA256, el modelo de usuario aut
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="8.4.1" />
+<PackageReference Include="DS.Foundation.Authentication" Version="8.4.2" />
 ```
 
 ## Registro
@@ -187,6 +187,60 @@ List<string> rolesEnCrm = helper.GetApplicationRoles("CRM"); // vacía si no hay
 UserToken token = UserTokenMapper.FromClaimsPrincipal(principal); // null si no está autenticado
 ```
 
+### Replicar el JWT en una cookie (login MVC)
+
+Las aplicaciones MVC que validan el JWT de DS.Security en el login y después trabajan con una cookie deben armar la identidad de la cookie con `UserTokenMapper.ToClaims` o `UserTokenMapper.ToClaimsPrincipal`. Es la forma recomendada: producen exactamente los mismos claims y en el mismo formato que `CreateJwtFromToken`, así que `UserHelper` (`Roles`, `ApplicationRoles`, `GetApplicationRoles`), `UserTokenMapper.FromClaimsPrincipal` y el menú de `DS.Foundation.WebApp` (`MainMenuOptions.ApplicationCode`) funcionan igual sobre la cookie que sobre el JWT.
+
+```csharp
+using DS.Foundation.Authentication;
+using DS.Foundation.Authentication.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+public class AccountController : Controller
+{
+    private readonly JsonWebTokenService _jsonWebTokenService;
+
+    public AccountController(JsonWebTokenService jsonWebTokenService) => _jsonWebTokenService = jsonWebTokenService;
+
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> Login(string jwt, string returnUrl)
+    {
+        if (!_jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken userToken))
+        {
+            return Unauthorized();
+        }
+
+        var principal = UserTokenMapper.ToClaimsPrincipal(userToken, CookieAuthenticationDefaults.AuthenticationScheme);
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+        return LocalRedirect(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl);
+    }
+}
+```
+
+Si la aplicación agrega claims propios, parta de `ToClaims`:
+
+```csharp
+var claims = new List<Claim>(UserTokenMapper.ToClaims(userToken))
+{
+    new Claim("Nickname", nickname),
+};
+var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
+```
+
+`ToClaims` devuelve, en orden:
+
+- `ClaimTypes.NameIdentifier` (`UserId`), `ClaimTypes.Name` (`Username`) y `ClaimTypes.GroupSid` (`TenantCode`). Un valor `null` se escribe como texto vacío.
+- Un `ClaimTypes.Role` por rol general, recortado, sin vacíos ni repetidos (sin distinguir mayúsculas). Un valor con `|` se separa en varios roles.
+- Un claim `UserTokenMapper.ApplicationRolesClaimType` (`"ApplicationRoles"`) por cada entrada de `ApplicationRoles`, con el JSON de `UserApplicationRole` (`{"A":"COM","R":["COMPRADOR"]}`) y tipo de valor `JsonClaimValueTypes.Json`. No se fusionan al escribir: las entradas repetidas con distinto casing se fusionan al leer.
+
+`UserCode` no se escribe porque al leer se toma de `UserId`. `ToClaims` lanza `ArgumentNullException` si el token es `null`. `ToClaimsPrincipal` además lanza `ArgumentException` si `authenticationType` está vacío, porque una identidad sin tipo de autenticación no queda autenticada y `FromClaimsPrincipal` devolvería `null`.
+
 ### Validar una API key
 
 ```csharp
@@ -212,6 +266,7 @@ bool valida = apiKeyValidator.IsValid(apiKeyRecibida); // compara con System:Api
 - No usar `JsonWebTokenService.CreateTokenFromJwt`: está obsoleto y lanza `SecurityTokenValidationException` en lugar de devolver `false`. Use `TryValidateAndCreateUserToken`.
 - No usar `OmniLayerCookieService.GetCurrentJwt()`: devuelve siempre una cadena vacía.
 - No leer los claims de un JWT sin validarlo antes.
+- No armar a mano los claims de una cookie ni serializar `ApplicationRoles` por su cuenta, ni repetir el literal `"ApplicationRoles"`: use `UserTokenMapper.ToClaims` o `ToClaimsPrincipal` y, si necesita el tipo de claim, `UserTokenMapper.ApplicationRolesClaimType`. Si el formato cambia en una versión futura, el código propio deja de funcionar sin ningún error visible.
 - No empezar a emitir con un emisor nuevo antes de que todas las aplicaciones que validan los tokens lo acepten.
 
 ## Cambios

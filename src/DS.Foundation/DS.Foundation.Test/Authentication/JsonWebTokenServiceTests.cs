@@ -267,6 +267,43 @@ namespace DS.Foundation.Test.AuthenticationTests
             Assert.Throws<InvalidOperationException>(() => JwtTestSupport.CreateService(options).CreateJwtFromToken(CreateUserToken(), JwtTestSupport.Issuer));
         }
 
+        [Fact]
+        public void CreateJwtFromToken_WritesTheSameClaimsAsBeforeToClaims()
+        {
+            var token = CreateUserToken();
+            token.Roles = new List<string> { "admin", "ventas" };
+            token.ApplicationRoles = new List<UserApplicationRole>
+            {
+                new UserApplicationRole { ApplicationCode = "COM", Roles = new List<string> { "COMPRADOR", "APROBADOR" } },
+                new UserApplicationRole { ApplicationCode = "CRM", Roles = new List<string> { "SELLER" } },
+            };
+
+            // Claims as built by JsonWebTokenService before 8.4.2, when it did not use UserTokenMapper.ToClaims.
+            var legacyClaims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
+                new Claim(ClaimTypes.Name, token.Username),
+                new Claim(ClaimTypes.GroupSid, token.TenantCode),
+            };
+            legacyClaims.AddRange(token.Roles.Select(role => new Claim(ClaimTypes.Role, role)));
+            legacyClaims.AddRange(token.ApplicationRoles.Select(applicationRole => new Claim(
+                "ApplicationRoles", System.Text.Json.JsonSerializer.Serialize(applicationRole), JsonClaimValueTypes.Json)));
+
+            var current = new JsonWebToken(JwtTestSupport.CreateService().CreateJwtFromToken(token));
+            var legacy = new JsonWebToken(JwtTestSupport.CreateJwt(legacyClaims));
+
+            Assert.Equal(UserClaims(legacy), UserClaims(current));
+        }
+
+        private static List<(string Type, string Value, string ValueType)> UserClaims(JsonWebToken jwt)
+        {
+            var registered = new[] { "iss", "aud", "exp", "nbf", "iat" };
+            return jwt.Claims
+                .Where(claim => !registered.Contains(claim.Type))
+                .Select(claim => (claim.Type, claim.Value, claim.ValueType))
+                .ToList();
+        }
+
         private static string CreateJwtWithIssuer(string issuer) =>
             JwtTestSupport.CreateJwt(new[] { new Claim(ClaimTypes.Name, "jdoe") }, issuer);
 

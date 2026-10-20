@@ -24,8 +24,9 @@ namespace DS.Foundation.Authentication.Services
 
         /// <summary>
         /// Issues a JWT for <paramref name="token"/> with the issuer returned by
-        /// <see cref="JwtAuthenticationOptions.GetDefaultIssuer"/>.
+        /// <see cref="JwtAuthenticationOptions.GetDefaultIssuer"/>. The claims are those of <see cref="UserTokenMapper.ToClaims"/>.
         /// </summary>
+        /// <exception cref="ArgumentNullException"><paramref name="token"/> is null.</exception>
         /// <exception cref="InvalidOperationException">The options are invalid (see <see cref="JwtAuthenticationOptions.Validate"/>).</exception>
         public string CreateJwtFromToken(UserToken token)
         {
@@ -72,35 +73,9 @@ namespace DS.Foundation.Authentication.Services
 
         private string CreateJwt(UserToken token, string issuer)
         {
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
-                new Claim(ClaimTypes.Name, token.Username),
-                new Claim(ClaimTypes.GroupSid, token.TenantCode),
-            };
-
-            if (token.Roles != null)
-            {
-                foreach (var role in token.Roles.Where(role => !string.IsNullOrWhiteSpace(role)))
-                {
-                    claims.Add(new Claim(ClaimTypes.Role, role));
-                }
-            }
-
-            if (token.ApplicationRoles != null)
-            {
-                foreach (var applicationRole in token.ApplicationRoles)
-                {
-                    claims.Add(new Claim(
-                        UserTokenMapper.ApplicationRolesClaimType,
-                        JsonSerializer.Serialize(applicationRole),
-                        JsonClaimValueTypes.Json));
-                }
-            }
-
             var descriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(claims),
+                Subject = new ClaimsIdentity(UserTokenMapper.ToClaims(token)),
                 Issuer = issuer,
                 IssuedAt = DateTime.UtcNow,
                 Audience = _options.Audience,

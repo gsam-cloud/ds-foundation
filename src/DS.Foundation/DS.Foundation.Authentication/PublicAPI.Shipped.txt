@@ -1,4 +1,5 @@
 const DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SectionName = "System:Authentication:Jwt" -> string
+const DS.Foundation.Authentication.UserTokenMapper.ApplicationRolesClaimType = "ApplicationRoles" -> string
 DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator
 DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator.ApiKeyValidator(Microsoft.Extensions.Configuration.IConfiguration configuration) -> void
 DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator.IsValid(string apiKey) -> bool
@@ -73,4 +74,6 @@ static DS.Foundation.Authentication.Configuration.AuthenticationServiceCollectio
 static DS.Foundation.Authentication.Configuration.JwtTokenValidation.CreateValidationParameters(DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions options) -> Microsoft.IdentityModel.Tokens.TokenValidationParameters
 static DS.Foundation.Authentication.UserTokenMapper.FromClaimsPrincipal(System.Security.Claims.ClaimsPrincipal principal) -> DS.Foundation.Authentication.UserToken
 static DS.Foundation.Authentication.UserTokenMapper.FromJsonWebToken(Microsoft.IdentityModel.JsonWebTokens.JsonWebToken token) -> DS.Foundation.Authentication.UserToken
+static DS.Foundation.Authentication.UserTokenMapper.ToClaims(DS.Foundation.Authentication.UserToken token) -> System.Collections.Generic.IReadOnlyList<System.Security.Claims.Claim>
+static DS.Foundation.Authentication.UserTokenMapper.ToClaimsPrincipal(DS.Foundation.Authentication.UserToken token, string authenticationType) -> System.Security.Claims.ClaimsPrincipal
 static readonly DS.Foundation.Authentication.UserToken.AuthenticationObjectKey -> object

@@ -2,6 +2,21 @@
 
 Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
 
+## 8.4.2 - 2026-10-20
+
+### Agregado
+
+- `UserTokenMapper.ApplicationRolesClaimType` pasa a ser público (`"ApplicationRoles"`, mismo valor que antes).
+- `UserTokenMapper.ToClaims(UserToken)`: devuelve los mismos claims, en el mismo formato, que emite `JsonWebTokenService.CreateJwtFromToken`. Pensado para armar la identidad de la cookie en aplicaciones MVC sin repetir el formato de `ApplicationRoles`. Lanza `ArgumentNullException` si el token es `null`.
+- `UserTokenMapper.ToClaimsPrincipal(UserToken, string authenticationType)`: atajo que devuelve un `ClaimsPrincipal` autenticado para `SignInAsync`. Lanza `ArgumentException` si `authenticationType` está vacío.
+
+### Cambiado
+
+- `JsonWebTokenService.CreateJwtFromToken` arma los claims con `ToClaims`. Los tokens tienen los mismos claims que antes, con estas diferencias en casos borde, que no cambian lo que leen `TryValidateAndCreateUserToken`, `UserTokenMapper` ni `UserHelper` (ya normalizaban así al leer):
+  - Los roles generales se recortan y no se repiten (sin distinguir mayúsculas), y un rol con `|` se emite como varios claims.
+  - Una entrada `null` en `ApplicationRoles` ya no emite un claim con el valor `null`.
+  - `Username` o `TenantCode` en `null` se emiten como texto vacío en lugar de lanzar `ArgumentNullException`, y un token `null` lanza `ArgumentNullException` en lugar de `NullReferenceException`.
+
 ## 8.4.1 - 2026-10-20
 
 ### Agregado
