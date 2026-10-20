@@ -1,6 +1,6 @@
 # AGENTS.md
 Solution type: .NET class library (NuGet package)
-Version: 2.31
+Version: 2.32
 
 Agent instructions for this repository. Prefer the simplest design that correctly meets the requirement. Assume production software maintained by multiple developers for years.
 
@@ -152,6 +152,16 @@ Before decompiling an internal package, check these sources in order:
 3. The package `PublicAPI.Shipped.txt`, if it exists.
 4. The source code in the `ds-foundation` repository, at the branch or tag matching the referenced version (locally at `C:\repos\ds\ds-foundation` when available). Read it only; changes to DS.Foundation go in its own repository, never from the consuming project.
 5. Decompile with `ilspycmd` only as a last resort, with output under `artifacts/<topic>/`. Don't install it without asking. Report what was missing from the documentation so it can be fixed in the library.
+
+### Internal package versions
+
+Applies to DS.Foundation.* and any other package we publish. NuGet never re-downloads a version already in the global packages cache, so a local build with a published version number silently shadows the real package.
+
+- Never pack a local or test build with a version that is published or will be published. Use a prerelease suffix (`8.4.1-local.1`) and bump it on every local pack.
+- Only CI or the release workflow produces versions without a suffix. Published versions are immutable; never republish or overwrite one.
+- Pack local builds to a dedicated local feed folder registered as a package source. Never copy packages by hand into the global packages cache.
+- To consume a local build, reference the suffixed version explicitly in the consuming project, and revert to a published version before committing.
+- If an internal package behaves differently locally than in CI or Docker, compare the cached package with the published one first: the SHA512 of the published `.nupkg` against `<nuget-packages>/<id>/<version>/<id>.<version>.nupkg.sha512`. If they differ, delete only that `<id>/<version>` folder from the global cache and restore again.
 
 ### Must not
 
