@@ -23,6 +23,14 @@ namespace DS.Foundation.Test.AuthenticationTests
             ClockSkewSeconds = 0,
         };
 
+        public static JwtAuthenticationOptions CreateOptions(string issuer, params string[] validIssuers)
+        {
+            var options = CreateOptions();
+            options.Issuer = issuer;
+            options.ValidIssuers = validIssuers.ToList();
+            return options;
+        }
+
         public static JsonWebTokenService CreateService(JwtAuthenticationOptions options = null) =>
             new JsonWebTokenService(Options.Create(options ?? CreateOptions()));
 

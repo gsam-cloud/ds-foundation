@@ -8,7 +8,7 @@ Protege APIs ASP.NET Core con JWT Bearer emitidos por `DS.Foundation.Authenticat
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.4.1" />
+<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="8.4.3" />
 ```
 
 Trae `DS.Foundation.Authentication` como dependencia. Si la aplicación también lo referencia en forma directa, use la misma versión.
@@ -35,14 +35,43 @@ app.MapControllers().RequireAuthorization();
 `AddJwtBearerAuthentication`:
 
 - Llama a `AddJwtAuthentication`, valida `System:Authentication:Jwt` y lanza una excepción en el arranque si falta algún dato.
-- Registra el esquema `JwtBearerDefaults.AuthenticationScheme` validando firma, emisor, audiencia, expiración y algoritmo (solo HMAC-SHA256).
+- Registra el esquema `JwtBearerDefaults.AuthenticationScheme` con los parámetros de `JwtTokenValidation.CreateValidationParameters`: firma, emisor (cualquiera de `Issuer` y `ValidIssuers`), audiencia, expiración y algoritmo (solo HMAC-SHA256).
 - Registra `IHttpContextAccessor` y un `UserToken` **scoped** construido desde `HttpContext.User`. Es `null` cuando el request no está autenticado.
 
 `UseJwtBearerAuthorization(IApplicationBuilder, IConfiguration)` solo llama a `UseAuthorization()`; se mantiene por compatibilidad. `UseAuthentication()` siempre va antes de `UseAuthorization()`.
 
 ## Configuración
 
-Usa la sección `System:Authentication:Jwt` descripta en el README de `DS.Foundation.Authentication` (`Issuer`, `Audience`, `SecretKey` de al menos 32 bytes, `TokenLifetimeMinutes`, `ClockSkewSeconds`). Además:
+Usa la sección `System:Authentication:Jwt` descripta en el README de `DS.Foundation.Authentication` (`Issuer`, `ValidIssuers`, `Audience`, `SecretKey` de al menos 32 bytes, `TokenLifetimeMinutes`, `ClockSkewSeconds`).
+
+### Emisores aceptados
+
+El pipeline acepta tokens cuyo `iss` sea `Issuer` o cualquier entrada de `ValidIssuers`, sin configuración extra. Hace falta al menos una de las dos claves; si no, `AddJwtBearerAuthentication` lanza `InvalidOperationException: System:Authentication:Jwt:Issuer or System:Authentication:Jwt:ValidIssuers is required.` al arrancar. La comparación es exacta y distingue mayúsculas; un emisor no aceptado recibe 401.
+
+```json
+{
+  "System": {
+    "Authentication": {
+      "Jwt": {
+        "Issuer": "DS.Security",
+        "ValidIssuers": [ "https://security.example.com" ],
+        "Audience": "mi-sistema"
+      }
+    }
+  }
+}
+```
+
+```bash
+System__Authentication__Jwt__Issuer=DS.Security
+System__Authentication__Jwt__ValidIssuers__0=https://security.example.com
+```
+
+Una aplicación configurada solo con `Issuer` funciona igual que antes. Una configurada solo con `ValidIssuers` necesita 8.4.3 o posterior de este paquete (trae `DS.Foundation.Authentication` 8.4.1): las versiones anteriores exigen `Issuer` y fallan al arrancar.
+
+Para cambiar el emisor de los tokens: primero actualice el paquete y agregue el emisor nuevo a `ValidIssuers` en todas las aplicaciones y despliéguelas; recién después DS.Security empieza a emitir con ese emisor. El procedimiento completo está en el README de `DS.Foundation.Authentication` ("Cambiar el emisor de los tokens").
+
+### Otras claves
 
 | Clave | Tipo | Valor por defecto | Obligatoria |
 |---|---|---|---|
@@ -85,7 +114,8 @@ El cliente envía `X-Api-Key: <clave>`. Si falta o no coincide con `System:ApiKe
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `InvalidOperationException` al arrancar (`... is required` o `... at least 32 bytes`) | Configuración JWT incompleta | Completar `System:Authentication:Jwt` |
-| 401 con un token emitido por DS.Security | `Issuer`, `Audience` o `SecretKey` distintos a los del emisor, o token vencido | Usar la misma configuración que el emisor |
+| 401 con un token emitido por DS.Security | El `iss` del token no está en `Issuer` ni en `ValidIssuers` (se compara exacto, con mayúsculas), `Audience` o `SecretKey` distintos a los del emisor, o token vencido | Agregar el emisor a `ValidIssuers` y usar la misma `Audience` y `SecretKey` que el emisor |
+| `InvalidOperationException: ...:Issuer is required.` con solo `ValidIssuers` configurado | Versión anterior a 8.4.3 | Actualizar el paquete |
 | `UserToken` es `null` en el controlador | El endpoint permite anónimos o falta `UseAuthentication()` | Exigir autorización y respetar el orden del pipeline |
 | `InvalidOperationException: No service for type 'ApiKeyAuthorizationFilter'` | Se usó `[ApiKey]` sin registrar el filtro | Llamar a `AddApiKeyAuthentication()` |
 | 401 en todos los endpoints `[ApiKey]` | `System:ApiKey` vacía | Configurar la clave |

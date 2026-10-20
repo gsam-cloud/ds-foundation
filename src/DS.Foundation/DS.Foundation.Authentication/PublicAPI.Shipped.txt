@@ -10,6 +10,8 @@ DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Audience.get
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Audience.set -> void
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ClockSkewSeconds.get -> int
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ClockSkewSeconds.set -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.GetAcceptedIssuers() -> System.Collections.Generic.IReadOnlyList<string>
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.GetDefaultIssuer() -> string
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Issuer.get -> string
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Issuer.set -> void
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.JwtAuthenticationOptions() -> void
@@ -20,8 +22,11 @@ DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SecretKey.se
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.TokenLifetimeMinutes.get -> int
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.TokenLifetimeMinutes.set -> void
 DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.Validate() -> void
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ValidIssuers.get -> System.Collections.Generic.List<string>
+DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.ValidIssuers.set -> void
 DS.Foundation.Authentication.Configuration.JwtTokenValidation
 DS.Foundation.Authentication.Services.JsonWebTokenService
+DS.Foundation.Authentication.Services.JsonWebTokenService.CreateJwtFromToken(DS.Foundation.Authentication.UserToken token, string issuer) -> string
 DS.Foundation.Authentication.Services.JsonWebTokenService.CreateJwtFromToken(DS.Foundation.Authentication.UserToken token) -> string
 DS.Foundation.Authentication.Services.JsonWebTokenService.CreateTokenFromJwt(string jwt) -> DS.Foundation.Authentication.UserToken
 DS.Foundation.Authentication.Services.JsonWebTokenService.JsonWebTokenService(Microsoft.Extensions.Options.IOptions<DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions> options) -> void

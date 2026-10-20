@@ -165,6 +165,111 @@ namespace DS.Foundation.Test.AuthenticationTests
             Assert.Throws<InvalidOperationException>(() => JwtTestSupport.CreateService(options).TryValidateAndCreateUserToken(jwt, out _));
         }
 
+        [Fact]
+        public void OnlyIssuer_IssuesWithIssuerAndRejectsAnyOtherIssuer()
+        {
+            var service = JwtTestSupport.CreateService();
+
+            var jwt = service.CreateJwtFromToken(CreateUserToken());
+
+            Assert.Equal(JwtTestSupport.Issuer, new JsonWebToken(jwt).Issuer);
+            Assert.True(service.TryValidateAndCreateUserToken(jwt, out _));
+            Assert.False(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer("https://security.test"), out _));
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        public void OnlyValidIssuers_IssuesWithTheFirstEntryAndAcceptsAnyEntry(string issuer)
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(issuer, "", "https://security.test", "https://security2.test"));
+
+            var jwt = service.CreateJwtFromToken(CreateUserToken());
+
+            Assert.Equal("https://security.test", new JsonWebToken(jwt).Issuer);
+            Assert.True(service.TryValidateAndCreateUserToken(jwt, out var token));
+            Assert.Equal("jdoe", token.Username);
+            Assert.True(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer("https://security2.test"), out _));
+            Assert.False(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer(JwtTestSupport.Issuer), out _));
+        }
+
+        [Fact]
+        public void BothProperties_IssuesWithIssuerAndAcceptsEveryConfiguredIssuer()
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(JwtTestSupport.Issuer, "https://security.test", "https://security2.test"));
+
+            Assert.Equal(JwtTestSupport.Issuer, new JsonWebToken(service.CreateJwtFromToken(CreateUserToken())).Issuer);
+            Assert.True(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer(JwtTestSupport.Issuer), out _));
+            Assert.True(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer("https://security.test"), out _));
+            Assert.True(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer("https://security2.test"), out _));
+        }
+
+        [Theory]
+        [InlineData("other-issuer")]
+        [InlineData("https://Security.test")]
+        [InlineData("https://security.test/")]
+        public void TryValidateAndCreateUserToken_RejectsIssuersNotConfigured(string issuer)
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(JwtTestSupport.Issuer, "https://security.test"));
+
+            var validated = service.TryValidateAndCreateUserToken(CreateJwtWithIssuer(issuer), out var token);
+
+            Assert.False(validated);
+            Assert.Null(token);
+        }
+
+        [Fact]
+        public void DuplicatedIssuers_DoNotAffectIssuingOrValidation()
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(JwtTestSupport.Issuer, JwtTestSupport.Issuer, " " + JwtTestSupport.Issuer, "https://security.test", "https://security.test"));
+
+            var jwt = service.CreateJwtFromToken(CreateUserToken());
+
+            Assert.Equal(JwtTestSupport.Issuer, new JsonWebToken(jwt).Issuer);
+            Assert.True(service.TryValidateAndCreateUserToken(jwt, out _));
+            Assert.True(service.TryValidateAndCreateUserToken(CreateJwtWithIssuer("https://security.test"), out _));
+        }
+
+        [Theory]
+        [InlineData(JwtTestSupport.Issuer)]
+        [InlineData("https://security.test")]
+        public void CreateJwtFromToken_WithIssuer_IssuesTheRequestedIssuer(string issuer)
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(JwtTestSupport.Issuer, "https://security.test"));
+
+            var jwt = service.CreateJwtFromToken(CreateUserToken(), issuer);
+
+            Assert.Equal(issuer, new JsonWebToken(jwt).Issuer);
+            Assert.True(service.TryValidateAndCreateUserToken(jwt, out var token));
+            Assert.Equal("jdoe", token.Username);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("  ")]
+        [InlineData("other-issuer")]
+        [InlineData("https://Security.test")]
+        public void CreateJwtFromToken_WithIssuer_RejectsBlankOrNotAcceptedIssuers(string issuer)
+        {
+            var service = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(JwtTestSupport.Issuer, "https://security.test"));
+
+            var exception = Assert.Throws<ArgumentException>(() => service.CreateJwtFromToken(CreateUserToken(), issuer));
+
+            Assert.Equal("issuer", exception.ParamName);
+        }
+
+        [Fact]
+        public void CreateJwtFromToken_WithIssuer_WithInvalidOptions_Throws()
+        {
+            var options = JwtTestSupport.CreateOptions("");
+
+            Assert.Throws<InvalidOperationException>(() => JwtTestSupport.CreateService(options).CreateJwtFromToken(CreateUserToken(), JwtTestSupport.Issuer));
+        }
+
+        private static string CreateJwtWithIssuer(string issuer) =>
+            JwtTestSupport.CreateJwt(new[] { new Claim(ClaimTypes.Name, "jdoe") }, issuer);
+
 #pragma warning disable CS0618
         [Fact]
         public void CreateTokenFromJwt_ReturnsTheTokenWhenValid()

@@ -9,6 +9,15 @@ Cada ítem se ejecuta como una unidad de trabajo con su propio commit, build y t
 - **Rotar las credenciales de los tests** (`DS.Foundation.Test/WebApiClientTests.cs`, `DS.Foundation.Test/appsettings.json`). El historial de git no se reescribe.
 - **Cifrado:** desde DS.Foundation 8.4.0, `DsCryptographyService` recibe `IOptions<CryptographyOptions>`, que ya no tiene clave ni IV por defecto, y falla si la aplicación no los carga. Antes de actualizar cada aplicación que lo usa, cargar valores propios con `services.Configure<CryptographyOptions>(...)`. Los datos cifrados con la clave por defecto de la versión 8.3.2 (pública, compilada en un paquete de nuget.org) se descifran cargando temporalmente esa clave y se vuelven a cifrar con la propia.
 - **JWT:** cualquier cambio se planifica aparte y solo por indicación explícita.
+- **JWT: nuevo emisor de DS.Security** (`DS.Foundation.Authentication` 8.4.1 y `.AspNetCore` 8.4.3, `ValidIssuers`). DS.Security va a emitir los tokens de `/oauth` con un emisor nuevo (la URL base del servicio, `https://security.<dominio>`). Orden obligatorio: primero cada consumidor actualiza el paquete, agrega el emisor nuevo en `System:Authentication:Jwt:ValidIssuers` (manteniendo `Issuer`) y se despliega; recién después DS.Security empieza a emitir con él. Consumidores relevados en `C:\repos` el 2026-10-20 (sin copias en `legacy`, `tmp`, `pru`, `*-old` ni `*-bad`):
+  - Con `DS.Foundation.Authentication.AspNetCore` (pasar a 8.4.3):
+    - [ ] `ds-security` (AspNetCore 8.4.2 y Authentication 8.4.0, también `DS.Security.Tests`): pasar a 8.4.3 y 8.4.1 y emitir con `CreateJwtFromToken(token, issuer)` en `/oauth`. Es el último paso del rollout.
+    - [ ] `ds-http-audit-trait` (`DS.WebApi.Audit.Trail`, 8.3.2 en ambos paquetes). Al subir incorpora también los cambios de roles de 8.4.0.
+  - Solo con `DS.Foundation.Authentication` 8.3.x (pasar a 8.4.1 si validan tokens de DS.Security con `JsonWebTokenService`):
+    - [ ] `ds-geriatrico`, `ds-gestion`, `gsam-storesys-companion-web`, `gst-aptivian-target`, `gst-aptivian-politicas-comerciales` (8.3.3), `gst-onebox-app`, `gst-onebox-services` (`GST.OneBox.ERP.Api`), `hqs-mantenimiento`, `pp-mantenimiento`, `hqs-shazam-erp`.
+    - [ ] Wrappers `hqs-databridge-erp-gescom-api-wrapper`, `hqs-databridge-erp-gescom-db-wrapper`, `hqs-databridge-erp-netegia-api-wrapper` (8.3.3) y `hqs-databridge-erp-odoo-api-wrapper`.
+  - Con versiones 6.0.x, 8.0.x u 8.1.x (anteriores a la validación estricta de 8.3.1, con su propia integración ASP.NET Core): revisar en cada uno cómo validan el token antes del cambio de emisor.
+    - [ ] `as-financial-metrics`, `ds-automation` (también en `hqs/`), `ds-configuration`, `ds-gps-tracker` (también en `j23/`), `ds-identity`, `gst-aptivian-compras`, `hqs-databridge` (`gst/` y `hqs/`), `hqs-databridge-yavu-axum` (`gst/` y `hqs/`), `hqs-empresas` (`hqs/` y `j23/`), `hqs-etl-powerbi`, `hqs-forms`, `jbl-intranet` (`jbl/` y `j23/`), `crm` (`j23/`), `datahub` (`tt/`).
 
 ## Prioridad alta (revisión de código del 2026-10-19)
 

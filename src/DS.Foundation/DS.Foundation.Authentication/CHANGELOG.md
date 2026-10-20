@@ -2,6 +2,27 @@
 
 Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
 
+## 8.4.1 - 2026-10-20
+
+### Agregado
+
+- `JwtAuthenticationOptions.ValidIssuers` (`List<string>`, clave `System:Authentication:Jwt:ValidIssuers:0`, variable de entorno `System__Authentication__Jwt__ValidIssuers__0`): emisores adicionales aceptados al validar tokens.
+- `JwtAuthenticationOptions.GetAcceptedIssuers()`: `Issuer` (si tiene valor) más las entradas de `ValidIssuers`, recortados, sin vacíos ni repetidos. La comparación con el `iss` del token distingue mayúsculas.
+- `JwtAuthenticationOptions.GetDefaultIssuer()`: emisor con el que se firma; `Issuer` si tiene valor, si no la primera entrada válida de `ValidIssuers`.
+- `JsonWebTokenService.CreateJwtFromToken(UserToken, string issuer)`: firma con un emisor específico. Lanza `ArgumentException` si está vacío o no es un emisor aceptado.
+
+### Cambiado
+
+- `Issuer` deja de ser obligatoria por sí sola: `Validate()` exige `Issuer` o al menos una entrada en `ValidIssuers`, con el mensaje `System:Authentication:Jwt:Issuer or System:Authentication:Jwt:ValidIssuers is required.`
+- `JwtTokenValidation.CreateValidationParameters` y `TryValidateAndCreateUserToken` aceptan cualquiera de los emisores aceptados. Firma, audiencia, algoritmo (HS256), expiración y `ClockSkewSeconds` no cambian.
+- `CreateJwtFromToken(UserToken)` firma con `GetDefaultIssuer()`.
+
+### Compatibilidad
+
+- Una aplicación configurada solo con `Issuer` funciona igual que antes, sin cambios.
+- Una aplicación configurada solo con `ValidIssuers` necesita esta versión o posterior: las anteriores ignoran `ValidIssuers` y exigen `Issuer`.
+- Para cambiar el emisor de los tokens, primero agregar el emisor nuevo a `ValidIssuers` en todas las aplicaciones que validan y desplegarlas; recién después el emisor (DS.Security) empieza a firmar con él. Ver el README.
+
 ## 8.4.0 - 2026-10-19
 
 ### Agregado

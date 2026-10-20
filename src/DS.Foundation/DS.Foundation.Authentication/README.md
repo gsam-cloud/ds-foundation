@@ -10,7 +10,7 @@ Emisión y validación de JWT firmados con HMAC-SHA256, el modelo de usuario aut
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="8.4.0" />
+<PackageReference Include="DS.Foundation.Authentication" Version="8.4.1" />
 ```
 
 ## Registro
@@ -38,7 +38,8 @@ Sección `System:Authentication:Jwt` (`JwtAuthenticationOptions.SectionName`):
 
 | Clave | Tipo | Valor por defecto | Obligatoria |
 |---|---|---|---|
-| `Issuer` | `string` | `""` | Sí |
+| `Issuer` | `string` | `""` | Sí, salvo que `ValidIssuers` tenga al menos una entrada |
+| `ValidIssuers` | `List<string>` | vacía | Sí, salvo que `Issuer` tenga valor |
 | `Audience` | `string` | `""` | Sí |
 | `SecretKey` | `string` | `""` | Sí, al menos 32 bytes en UTF-8 |
 | `TokenLifetimeMinutes` | `int` | `60` | No |
@@ -61,7 +62,51 @@ Sección `System:Authentication:Jwt` (`JwtAuthenticationOptions.SectionName`):
 }
 ```
 
-El emisor y todas las aplicaciones que validan sus tokens deben compartir `Issuer`, `Audience` y `SecretKey`.
+El emisor y todas las aplicaciones que validan sus tokens deben compartir `Audience` y `SecretKey`, y el `iss` de cada token debe ser uno de los emisores aceptados por la aplicación que lo valida.
+
+### Varios emisores: `Issuer` y `ValidIssuers`
+
+Desde 8.4.1 una aplicación puede aceptar tokens de más de un emisor, por ejemplo durante el cambio de `DS.Security` a `https://security.<dominio>`.
+
+- Emisores aceptados (`JwtAuthenticationOptions.GetAcceptedIssuers()`): `Issuer`, si tiene valor, más las entradas de `ValidIssuers`. Las dos claves valen lo mismo para validar. Los valores se recortan, los vacíos se ignoran y los repetidos se cuentan una vez.
+- La comparación con el `iss` del token es exacta y distingue mayúsculas: `https://Security.test` no coincide con `https://security.test`, y `https://security.test/` tampoco.
+- Hace falta al menos una de las dos claves. Si no queda ningún emisor, `Validate()` lanza `InvalidOperationException: System:Authentication:Jwt:Issuer or System:Authentication:Jwt:ValidIssuers is required.`
+- Emisor con el que se firma (`JwtAuthenticationOptions.GetDefaultIssuer()`, usado por `CreateJwtFromToken(token)`): `Issuer` si tiene valor; si no, la primera entrada válida de `ValidIssuers`, en el orden de la configuración. Para firmar con otro emisor aceptado use `CreateJwtFromToken(token, issuer)`.
+- Una aplicación configurada solo con `Issuer` funciona igual que antes, sin cambios.
+
+```json
+{
+  "System": {
+    "Authentication": {
+      "Jwt": {
+        "Issuer": "DS.Security",
+        "ValidIssuers": [ "https://security.example.com" ],
+        "Audience": "mi-sistema"
+      }
+    }
+  }
+}
+```
+
+Con variables de entorno (por ejemplo en Docker), cada entrada de la lista lleva su índice:
+
+```bash
+System__Authentication__Jwt__Issuer=DS.Security
+System__Authentication__Jwt__ValidIssuers__0=https://security.example.com
+System__Authentication__Jwt__ValidIssuers__1=https://security.otro-dominio.com
+```
+
+`IConfiguration` combina las listas por índice: `ValidIssuers__0` en una variable de entorno reemplaza la entrada 0 de `appsettings.json`, y las demás entradas se conservan.
+
+> **Importante:** una aplicación configurada solo con `ValidIssuers` (sin `Issuer`) necesita 8.4.1 o posterior. Las versiones anteriores ignoran `ValidIssuers`, exigen `Issuer` y fallan al arrancar o al validar el primer token.
+
+#### Cambiar el emisor de los tokens
+
+1. En cada aplicación que valida tokens, actualice el paquete a 8.4.1 o posterior y agregue el emisor nuevo a `ValidIssuers`, manteniendo el actual en `Issuer`. Despliegue todas.
+2. Recién cuando todas las aplicaciones aceptan el emisor nuevo, el emisor (DS.Security) empieza a firmar con él: con `CreateJwtFromToken(token, "https://security.example.com")` en los endpoints que lo necesiten, o cambiando su `Issuer`.
+3. Cuando ya no queden tokens vigentes con el emisor anterior (pasado `TokenLifetimeMinutes`), puede quitarlo de la configuración de las aplicaciones.
+
+Si se invierte el orden, las aplicaciones que todavía no aceptan el emisor nuevo rechazan esos tokens (401 en ASP.NET Core, `false` en `TryValidateAndCreateUserToken`).
 
 API key (`ApiKeyValidator`):
 
@@ -90,7 +135,12 @@ var userToken = new UserToken
 };
 
 string jwt = jsonWebTokenService.CreateJwtFromToken(userToken);
+
+// Con un emisor específico; debe ser uno de los emisores aceptados.
+string jwtOauth = jsonWebTokenService.CreateJwtFromToken(userToken, "https://security.example.com");
 ```
+
+`CreateJwtFromToken(token)` firma con `GetDefaultIssuer()` (ver [Varios emisores](#varios-emisores-issuer-y-validissuers)). `CreateJwtFromToken(token, issuer)` lanza `ArgumentException` si `issuer` está vacío o no coincide exactamente (sin recortar y distinguiendo mayúsculas) con uno de `GetAcceptedIssuers()`.
 
 El token incluye estos claims:
 
@@ -105,11 +155,11 @@ Las fechas `iat` y `exp` se calculan en UTC.
 ```csharp
 if (jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken token))
 {
-    // Firma, emisor, audiencia y expiración válidos.
+    // Firma, emisor (cualquiera de GetAcceptedIssuers()), audiencia y expiración válidos.
 }
 ```
 
-`TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido, firmado con otra clave o con un claim `ApplicationRoles` que no es JSON válido. Al reconstruir el token:
+`TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido, firmado con otra clave, con un emisor no aceptado o con un claim `ApplicationRoles` que no es JSON válido. Al reconstruir el token:
 
 - `UserCode` toma el valor de `UserId` como texto.
 - `Roles` acepta un claim por rol o el formato anterior a 8.4.0, un único claim con los roles separados por `|`. Los roles se recortan y no se repiten (sin distinguir mayúsculas), así que un rol no puede contener `|`.
@@ -148,8 +198,11 @@ bool valida = apiKeyValidator.IsValid(apiKeyRecibida); // compara con System:Api
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `InvalidOperationException: System:Authentication:Jwt:SecretKey must be at least 32 bytes.` | Clave corta | Usar una clave aleatoria de 32 bytes o más |
-| `InvalidOperationException: ... is required.` al emitir un token | Falta `Issuer`, `Audience` o `SecretKey` | Completar la sección `System:Authentication:Jwt` |
-| `TryValidateAndCreateUserToken` devuelve siempre `false` | El emisor y el validador no comparten `Issuer`, `Audience` o `SecretKey`, o los relojes difieren más que `ClockSkewSeconds` | Alinear la configuración y la hora de los servidores |
+| `InvalidOperationException: System:Authentication:Jwt:Issuer or System:Authentication:Jwt:ValidIssuers is required.` | No hay `Issuer` ni entradas con valor en `ValidIssuers` | Configurar al menos una de las dos claves |
+| `InvalidOperationException: ... is required.` al emitir un token | Falta `Audience` o `SecretKey` | Completar la sección `System:Authentication:Jwt` |
+| `ArgumentException` en `CreateJwtFromToken(token, issuer)` | `issuer` vacío o distinto de todos los emisores aceptados (mayúsculas, espacios o `/` final incluidos) | Agregar el emisor a `Issuer` o `ValidIssuers`, o corregir el valor |
+| `TryValidateAndCreateUserToken` devuelve siempre `false` | El `iss` del token no está entre los emisores aceptados, `Audience` o `SecretKey` difieren, o los relojes difieren más que `ClockSkewSeconds` | Alinear la configuración y la hora de los servidores |
+| Una aplicación configurada solo con `ValidIssuers` falla con `...:Issuer is required.` | Usa una versión anterior a 8.4.1 | Actualizar el paquete a 8.4.1 o posterior |
 | `OverflowException` en `UserHelper.UserId` | `UserId` mayor que `int.MaxValue` (`UserToken.UserId` es `long`) | Usar `UserTokenMapper.FromClaimsPrincipal` |
 | `ApiKeyValidator.IsValid` devuelve siempre `false` | `System:ApiKey` no está configurada | Configurar la clave |
 
@@ -159,6 +212,7 @@ bool valida = apiKeyValidator.IsValid(apiKeyRecibida); // compara con System:Api
 - No usar `JsonWebTokenService.CreateTokenFromJwt`: está obsoleto y lanza `SecurityTokenValidationException` en lugar de devolver `false`. Use `TryValidateAndCreateUserToken`.
 - No usar `OmniLayerCookieService.GetCurrentJwt()`: devuelve siempre una cadena vacía.
 - No leer los claims de un JWT sin validarlo antes.
+- No empezar a emitir con un emisor nuevo antes de que todas las aplicaciones que validan los tokens lo acepten.
 
 ## Cambios
 

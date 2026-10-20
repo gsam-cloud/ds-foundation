@@ -22,10 +22,56 @@ namespace DS.Foundation.Authentication.Services
             _options = options.Value;
         }
 
+        /// <summary>
+        /// Issues a JWT for <paramref name="token"/> with the issuer returned by
+        /// <see cref="JwtAuthenticationOptions.GetDefaultIssuer"/>.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">The options are invalid (see <see cref="JwtAuthenticationOptions.Validate"/>).</exception>
         public string CreateJwtFromToken(UserToken token)
         {
             _options.Validate();
 
+            return CreateJwt(token, _options.GetDefaultIssuer());
+        }
+
+        /// <summary>
+        /// Issues a JWT for <paramref name="token"/> with a specific issuer, for example to issue tokens from an
+        /// endpoint whose issuer differs from the default one.
+        /// </summary>
+        /// <param name="token">The user to write into the token claims.</param>
+        /// <param name="issuer">
+        /// The value of the <c>iss</c> claim. Must match, exactly (ordinal, case-sensitive, no trimming), one of
+        /// <see cref="JwtAuthenticationOptions.GetAcceptedIssuers"/>.
+        /// </param>
+        /// <exception cref="InvalidOperationException">The options are invalid (see <see cref="JwtAuthenticationOptions.Validate"/>).</exception>
+        /// <exception cref="ArgumentException"><paramref name="issuer"/> is null, blank, or not an accepted issuer.</exception>
+        /// <example>
+        /// <code>
+        /// string jwt = jsonWebTokenService.CreateJwtFromToken(userToken, "https://security.example.com");
+        /// </code>
+        /// </example>
+        public string CreateJwtFromToken(UserToken token, string issuer)
+        {
+            _options.Validate();
+
+            if (string.IsNullOrWhiteSpace(issuer))
+            {
+                throw new ArgumentException("The issuer is required.", nameof(issuer));
+            }
+
+            if (!_options.GetAcceptedIssuers().Contains(issuer, StringComparer.Ordinal))
+            {
+                throw new ArgumentException(
+                    $"The issuer '{issuer}' is not configured in {JwtAuthenticationOptions.SectionName}:{nameof(JwtAuthenticationOptions.Issuer)} " +
+                    $"or {JwtAuthenticationOptions.SectionName}:{nameof(JwtAuthenticationOptions.ValidIssuers)}.",
+                    nameof(issuer));
+            }
+
+            return CreateJwt(token, issuer);
+        }
+
+        private string CreateJwt(UserToken token, string issuer)
+        {
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
@@ -55,7 +101,7 @@ namespace DS.Foundation.Authentication.Services
             var descriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Issuer = _options.Issuer,
+                Issuer = issuer,
                 IssuedAt = DateTime.UtcNow,
                 Audience = _options.Audience,
                 Expires = DateTime.UtcNow.AddMinutes(_options.TokenLifetimeMinutes),
@@ -67,6 +113,12 @@ namespace DS.Foundation.Authentication.Services
             return _jsonWebTokenHandler.CreateToken(descriptor);
         }
 
+        /// <summary>
+        /// Validates <paramref name="jwt"/> (signature, any issuer in <see cref="JwtAuthenticationOptions.GetAcceptedIssuers"/>,
+        /// audience, and lifetime) and rebuilds the <see cref="UserToken"/> from its claims.
+        /// </summary>
+        /// <returns><c>true</c> if the token is valid; otherwise <c>false</c> and <paramref name="userToken"/> is <c>null</c>.</returns>
+        /// <exception cref="InvalidOperationException">The options are invalid (see <see cref="JwtAuthenticationOptions.Validate"/>).</exception>
         public bool TryValidateAndCreateUserToken(string jwt, out UserToken userToken)
         {
             userToken = null;

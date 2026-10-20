@@ -24,15 +24,18 @@ namespace DS.Foundation.Test.AuthenticationTests
     /// </summary>
     public class JwtBearerIntegrationTests
     {
-        private static async Task<IHost> StartHostAsync()
+        private static Task<IHost> StartHostAsync() =>
+            StartHostAsync(new Dictionary<string, string> { ["System:Authentication:Jwt:Issuer"] = JwtTestSupport.Issuer });
+
+        private static async Task<IHost> StartHostAsync(Dictionary<string, string> issuerSettings)
         {
-            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string>
+            var settings = new Dictionary<string, string>(issuerSettings)
             {
-                ["System:Authentication:Jwt:Issuer"] = JwtTestSupport.Issuer,
                 ["System:Authentication:Jwt:Audience"] = JwtTestSupport.Audience,
                 ["System:Authentication:Jwt:SecretKey"] = JwtTestSupport.SecretKey,
                 ["System:Authentication:Jwt:ClockSkewSeconds"] = "0",
-            }).Build();
+            };
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
 
             return await new HostBuilder()
                 .ConfigureWebHost(webHost => webHost
@@ -111,6 +114,74 @@ namespace DS.Foundation.Test.AuthenticationTests
             var response = await GetMeAsync(host, jwt);
 
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Theory]
+        [InlineData("https://security.test")]
+        [InlineData("https://security2.test")]
+        public async Task OnlyValidIssuers_AcceptsAnyConfiguredIssuer(string issuer)
+        {
+            using var host = await StartHostAsync(new Dictionary<string, string>
+            {
+                ["System:Authentication:Jwt:ValidIssuers:0"] = "https://security.test",
+                ["System:Authentication:Jwt:ValidIssuers:1"] = "https://security2.test",
+            });
+            var jwt = JwtTestSupport.CreateService(JwtTestSupport.CreateOptions(null, "https://security.test", "https://security2.test"))
+                .CreateJwtFromToken(CreateUserToken(), issuer);
+
+            var response = await GetMeAsync(host, jwt);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("42|jdoe|T1|admin,ventas", await response.Content.ReadAsStringAsync());
+        }
+
+        [Theory]
+        [InlineData(JwtTestSupport.Issuer)]
+        [InlineData("https://security.test")]
+        [InlineData("https://security2.test")]
+        public async Task BothProperties_AcceptIssuerAndEveryValidIssuer(string issuer)
+        {
+            using var host = await StartHostAsync(new Dictionary<string, string>
+            {
+                ["System:Authentication:Jwt:Issuer"] = JwtTestSupport.Issuer,
+                ["System:Authentication:Jwt:ValidIssuers:0"] = "https://security.test",
+                ["System:Authentication:Jwt:ValidIssuers:1"] = "https://security2.test",
+                ["System:Authentication:Jwt:ValidIssuers:2"] = JwtTestSupport.Issuer,
+            });
+            var jwt = JwtTestSupport.CreateJwt(new[] { new Claim(ClaimTypes.Name, "jdoe") }, issuer);
+
+            var response = await GetMeAsync(host, jwt);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Theory]
+        [InlineData("other-issuer")]
+        [InlineData("https://Security.test")]
+        public async Task IssuerNotConfigured_IsRejected(string issuer)
+        {
+            using var host = await StartHostAsync(new Dictionary<string, string>
+            {
+                ["System:Authentication:Jwt:Issuer"] = JwtTestSupport.Issuer,
+                ["System:Authentication:Jwt:ValidIssuers:0"] = "https://security.test",
+            });
+            var jwt = JwtTestSupport.CreateJwt(new[] { new Claim(ClaimTypes.Name, "jdoe") }, issuer);
+
+            var response = await GetMeAsync(host, jwt);
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task NoIssuerConfigured_FailsAtStartup()
+        {
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => StartHostAsync(new Dictionary<string, string>
+            {
+                ["System:Authentication:Jwt:Issuer"] = "",
+                ["System:Authentication:Jwt:ValidIssuers:0"] = " ",
+            }));
+
+            Assert.Equal("System:Authentication:Jwt:Issuer or System:Authentication:Jwt:ValidIssuers is required.", exception.Message);
         }
 
         [Fact]

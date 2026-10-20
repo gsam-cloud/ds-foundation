@@ -2,6 +2,19 @@
 
 Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
 
+## 8.4.3 - 2026-10-20
+
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation.Authentication` 8.4.1: `AddJwtBearerAuthentication` acepta tokens cuyo `iss` sea `Issuer` o cualquier entrada de `System:Authentication:Jwt:ValidIssuers`, sin configuración extra. Hace falta al menos una de las dos claves. Sin cambios de código ni de API pública en este paquete.
+- Una aplicación configurada solo con `Issuer` funciona igual que antes. Una configurada solo con `ValidIssuers` necesita esta versión o posterior.
+
+## 8.4.2 - 2026-10-19
+
+### Cambiado
+
+- `Microsoft.AspNetCore.Authentication.JwtBearer` pasa de 8.0.10 a 8.0.32. Sin cambios de código ni de API pública.
+
 ## 8.4.1 - 2026-10-19
 
 ### Corregido

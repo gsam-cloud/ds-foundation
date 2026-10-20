@@ -4,8 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>8.4.2</AssemblyVersion>
-    <FileVersion>8.4.2</FileVersion>
+    <AssemblyVersion>8.4.3</AssemblyVersion>
+    <FileVersion>8.4.3</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Description>Integración ASP.NET Core: JwtBearer, API key y autorización.</Description>
