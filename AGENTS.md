@@ -1,6 +1,6 @@
 # AGENTS.md
 Solution type: .NET class library (NuGet package)
-Version: 2.32
+Version: 2.36
 
 Agent instructions for this repository. Prefer the simplest design that correctly meets the requirement. Assume production software maintained by multiple developers for years.
 
@@ -12,10 +12,17 @@ This file is a shared template for this solution type and is replaced as a whole
 
 - `agents/rules/*.md`: project rules. At the start of every task, read every `.md` file in `agents/rules/`, in alphabetical order, and treat them as part of these instructions.
 - `agents/skills/<name>/SKILL.md`: on-demand workflows. At the start of a task, read only the frontmatter (`name`, `description`) of each skill; read the full `SKILL.md` before running that workflow, and only when the task calls for it.
-- If `agents/` or either subfolder doesn't exist, continue without it.
+- `agents/plans/<yyyy-mm-dd>-<slug>.md`: improvement, adjustment, or fix plans for this repository. Don't read them at the start of a task; read one only when the user refers to it.
+- If `agents/` or any subfolder doesn't exist, continue without it.
 - When a rule in `agents/rules/` conflicts with this template, the rule wins for this repository.
 - Add or change project instructions in `agents/`, never in this `AGENTS.md`. Create or edit a rule or skill only when the user asks for it.
 - Keep `agents/` up to date. Before finishing a task, check whether the change made a rule or skill outdated, or introduced a decision worth keeping as a rule (a new convention, integration, or business rule). If so, tell the user what is outdated or missing and propose the exact change, but don't apply it until they approve.
+
+Plans:
+
+- When the user asks for a plan (improvements, adjustments, refactors, or fixes), write it to `agents/plans/<yyyy-mm-dd>-<slug>.md` and don't change any code.
+- Each plan has: `Status` (`proposed`, `approved`, `in-progress`, `done`, or `discarded`), context (the problem it solves), steps as a checklist naming the files each one touches, risks and compatibility impact, and how to validate it (tests, build).
+- Execute a plan only when the user explicitly asks. Set it to `in-progress`, check off steps as you complete them, and set it to `done` when finished. Keep finished or discarded plans as a record of decisions; never delete them.
 
 Format:
 
@@ -106,6 +113,7 @@ Consumers' agents read the package documentation before the source code, so it m
 
 - Ship compiling, complete code with required usings. No pseudocode.
 - Use native DI (`Microsoft.Extensions.DependencyInjection.Abstractions`), async I/O (see below), and the Options pattern for settings.
+- Inject dependencies through the constructor whenever possible (primary constructors are fine). Don't resolve them from `IServiceProvider` (service locator), use property or method injection, or create them with `new` inside the class; reserve `[FromServices]` and `IServiceProvider` for cases constructor injection can't cover, such as factories or minimal API handlers.
 - Validate inputs at the boundary; authorize with least privilege; never log or return secrets.
 - Parameterize all SQL; treat user input as untrusted (SQL injection / XSS / CSRF as applicable).
 - Put non-source agent outputs under `artifacts/<topic>/` (verify builds, dumps, logs, reports, one-off scripts). Never create root clutter folders like `_build_verify*` or `_output`. `artifacts/` is gitignored — do not commit unless asked.
