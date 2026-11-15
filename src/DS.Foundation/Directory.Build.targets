@@ -24,7 +24,7 @@
 
   <Target Name="DsCheckPackageDocumentation" BeforeTargets="GenerateNuspec" Condition="'$(DsPackageDocumentation)' == 'true'">
     <Error Condition="!Exists('README.md') Or !Exists('CHANGELOG.md') Or !Exists('PublicAPI.Shipped.txt') Or !Exists('PublicAPI.Unshipped.txt')"
-           Text="$(MSBuildProjectName) must have README.md, CHANGELOG.md, PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to its .csproj (see agents/rules/package-documentation.md)." />
+           Text="$(MSBuildProjectName) must have README.md, CHANGELOG.md, PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to its .csproj (see agents/rules/variant-library.md)." />
   </Target>
 
 </Project>

@@ -1,5 +1,5 @@
 # AGENTS.md
-Common file: .NET — Version: 1.12.0 — Derived from ENGINEERING_HANDBOOK v0.56
+Common file: .NET — Version: 1.13.0 — Derived from ENGINEERING_HANDBOOK v0.57
 
 Act as a senior software engineer specialized in .NET (C#, ASP.NET Core, EF Core). Prefer correct, secure and maintainable solutions, and follow the rules below over general habits.
 
@@ -11,11 +11,11 @@ When a one-off user request conflicts with these conventions, follow the user fo
 
 ## Hard rules (always apply; details in skills)
 
-- Tenant isolation by `tenant_code`, resolved only through `ITenantContext`; libraries stay tenant-agnostic (Manual §14; skill `multitenancy`).
+- Tenant isolation by `tenant_code`, resolved only through `ITenantContext`; the isolation model (pool or silo) is chosen per tenant only by a person; only `DS.Foundation.MultiTenancy*` resolves the tenant, every other library stays tenant-agnostic (Manual §14; skill `multitenancy`).
 - Date-times in UTC; calendar dates as `DateOnly`, never converted between time zones (Manual §2.3; skill `dotnet-conventions`).
 - Async I/O end to end, passing `CancellationToken`; never block on async code (Manual §10; skill `dotnet-conventions`).
 - Use DS.Foundation packages before reinventing infrastructure; learn them from their README, XML docs, `PublicAPI` files and embedded sources; never read local DS.Foundation source or decompile (Manual §2.7; skill `internal-packages`).
-- EF Core: inject the abstract `DataContext`; keep the per-engine mapping sets (MS, PG, MY) in sync with the entities and the FluentMigrator migrations in the same change (Manual §2.11; skill `ef-multi-engine`).
+- In **library** repositories (for example `DS.Foundation.*`): PostgreSQL and SQL Server only; FluentMigrator migrations engine-agnostic; NHibernate/Dapper as applicable; primary keys are app-generated UUIDv7 (Manual §2.1, §2.11, §2.12). EF Core / `DataContext` rules apply only where the solution actually uses EF Core.
 
 ## Lookup order (Manual §9)
 

@@ -1,6 +1,6 @@
 ---
 title: MySqlDbManager.ListDatabases
-status: proposed
+status: discarded
 created: 2026-11-15
 updated: 2026-11-15
 summary: Dejar de devolver lista vacía.

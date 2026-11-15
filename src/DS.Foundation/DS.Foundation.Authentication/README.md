@@ -10,7 +10,7 @@ Emisión y validación de JWT firmados con HMAC-SHA256, el modelo de usuario aut
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="8.4.2" />
+<PackageReference Include="DS.Foundation.Authentication" Version="9.0.0" />
 ```
 
 ## Registro
@@ -114,6 +114,13 @@ API key (`ApiKeyValidator`):
 |---|---|---|---|
 | `System:ApiKey` | `string` | sin valor | Sí para aceptar requests: sin valor, ninguna API key es válida |
 
+## Migración a 9.0.0
+
+- `UserToken.UserId` y `UserHelper.UserId` son `Guid`. El claim `ClaimTypes.NameIdentifier` lleva el GUID en formato `D` (por ejemplo `00000000-0000-0000-0000-000000000042`).
+- Al leer, `UserCode` es `UserId.ToString("D")` cuando el claim existe; si falta o no es un GUID válido, `UserId` queda en `Guid.Empty`.
+- **DS.Security** debe emitir GUID en `NameIdentifier` después de actualizar consumidores a 9.0.0. Los tokens con IDs numéricos ya no se interpretan como enteros.
+- `TenantCode` / `ClaimTypes.GroupSid` no cambian en esta versión.
+
 ## Uso
 
 ### Emitir un token
@@ -124,7 +131,7 @@ using DS.Foundation.Authentication.Services;
 
 var userToken = new UserToken
 {
-    UserId = 42,
+    UserId = Guid.Parse("00000000-0000-0000-0000-000000000042"),
     Username = "jperez",
     TenantCode = "ACME",
     Roles = new List<string> { "admin" },
@@ -161,7 +168,7 @@ if (jsonWebTokenService.TryValidateAndCreateUserToken(jwt, out UserToken token))
 
 `TryValidateAndCreateUserToken` devuelve `false` si el token está vacío, mal formado, vencido, firmado con otra clave, con un emisor no aceptado o con un claim `ApplicationRoles` que no es JSON válido. Al reconstruir el token:
 
-- `UserCode` toma el valor de `UserId` como texto.
+- `UserCode` toma `UserId.ToString("D")` al reconstruir desde claims válidos.
 - `Roles` acepta un claim por rol o el formato anterior a 8.4.0, un único claim con los roles separados por `|`. Los roles se recortan y no se repiten (sin distinguir mayúsculas), así que un rol no puede contener `|`.
 - Las entradas de `ApplicationRoles` con el mismo `ApplicationCode` (sin distinguir mayúsculas) se unen en una sola, sin roles repetidos.
 
@@ -180,7 +187,7 @@ Los tokens emitidos por versiones anteriores a 8.4.0 no traen el claim, y `Appli
 
 ```csharp
 var helper = new UserHelper(principal);
-int id = helper.UserId;                       // 0 si no hay claim
+Guid id = helper.UserId;                      // Guid.Empty si no hay claim o no es GUID
 bool puede = helper.IsInRoles("admin", "ventas");
 List<string> rolesEnCrm = helper.GetApplicationRoles("CRM"); // vacía si no hay claim ApplicationRoles
 
@@ -239,7 +246,9 @@ await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
 - Un `ClaimTypes.Role` por rol general, recortado, sin vacíos ni repetidos (sin distinguir mayúsculas). Un valor con `|` se separa en varios roles.
 - Un claim `UserTokenMapper.ApplicationRolesClaimType` (`"ApplicationRoles"`) por cada entrada de `ApplicationRoles`, con el JSON de `UserApplicationRole` (`{"A":"COM","R":["COMPRADOR"]}`) y tipo de valor `JsonClaimValueTypes.Json`. No se fusionan al escribir: las entradas repetidas con distinto casing se fusionan al leer.
 
-`UserCode` no se escribe porque al leer se toma de `UserId`. `ToClaims` lanza `ArgumentNullException` si el token es `null`. `ToClaimsPrincipal` además lanza `ArgumentException` si `authenticationType` está vacío, porque una identidad sin tipo de autenticación no queda autenticada y `FromClaimsPrincipal` devolvería `null`.
+`UserCode` no se escribe en el JWT: al leer se deriva de `UserId`. `ToClaims` lanza `ArgumentNullException` si el token es `null`. `ToClaimsPrincipal` además lanza `ArgumentException` si `authenticationType` está vacío, porque una identidad sin tipo de autenticación no queda autenticada y `FromClaimsPrincipal` devolvería `null`.
+
+`UserTokenMapper.ParseUserIdFromClaim` convierte el claim `NameIdentifier` a `Guid` (o `Guid.Empty` si falta o el texto no es un GUID).
 
 ### Validar una API key
 
@@ -257,7 +266,7 @@ bool valida = apiKeyValidator.IsValid(apiKeyRecibida); // compara con System:Api
 | `ArgumentException` en `CreateJwtFromToken(token, issuer)` | `issuer` vacío o distinto de todos los emisores aceptados (mayúsculas, espacios o `/` final incluidos) | Agregar el emisor a `Issuer` o `ValidIssuers`, o corregir el valor |
 | `TryValidateAndCreateUserToken` devuelve siempre `false` | El `iss` del token no está entre los emisores aceptados, `Audience` o `SecretKey` difieren, o los relojes difieren más que `ClockSkewSeconds` | Alinear la configuración y la hora de los servidores |
 | Una aplicación configurada solo con `ValidIssuers` falla con `...:Issuer is required.` | Usa una versión anterior a 8.4.1 | Actualizar el paquete a 8.4.1 o posterior |
-| `OverflowException` en `UserHelper.UserId` | `UserId` mayor que `int.MaxValue` (`UserToken.UserId` es `long`) | Usar `UserTokenMapper.FromClaimsPrincipal` |
+| `UserId` siempre `Guid.Empty` tras validar | `NameIdentifier` numérico o mal formado (tokens previos a 9.0.0) | Actualizar DS.Security para emitir GUID; usar `ParseUserIdFromClaim` solo con claims GUID |
 | `ApiKeyValidator.IsValid` devuelve siempre `false` | `System:ApiKey` no está configurada | Configurar la clave |
 
 ## Qué no hacer

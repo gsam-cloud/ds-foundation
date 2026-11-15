@@ -15,6 +15,8 @@ Solution: `src/DS.Foundation/DS.Foundation.sln`.
 | `DS.Foundation.NHibernate` | netstandard2.0 | Active |
 | `DS.Foundation.WebApi` | netstandard2.0 | Active |
 | `DS.Foundation.WebApp` | net8.0 | Active |
+| `DS.Foundation.MultiTenancy` | netstandard2.0 | Active |
+| `DS.Foundation.MultiTenancy.AspNetCore` | net8.0 | Active |
 | `DS.Foundation.NetFramework` | .NET Framework 4.7.2 | Frozen: critical fixes only, no features, excluded from the shared build rules |
 | `DS.Foundation.Authentication.NetFramework` | .NET Framework 4.6.2 | To be removed (empty placeholder) |
 | `DS.Foundation.Data.FluentMigrator` | net8.0 | Abandoned (not in the solution, absorbed by `DS.Foundation.Data`); pending removal |

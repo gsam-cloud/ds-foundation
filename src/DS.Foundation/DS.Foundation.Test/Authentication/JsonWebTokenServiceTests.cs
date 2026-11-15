@@ -9,7 +9,7 @@ namespace DS.Foundation.Test.AuthenticationTests
     {
         private static UserToken CreateUserToken() => new UserToken
         {
-            UserId = 42,
+            UserId = AuthenticationTestGuids.User42,
             Username = "jdoe",
             TenantCode = "T1",
             Roles = new List<string> { "admin" },
@@ -36,7 +36,7 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var jwt = new JsonWebToken(JwtTestSupport.CreateService().CreateJwtFromToken(CreateUserToken()));
 
-            Assert.Equal("42", jwt.GetClaim(ClaimTypes.NameIdentifier).Value);
+            Assert.Equal(AuthenticationTestGuids.User42.ToString("D"), jwt.GetClaim(ClaimTypes.NameIdentifier).Value);
             Assert.Equal("jdoe", jwt.GetClaim(ClaimTypes.Name).Value);
             Assert.Equal("T1", jwt.GetClaim(ClaimTypes.GroupSid).Value);
             Assert.Equal("admin", jwt.GetClaim(ClaimTypes.Role).Value);
@@ -87,8 +87,8 @@ namespace DS.Foundation.Test.AuthenticationTests
             var validated = service.TryValidateAndCreateUserToken(service.CreateJwtFromToken(CreateUserToken()), out var token);
 
             Assert.True(validated);
-            Assert.Equal(42, token.UserId);
-            Assert.Equal("42", token.UserCode);
+            Assert.Equal(AuthenticationTestGuids.User42, token.UserId);
+            Assert.Equal(AuthenticationTestGuids.User42.ToString("D"), token.UserCode);
             Assert.Equal("jdoe", token.Username);
             Assert.Equal("T1", token.TenantCode);
             Assert.Equal(new[] { "admin" }, token.Roles);

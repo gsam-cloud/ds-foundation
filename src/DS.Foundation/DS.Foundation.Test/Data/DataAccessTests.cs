@@ -22,12 +22,8 @@ namespace DS.Foundation.Test.Data
         }
 
         [Theory]
-        [InlineData(DbEngine.MySQL, "Server=host;Port=1234;Database=db;User ID=u;Password=p")]
-        [InlineData(DbEngine.MariaDB, "Server=host;Port=1234;Database=db;User ID=u;Password=p")]
         [InlineData(DbEngine.SqlServer, "Server=host,1234;Database=db;User ID=u;Password=p;TrustServerCertificate=True")]
         [InlineData(DbEngine.PostgreSQL, "Host=host;Port=1234;Database=db;Username=u;Password=p")]
-        [InlineData(DbEngine.Oracle, "Data Source=host:1234/db;User ID=u;Password=p")]
-        [InlineData(DbEngine.SQLite, "Data Source=db")]
         public void DatabaseAccessPointFactory_BuildsTheConnectionStringForEachEngine(DbEngine engine, string expected)
         {
             var dap = new DatabaseAccessPointFactory(engine).CreateFrom(Store());
@@ -56,6 +52,14 @@ namespace DS.Foundation.Test.Data
             var dap = factory.CreateFrom(Store());
 
             Assert.EndsWith("TrustServerCertificate=False", dap.ConnectionString);
+        }
+
+        [Fact]
+        public void DatabaseAccessPointFactory_DefaultEngineIsPostgreSQL()
+        {
+            var dap = new DatabaseAccessPointFactory().CreateFrom(Store());
+
+            Assert.Equal(DbEngine.PostgreSQL, dap.Engine);
         }
 
         [Fact]

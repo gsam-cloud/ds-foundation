@@ -3,31 +3,19 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.4.4</AssemblyVersion>
-    <FileVersion>8.4.4</FileVersion>
+    <AssemblyVersion>9.0.0</AssemblyVersion>
+    <FileVersion>9.0.0</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <Description>Acceso a datos, DbManagers multi-motor y FluentMigrator.</Description>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <IsAotCompatible>False</IsAotCompatible>
-    <DefineConstants>$(DefineConstants);USE_MSSQL;USE_MYSQL;USE_PGSQL;USE_SQLITE;USE_MARIA</DefineConstants>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <IsAotCompatible>False</IsAotCompatible>
-    <DefineConstants>$(DefineConstants);USE_MSSQL;USE_MYSQL;USE_PGSQL;USE_SQLITE;USE_MARIA</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="FluentMigrator.Extensions.Postgres" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Extensions.SqlServer" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Runner.Core" Version="6.2.0" />
-    <PackageReference Include="FluentMigrator.Runner.MySql" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Runner.Postgres" Version="6.2.0" />
     <PackageReference Include="FluentMigrator.Runner.SqlServer" Version="6.2.0" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
-    <PackageReference Include="MySqlConnector" Version="2.6.2" />
     <PackageReference Include="Npgsql" Version="8.0.9" />
     <PackageReference Include="System.Text.Json" Version="8.0.6" />
   </ItemGroup>

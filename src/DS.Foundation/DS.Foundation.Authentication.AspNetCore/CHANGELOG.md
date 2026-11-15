@@ -1,6 +1,10 @@
 # Changelog - DS.Foundation.Authentication.AspNetCore
 
-Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
+## 9.0.0 - 2026-11-15
+
+### Cambiado
+
+- Dependencia `DS.Foundation.Authentication` 9.0.0 (`UserId` como `Guid` en `UserToken` inyectado). Sin cambios de API pública en este paquete.
 
 ## 8.4.4 - 2026-11-15
 

@@ -8,7 +8,7 @@ namespace DS.Foundation.Data.Database
     public class DatabaseAccessPointFactory
     {
         DbEngine engine;
-        public DatabaseAccessPointFactory(DbEngine engine = DbEngine.MySQL)
+        public DatabaseAccessPointFactory(DbEngine engine = DbEngine.PostgreSQL)
         {
             this.engine = engine;
         }
@@ -34,15 +34,7 @@ namespace DS.Foundation.Data.Database
         {
             var builder = new DbConnectionStringBuilder();
 
-            if (engine == DbEngine.MySQL || engine == DbEngine.MariaDB)
-            {
-                builder["Server"] = options.Host;
-                builder["Port"] = options.Port;
-                builder["Database"] = options.Path;
-                builder["User ID"] = options.Security.Username;
-                builder["Password"] = options.Security.Password;
-            }
-            else if (engine == DbEngine.SqlServer)
+            if (engine == DbEngine.SqlServer)
             {
                 builder["Server"] = $"{options.Host},{options.Port}";
                 builder["Database"] = options.Path;
@@ -58,15 +50,9 @@ namespace DS.Foundation.Data.Database
                 builder["Username"] = options.Security.Username;
                 builder["Password"] = options.Security.Password;
             }
-            else if (engine == DbEngine.Oracle)
+            else
             {
-                builder["Data Source"] = $"{options.Host}:{options.Port}/{options.Path}";
-                builder["User ID"] = options.Security.Username;
-                builder["Password"] = options.Security.Password;
-            }
-            else if (engine == DbEngine.SQLite)
-            {
-                builder["Data Source"] = options.Path;
+                throw new System.ArgumentOutOfRangeException(nameof(engine), engine, "Only SqlServer and PostgreSQL are supported.");
             }
 
             return builder.ConnectionString;
@@ -74,11 +60,7 @@ namespace DS.Foundation.Data.Database
 
         private string GetSchemaFor(DataStoreOptions options)
         {
-            if (engine == DbEngine.MySQL)
-            {
-                return "";
-            }
-            else if (engine == DbEngine.SqlServer)
+            if (engine == DbEngine.SqlServer)
             {
                 return "dbo";
             }

@@ -51,7 +51,7 @@ DS.Foundation.Authentication.UserHelper.IsInRoles(params string[] roles) -> bool
 DS.Foundation.Authentication.UserHelper.Nickname.get -> string
 DS.Foundation.Authentication.UserHelper.Roles.get -> System.Collections.Generic.List<string>
 DS.Foundation.Authentication.UserHelper.UserHelper(System.Security.Claims.ClaimsPrincipal principal) -> void
-DS.Foundation.Authentication.UserHelper.UserId.get -> int
+DS.Foundation.Authentication.UserHelper.UserId.get -> System.Guid
 DS.Foundation.Authentication.UserHelper.Username.get -> string
 DS.Foundation.Authentication.UserToken
 DS.Foundation.Authentication.UserToken.ApplicationRoles.get -> System.Collections.Generic.List<DS.Foundation.Authentication.UserApplicationRole>
@@ -64,7 +64,7 @@ DS.Foundation.Authentication.UserToken.TenantCode.get -> string
 DS.Foundation.Authentication.UserToken.TenantCode.set -> void
 DS.Foundation.Authentication.UserToken.UserCode.get -> string
 DS.Foundation.Authentication.UserToken.UserCode.set -> void
-DS.Foundation.Authentication.UserToken.UserId.get -> long
+DS.Foundation.Authentication.UserToken.UserId.get -> System.Guid
 DS.Foundation.Authentication.UserToken.UserId.set -> void
 DS.Foundation.Authentication.UserToken.Username.get -> string
 DS.Foundation.Authentication.UserToken.Username.set -> void
@@ -73,6 +73,7 @@ DS.Foundation.Authentication.UserTokenMapper
 static DS.Foundation.Authentication.Configuration.AuthenticationServiceCollectionExtensions.AddJwtAuthentication(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection
 static DS.Foundation.Authentication.Configuration.JwtTokenValidation.CreateValidationParameters(DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions options) -> Microsoft.IdentityModel.Tokens.TokenValidationParameters
 static DS.Foundation.Authentication.UserTokenMapper.FromClaimsPrincipal(System.Security.Claims.ClaimsPrincipal principal) -> DS.Foundation.Authentication.UserToken
+static DS.Foundation.Authentication.UserTokenMapper.ParseUserIdFromClaim(string nameIdentifier) -> System.Guid
 static DS.Foundation.Authentication.UserTokenMapper.FromJsonWebToken(Microsoft.IdentityModel.JsonWebTokens.JsonWebToken token) -> DS.Foundation.Authentication.UserToken
 static DS.Foundation.Authentication.UserTokenMapper.ToClaims(DS.Foundation.Authentication.UserToken token) -> System.Collections.Generic.IReadOnlyList<System.Security.Claims.Claim>
 static DS.Foundation.Authentication.UserTokenMapper.ToClaimsPrincipal(DS.Foundation.Authentication.UserToken token, string authenticationType) -> System.Security.Claims.ClaimsPrincipal

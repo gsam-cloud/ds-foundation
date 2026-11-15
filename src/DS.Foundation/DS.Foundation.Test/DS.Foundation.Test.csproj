@@ -7,9 +7,9 @@
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <PublishAot>False</PublishAot>
-    <FileVersion>8.4.4</FileVersion>
-    <AssemblyVersion>8.4.4</AssemblyVersion>
-    <Version>8.4.4</Version>
+    <FileVersion>9.0.0</FileVersion>
+    <AssemblyVersion>9.0.0</AssemblyVersion>
+    <Version>9.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -39,6 +39,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DS.Foundation.Authentication.AspNetCore\DS.Foundation.Authentication.AspNetCore.csproj" />
+    <ProjectReference Include="..\DS.Foundation.MultiTenancy.AspNetCore\DS.Foundation.MultiTenancy.AspNetCore.csproj" />
+    <ProjectReference Include="..\DS.Foundation.MultiTenancy\DS.Foundation.MultiTenancy.csproj" />
     <ProjectReference Include="..\DS.Foundation.Authentication\DS.Foundation.Authentication.csproj" />
     <ProjectReference Include="..\DS.Foundation.Data\DS.Foundation.Data.csproj" />
     <ProjectReference Include="..\DS.Foundation.WebApi\DS.Foundation.WebApi.csproj" />

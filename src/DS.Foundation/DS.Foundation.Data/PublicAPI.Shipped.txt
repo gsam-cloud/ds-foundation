@@ -1,9 +1,5 @@
 DS.Foundation.Configuration.DbEngine
-DS.Foundation.Configuration.DbEngine.MariaDB = 5 -> DS.Foundation.Configuration.DbEngine
-DS.Foundation.Configuration.DbEngine.MySQL = 3 -> DS.Foundation.Configuration.DbEngine
-DS.Foundation.Configuration.DbEngine.Oracle = 6 -> DS.Foundation.Configuration.DbEngine
 DS.Foundation.Configuration.DbEngine.PostgreSQL = 2 -> DS.Foundation.Configuration.DbEngine
-DS.Foundation.Configuration.DbEngine.SQLite = 4 -> DS.Foundation.Configuration.DbEngine
 DS.Foundation.Configuration.DbEngine.SqlServer = 1 -> DS.Foundation.Configuration.DbEngine
 DS.Foundation.Configuration.Options.DatabaseAccessPointOptions
 DS.Foundation.Configuration.Options.DatabaseAccessPointOptions.ConnectionString.get -> string
@@ -21,13 +17,11 @@ DS.Foundation.Data.Database.AbstractDbManager.connectionParameters -> System.Col
 DS.Foundation.Data.Database.AbstractDbManager.connectionString -> string
 DS.Foundation.Data.Database.DatabaseAccessPointFactory
 DS.Foundation.Data.Database.DatabaseAccessPointFactory.CreateFrom(DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions options) -> DS.Foundation.Configuration.Options.DatabaseAccessPointOptions
-DS.Foundation.Data.Database.DatabaseAccessPointFactory.DatabaseAccessPointFactory(DS.Foundation.Configuration.DbEngine engine = DS.Foundation.Configuration.DbEngine.MySQL) -> void
+DS.Foundation.Data.Database.DatabaseAccessPointFactory.DatabaseAccessPointFactory(DS.Foundation.Configuration.DbEngine engine = DS.Foundation.Configuration.DbEngine.PostgreSQL) -> void
 DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.get -> bool
 DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.set -> void
 DS.Foundation.Data.Database.IUnitOfWork
 DS.Foundation.Data.Database.IUnitOfWork.Execute(string v) -> void
-DS.Foundation.Data.Database.MySqlDbManager
-DS.Foundation.Data.Database.MySqlDbManager.MySqlDbManager(DS.Foundation.Configuration.Options.DatabaseAccessPointOptions dap) -> void
 DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer
 DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer.Add(string sql) -> void
 DS.Foundation.Data.Database.Optimizers.MultipleNonQueryOptimizer.Execute() -> void
@@ -67,10 +61,6 @@ DS.Foundation.Data.ORM.DapperGuidEntity.DapperGuidEntity() -> void
 DS.Foundation.Data.ORM.NHibernateEntity<T>
 DS.Foundation.Data.ORM.NHibernateEntity<T>.EntityEquals(DS.Foundation.Data.ORM.NHibernateEntity<T> other) -> bool
 DS.Foundation.Data.ORM.NHibernateEntity<T>.NHibernateEntity() -> void
-override DS.Foundation.Data.Database.MySqlDbManager.Execute(string query) -> void
-override DS.Foundation.Data.Database.MySqlDbManager.ListDatabases() -> System.Collections.Generic.List<string>
-override DS.Foundation.Data.Database.MySqlDbManager.ListTables() -> System.Collections.Generic.List<string>
-override DS.Foundation.Data.Database.MySqlDbManager.Reset() -> void
 override DS.Foundation.Data.Database.PostgresDbManager.Execute(string query) -> void
 override DS.Foundation.Data.Database.PostgresDbManager.ListDatabases() -> System.Collections.Generic.List<string>
 override DS.Foundation.Data.Database.PostgresDbManager.ListTables() -> System.Collections.Generic.List<string>

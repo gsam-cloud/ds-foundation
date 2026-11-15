@@ -1,0 +1,15 @@
+DS.Foundation.MultiTenancy.ITenantCatalogClient
+DS.Foundation.MultiTenancy.ITenantConnectionProvider
+DS.Foundation.MultiTenancy.ITenantContext
+DS.Foundation.MultiTenancy.ITenantContext.TenantCode.get -> string
+DS.Foundation.MultiTenancy.InvalidTenantCodeException
+DS.Foundation.MultiTenancy.InvalidTenantCodeException.InvalidTenantCodeException(string tenantCode) -> void
+DS.Foundation.MultiTenancy.InvalidTenantCodeException.TenantCode.get -> string
+DS.Foundation.MultiTenancy.TenantCodeResolver
+static DS.Foundation.MultiTenancy.TenantCodeResolver.Resolve(string rawTenantCode, DS.Foundation.MultiTenancy.TenantContextOptions options) -> string
+DS.Foundation.MultiTenancy.TenantContextOptions
+DS.Foundation.MultiTenancy.TenantContextOptions.TenantCodePattern.get -> string
+DS.Foundation.MultiTenancy.TenantContextOptions.TenantCodePattern.set -> void
+DS.Foundation.MultiTenancy.TenantContextOptions.TenantContextOptions() -> void
+DS.Foundation.MultiTenancy.TenantMissingException
+DS.Foundation.MultiTenancy.TenantMissingException.TenantMissingException() -> void

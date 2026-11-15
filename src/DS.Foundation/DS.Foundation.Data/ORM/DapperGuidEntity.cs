@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DS.Foundation.Identifiers;
+using System;
 
 namespace DS.Foundation.Data.ORM
 {
@@ -10,7 +7,7 @@ namespace DS.Foundation.Data.ORM
     {
         public DapperGuidEntity()
         {
-            this.Id = Guid.NewGuid();
+            this.Id = UuidV7.Create();
         }
     }
 }

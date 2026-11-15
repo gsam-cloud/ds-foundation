@@ -14,7 +14,7 @@ namespace DS.Foundation.Authentication
             this.principal = principal;
         }
 
-        public int UserId => int.Parse(GetClaimValue(ClaimTypes.NameIdentifier) ?? "0");
+        public Guid UserId => UserTokenMapper.ParseUserIdFromClaim(GetClaimValue(ClaimTypes.NameIdentifier));
         public string Username => GetClaimValue(ClaimTypes.Name) ?? "";
         public string Nickname => GetClaimValue("Nickname") ?? "";
         /// <summary>

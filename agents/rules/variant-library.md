@@ -1,11 +1,12 @@
 # Variant: library
-Solution type: .NET class library (NuGet package) — Version: 1.3.1 — Manual §3.6, §8
+Solution type: .NET class library (NuGet package) — Version: 1.4.0 — Manual §3.6, §8
 
 Master file: published per variant in `AGENTICS\v3\dist\<technology>\<type>\` (`dotnet` or `node`) and copied into repositories manually by the team; agents do not change it unless the user asks (Manual §9.3).
 
 ## Variant hard rules
 
-- Stay tenant-agnostic: receive the tenant through a parameter or an abstraction supplied by the caller. Never read claims or resolve the tenant yourself (Manual §14.3).
+- Stay tenant-agnostic: receive the tenant through a parameter or an abstraction supplied by the caller. Never read claims or resolve the tenant yourself (Manual §14.3). Only exception: the `DS.Foundation.MultiTenancy*` packages, which resolve the tenant (`ITenantContext` from the JWT claim `ClaimTypes.GroupSid`) and provide the cached `ds-security` catalog client, connection / `DbContext` by model (pool or silo), the global `tenant_code` filter, migrations over every database of the service, per-tenant Redis key and file prefixes, and write blocking while the tenant is `maintenance` or `migrating` (Manual §14.5, §14.6).
+- Database code supports PostgreSQL and SQL Server only (no MySQL or MariaDB); primary keys are UUIDv7, with an own generator where `Guid.CreateVersion7()` is not available (`netstandard2.0`) (Manual §2.1, §2.12).
 
 This repository is an internal .NET class library published as a NuGet package (for example the `DS.Foundation.*` packages) and consumed by our micro-applications, microservices, and modular monoliths. It has no UI, no database of its own, and is not deployed; Impeccable does not apply here.
 
@@ -27,7 +28,7 @@ A library runs inside someone else's host, so it leaves hosting decisions to the
 
 ## Versioning (Manual §8)
 
-Each repository declares its versioning variant in `agents/rules/release-and-versioning.md` (`Versioning: semver | branch-pinned`); without it, `semver` applies. Never bump the major version or open a release line on your own. Full rules: skill `library-versioning`.
+This repository uses **semver** (no `release-and-versioning.md` file; see skill `library-versioning`). Never bump the major version or open a release line on your own.
 
 ## Documentation
 

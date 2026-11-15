@@ -122,37 +122,15 @@ namespace DS.Foundation.Data.FluentMigrator
             // Configure runner by setting up a builder
             .ConfigureRunner(builder =>
             {
-                bool use_engine = false;
-#if USE_MYSQL
-                if (dap.Engine == DbEngine.MySQL)
-                {
-                    builder = builder.AddMySql8();
-                    use_engine = true;
-                }
-#endif
-#if USE_MSSQL
                 if (dap.Engine == DbEngine.SqlServer)
                 {
                     builder = builder.AddSqlServer();
-                    use_engine = true;
                 }
-#endif
-#if USE_PGSQL
-                if (dap.Engine == DbEngine.PostgreSQL)
+                else if (dap.Engine == DbEngine.PostgreSQL)
                 {
                     builder = builder.AddPostgres();
-                    use_engine = true;
                 }
-#endif
-#if USE_MARIA
-                if (dap.Engine == DbEngine.MariaDB)
-                {
-                    builder = builder.AddMySql8();
-                    use_engine = true;
-                }
-#endif
-
-                if (!use_engine)
+                else
                 {
                     throw new Exception("database engine not supported");
                 }

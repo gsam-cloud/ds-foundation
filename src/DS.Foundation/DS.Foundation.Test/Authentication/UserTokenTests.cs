@@ -29,7 +29,7 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var json = JsonSerializer.Serialize(new UserToken
             {
-                UserId = 1,
+                UserId = AuthenticationTestGuids.User1,
                 UserCode = "1",
                 Username = "u",
                 TenantCode = "t",
@@ -37,7 +37,9 @@ namespace DS.Foundation.Test.AuthenticationTests
                 ApplicationRoles = new List<UserApplicationRole> { new UserApplicationRole { ApplicationCode = "CRM", Roles = new List<string> { "s" } } },
             });
 
-            Assert.Equal("{\"I\":1,\"C\":\"1\",\"U\":\"u\",\"T\":\"t\",\"R\":[\"r\"],\"AR\":[{\"A\":\"CRM\",\"R\":[\"s\"]}]}", json);
+            Assert.Equal(
+                "{\"I\":\"" + AuthenticationTestGuids.User1 + "\",\"C\":\"1\",\"U\":\"u\",\"T\":\"t\",\"R\":[\"r\"],\"AR\":[{\"A\":\"CRM\",\"R\":[\"s\"]}]}",
+                json);
         }
     }
 }

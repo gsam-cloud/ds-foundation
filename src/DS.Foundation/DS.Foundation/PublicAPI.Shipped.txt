@@ -471,3 +471,6 @@ virtual DS.Foundation.Services.DataIntegration.DataTaskService.Extract() -> void
 virtual DS.Foundation.Services.DataIntegration.DataTaskService.Load() -> void
 virtual DS.Foundation.Services.DataIntegration.DataTaskService.Setup(DS.Foundation.DataIntegration.DataLaneContext context, DS.Foundation.Configuration.Options.DataIntegration.DataTaskOptions options) -> void
 virtual DS.Foundation.Services.DataIntegration.DataTaskService.Transform() -> void
+DS.Foundation.Identifiers.UuidV7
+static DS.Foundation.Identifiers.UuidV7.Create() -> System.Guid
+static DS.Foundation.Identifiers.UuidV7.IsUuidV7(System.Guid value) -> bool

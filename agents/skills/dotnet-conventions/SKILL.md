@@ -4,7 +4,7 @@ description: .NET coding conventions - async I/O and progressive migration, date
 ---
 
 # dotnet-conventions
-Version: 1.2.2 — Derived from Manual §2.3, §2.6, §2.8, §10
+Version: 1.3.0 — Derived from Manual §2.3, §2.6, §2.8, §2.12, §10
 
 ## Async and progressive migration
 
@@ -23,7 +23,7 @@ Version: 1.2.2 — Derived from Manual §2.3, §2.6, §2.8, §10
 
 Users work in time zones around the world. Store one standard and convert only for display.
 
-- Store date-times in UTC: `DateTimeOffset` (or `DateTime` with `DateTimeKind.Utc`) in code, `timestamptz` in PostgreSQL (`datetimeoffset` / UTC `datetime2` in SQL Server, UTC `DATETIME` in MariaDB).
+- Store date-times in UTC: `DateTimeOffset` (or `DateTime` with `DateTimeKind.Utc`) in code, `timestamptz` in PostgreSQL (`datetimeoffset` / UTC `datetime2` in SQL Server).
 - Store calendar dates that have no time of day (invoice date, delivery date, expiration date) as `DateOnly` / `date`. Never convert them between time zones.
 - Get the current time from an injected `TimeProvider`, never `DateTime.Now`; this keeps code testable and avoids server-local time.
 - APIs exchange date-times as ISO 8601 in UTC (with the `Z` suffix) and calendar dates as `yyyy-MM-dd`.
@@ -33,11 +33,12 @@ Users work in time zones around the world. Store one standard and convert only f
 ## Database migrations (FluentMigrator)
 
 - When you create a FluentMigrator migration, its version number is its creation date and time in UTC (not local time, consistent with the UTC rule), formatted `YYYYMMDD_HHmm` as a C# `long` literal with a digit separator: `[Migration(20261029_1142)]` (Manual §2.8).
-- Migrations are database-engine agnostic: the same migration must run unchanged on PostgreSQL, SQL Server, MySQL, and MariaDB. The engine is chosen by configuration or the runner, never by the migration (Manual §2.8).
+- Migrations are database-engine agnostic: the same migration must run unchanged on PostgreSQL and SQL Server (the only supported engines). The engine is chosen by configuration or the runner, never by the migration (Manual §2.8).
 - Use only the fluent API (`Create.Table`, `Alter.Column`, `Create.Index`, `Create.ForeignKey`…) with portable types (`AsString(n)`, `AsInt32` / `AsInt64`, `AsDecimal(p, s)`, `AsDateTime`, `AsBoolean`, `AsGuid`…).
-- Never use `Execute.Sql`, `Execute.Script`, `IfDatabase(...)`, `AsCustom(...)`, or engine-specific functions, defaults, or types.
-- Identifiers (tables, columns, indexes, constraints) have at most 63 characters and never use a word reserved in any of the four engines.
-- Integration tests run the migrations against the four engines in containers.
+- Never use `Execute.Sql`, `Execute.Script`, `IfDatabase(...)`, `AsCustom(...)`, or engine-specific functions, defaults, or types. Only exception: the SQL Server NONCLUSTERED primary key (`.PrimaryKey().NonClustered()`).
+- Primary keys are app-generated UUIDv7 declared with `AsGuid` (Manual §2.12; skill `ef-multi-engine`).
+- Identifiers (tables, columns, indexes, constraints) have at most 63 characters and never use a word reserved in either engine.
+- Integration tests run the migrations against both engines in containers.
 - This applies to every repository. A repository may exclude it only through an entry in `agents/rules/repo-exceptions.md` (Manual §9.8); never add that entry yourself.
 
 ## Test platform

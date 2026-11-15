@@ -4,6 +4,9 @@
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
+    <EmbedAllSources>true</EmbedAllSources>
+    <DebugType>embedded</DebugType>
+
     <!-- Packages are public: nothing in them may point to the source repository. -->
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>

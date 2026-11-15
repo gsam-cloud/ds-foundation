@@ -24,9 +24,9 @@ namespace DS.Foundation.Authentication
             }
 
             var userToken = new UserToken();
-            var nameIdentifier = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0";
-            userToken.UserId = Convert.ToInt64(nameIdentifier);
-            userToken.UserCode = nameIdentifier;
+            var nameIdentifier = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            userToken.UserId = ParseUserIdFromClaim(nameIdentifier);
+            userToken.UserCode = userToken.UserId == Guid.Empty ? "" : userToken.UserId.ToString("D");
             userToken.Username = principal.FindFirst(ClaimTypes.Name)?.Value ?? "";
             userToken.TenantCode = principal.FindFirst(ClaimTypes.GroupSid)?.Value ?? "";
             userToken.SetRoles(principal.FindAll(ClaimTypes.Role).Select(claim => claim.Value));
@@ -42,11 +42,12 @@ namespace DS.Foundation.Authentication
                 return null;
             }
 
-            var nameIdentifier = GetClaimValue(token, ClaimTypes.NameIdentifier) ?? "0";
+            var nameIdentifier = GetClaimValue(token, ClaimTypes.NameIdentifier);
+            var userId = ParseUserIdFromClaim(nameIdentifier);
             var userToken = new UserToken
             {
-                UserId = Convert.ToInt64(nameIdentifier),
-                UserCode = nameIdentifier,
+                UserId = userId,
+                UserCode = userId == Guid.Empty ? "" : userId.ToString("D"),
                 Username = GetClaimValue(token, ClaimTypes.Name) ?? "",
                 TenantCode = GetClaimValue(token, ClaimTypes.GroupSid) ?? "",
             };
@@ -86,7 +87,7 @@ namespace DS.Foundation.Authentication
 
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier, token.UserId.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, token.UserId == Guid.Empty ? "" : token.UserId.ToString("D")),
                 new Claim(ClaimTypes.Name, token.Username ?? ""),
                 new Claim(ClaimTypes.GroupSid, token.TenantCode ?? ""),
             };
@@ -135,6 +136,24 @@ namespace DS.Foundation.Authentication
             }
 
             return new ClaimsPrincipal(new ClaimsIdentity(ToClaims(token), authenticationType, ClaimTypes.Name, ClaimTypes.Role));
+        }
+
+        /// <summary>
+        /// Parses <see cref="ClaimTypes.NameIdentifier"/> into <see cref="UserToken.UserId"/>.
+        /// </summary>
+        public static Guid ParseUserIdFromClaim(string nameIdentifier)
+        {
+            if (string.IsNullOrWhiteSpace(nameIdentifier))
+            {
+                return Guid.Empty;
+            }
+
+            if (Guid.TryParse(nameIdentifier, out var userId))
+            {
+                return userId;
+            }
+
+            return Guid.Empty;
         }
 
         private static string GetClaimValue(JsonWebToken token, string claimType)

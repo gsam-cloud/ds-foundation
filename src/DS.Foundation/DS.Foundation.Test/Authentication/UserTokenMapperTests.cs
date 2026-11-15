@@ -19,7 +19,7 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var principal = new ClaimsPrincipal(new ClaimsIdentity(new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, "7"),
+                new Claim(ClaimTypes.NameIdentifier, AuthenticationTestGuids.User7.ToString("D")),
                 new Claim(ClaimTypes.Name, "jdoe"),
                 new Claim(ClaimTypes.GroupSid, "T1"),
                 new Claim(ClaimTypes.Role, "admin"),
@@ -29,8 +29,8 @@ namespace DS.Foundation.Test.AuthenticationTests
 
             var token = UserTokenMapper.FromClaimsPrincipal(principal);
 
-            Assert.Equal(7, token.UserId);
-            Assert.Equal("7", token.UserCode);
+            Assert.Equal(AuthenticationTestGuids.User7, token.UserId);
+            Assert.Equal(AuthenticationTestGuids.User7.ToString("D"), token.UserCode);
             Assert.Equal("jdoe", token.Username);
             Assert.Equal("T1", token.TenantCode);
             Assert.Equal(new[] { "admin", "sales" }, token.Roles);
@@ -42,8 +42,8 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var token = UserTokenMapper.FromClaimsPrincipal(new ClaimsPrincipal(new ClaimsIdentity(Array.Empty<Claim>(), "Test")));
 
-            Assert.Equal(0, token.UserId);
-            Assert.Equal("0", token.UserCode);
+            Assert.Equal(Guid.Empty, token.UserId);
+            Assert.Equal("", token.UserCode);
             Assert.Equal("", token.Username);
             Assert.Equal("", token.TenantCode);
             Assert.Empty(token.Roles);
@@ -61,7 +61,7 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var jwt = JwtTestSupport.CreateJwt(new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, "7"),
+                new Claim(ClaimTypes.NameIdentifier, AuthenticationTestGuids.User7.ToString("D")),
                 new Claim(ClaimTypes.Name, "jdoe"),
                 new Claim(ClaimTypes.GroupSid, "T1"),
                 new Claim(ClaimTypes.Role, "admin"),
@@ -71,7 +71,7 @@ namespace DS.Foundation.Test.AuthenticationTests
 
             var token = UserTokenMapper.FromJsonWebToken(new JsonWebToken(jwt));
 
-            Assert.Equal(7, token.UserId);
+            Assert.Equal(AuthenticationTestGuids.User7, token.UserId);
             Assert.Equal("jdoe", token.Username);
             Assert.Equal("T1", token.TenantCode);
             Assert.Equal(new[] { "admin", "sales" }, token.Roles);
@@ -85,8 +85,8 @@ namespace DS.Foundation.Test.AuthenticationTests
 
             var token = UserTokenMapper.FromJsonWebToken(new JsonWebToken(jwt));
 
-            Assert.Equal(0, token.UserId);
-            Assert.Equal("0", token.UserCode);
+            Assert.Equal(Guid.Empty, token.UserId);
+            Assert.Equal("", token.UserCode);
             Assert.Equal("", token.Username);
             Assert.Equal("", token.TenantCode);
             Assert.Empty(token.Roles);
@@ -95,7 +95,7 @@ namespace DS.Foundation.Test.AuthenticationTests
 
         private static UserToken CreateUserToken() => new UserToken
         {
-            UserId = 42,
+            UserId = AuthenticationTestGuids.User42,
             Username = "jdoe",
             TenantCode = "T1",
             Roles = new List<string> { "admin", "ventas" },
@@ -122,7 +122,7 @@ namespace DS.Foundation.Test.AuthenticationTests
 
             Assert.Equal(new[]
             {
-                (ClaimTypes.NameIdentifier, "42", ClaimValueTypes.String),
+                (ClaimTypes.NameIdentifier, AuthenticationTestGuids.User42.ToString("D"), ClaimValueTypes.String),
                 (ClaimTypes.Name, "jdoe", ClaimValueTypes.String),
                 (ClaimTypes.GroupSid, "T1", ClaimValueTypes.String),
                 (ClaimTypes.Role, "admin", ClaimValueTypes.String),
@@ -137,8 +137,8 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var token = UserTokenMapper.FromClaimsPrincipal(ToPrincipal(CreateUserToken()));
 
-            Assert.Equal(42, token.UserId);
-            Assert.Equal("42", token.UserCode);
+            Assert.Equal(AuthenticationTestGuids.User42, token.UserId);
+            Assert.Equal(AuthenticationTestGuids.User42.ToString("D"), token.UserCode);
             Assert.Equal("jdoe", token.Username);
             Assert.Equal("T1", token.TenantCode);
             Assert.Equal(new[] { "admin", "ventas" }, token.Roles);
@@ -165,7 +165,7 @@ namespace DS.Foundation.Test.AuthenticationTests
             Assert.Empty(helper.GetApplicationRoles("ERP"));
             Assert.Equal(new[] { "admin", "ventas" }, helper.Roles);
             Assert.True(helper.IsInRole("ventas"));
-            Assert.Equal(42, helper.UserId);
+            Assert.Equal(AuthenticationTestGuids.User42, helper.UserId);
         }
 
         [Fact]

@@ -17,11 +17,11 @@ namespace DS.Foundation.Test.AuthenticationTests
         public void ReadsUserClaims()
         {
             var helper = CreateHelper(
-                new Claim(ClaimTypes.NameIdentifier, "7"),
+                new Claim(ClaimTypes.NameIdentifier, AuthenticationTestGuids.User7.ToString("D")),
                 new Claim(ClaimTypes.Name, "jdoe"),
                 new Claim("Nickname", "John"));
 
-            Assert.Equal(7, helper.UserId);
+            Assert.Equal(AuthenticationTestGuids.User7, helper.UserId);
             Assert.Equal("jdoe", helper.Username);
             Assert.Equal("John", helper.Nickname);
         }
@@ -31,7 +31,7 @@ namespace DS.Foundation.Test.AuthenticationTests
         {
             var helper = CreateHelper();
 
-            Assert.Equal(0, helper.UserId);
+            Assert.Equal(Guid.Empty, helper.UserId);
             Assert.Equal("", helper.Username);
             Assert.Equal("", helper.Nickname);
             Assert.Empty(helper.Roles);

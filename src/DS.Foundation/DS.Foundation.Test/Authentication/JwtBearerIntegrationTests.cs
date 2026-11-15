@@ -74,7 +74,7 @@ namespace DS.Foundation.Test.AuthenticationTests
 
         private static UserToken CreateUserToken() => new UserToken
         {
-            UserId = 42,
+            UserId = AuthenticationTestGuids.User42,
             Username = "jdoe",
             TenantCode = "T1",
             Roles = new List<string> { "admin", "ventas" },
@@ -89,7 +89,7 @@ namespace DS.Foundation.Test.AuthenticationTests
             var response = await GetMeAsync(host, jwt);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Equal("42|jdoe|T1|admin,ventas", await response.Content.ReadAsStringAsync());
+            Assert.Equal(AuthenticationTestGuids.User42 + "|jdoe|T1|admin,ventas", await response.Content.ReadAsStringAsync());
         }
 
         [Fact]
@@ -132,7 +132,7 @@ namespace DS.Foundation.Test.AuthenticationTests
             var response = await GetMeAsync(host, jwt);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Equal("42|jdoe|T1|admin,ventas", await response.Content.ReadAsStringAsync());
+            Assert.Equal(AuthenticationTestGuids.User42 + "|jdoe|T1|admin,ventas", await response.Content.ReadAsStringAsync());
         }
 
         [Theory]

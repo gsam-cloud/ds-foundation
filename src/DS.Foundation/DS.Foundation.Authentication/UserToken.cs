@@ -12,7 +12,7 @@ namespace DS.Foundation.Authentication
         public static readonly object AuthenticationObjectKey = new object();
 
         [JsonPropertyName("I")]
-        public long UserId { get; set; } = 0;
+        public Guid UserId { get; set; } = default;
 
         [JsonPropertyName("C")]
         public string UserCode { get; set; } = "";

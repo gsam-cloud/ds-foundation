@@ -1,0 +1,2 @@
+DS.Foundation.MultiTenancy.AspNetCore.MultiTenancyServiceCollectionExtensions
+static DS.Foundation.MultiTenancy.AspNetCore.MultiTenancyServiceCollectionExtensions.AddMultiTenancy(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<DS.Foundation.MultiTenancy.TenantContextOptions> configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection

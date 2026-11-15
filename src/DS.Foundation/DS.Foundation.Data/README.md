@@ -5,16 +5,16 @@ Acceso a datos común para aplicaciones DS:
 - `DatabaseAccessPointOptions`, que describe una conexión (motor, cadena de conexión y esquema).
 - `DatabaseAccessPointFactory`, que arma esa conexión desde un `DataStoreOptions`.
 - `FluentMigratorUpdater`, que ejecuta migraciones de FluentMigrator.
-- Administradores de bases de datos para SQL Server, PostgreSQL y MySQL.
+- Administradores de bases de datos para SQL Server y PostgreSQL.
 - Clases base de entidades para Dapper y NHibernate.
 
 - Target framework: `netstandard2.0`.
-- Dependencias: `DS.Foundation`, FluentMigrator 6.2 (runners de SQL Server, PostgreSQL y MySQL), `Npgsql`, `MySqlConnector`.
+- Dependencias: `DS.Foundation`, FluentMigrator 6.2 (runners de SQL Server y PostgreSQL), `Npgsql`.
 
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Data" Version="8.4.1" />
+<PackageReference Include="DS.Foundation.Data" Version="9.0.0" />
 ```
 
 ## Registro
@@ -27,7 +27,7 @@ El paquete no registra servicios en DI. Las clases se crean directamente con un 
 
 | Propiedad | Tipo | Valor por defecto | Obligatoria |
 |---|---|---|---|
-| `Engine` | `DbEngine` (`SqlServer`, `PostgreSQL`, `MySQL`, `SQLite`, `MariaDB`, `Oracle`) | `0` (sin motor) | Sí |
+| `Engine` | `DbEngine` (`SqlServer`, `PostgreSQL`) | `PostgreSQL` en la fábrica | Sí |
 | `ConnectionString` | `string` | `""` | Sí |
 | `Schema` | `string` | `""` | No. Si tiene valor, FluentMigrator aplica las migraciones en ese esquema |
 | `Version` | `string` | `""` | No |
@@ -38,13 +38,10 @@ Solo para `DataStoreOptions.Type == Database`; con otro tipo devuelve `null`. Us
 
 | Motor | Formato | Esquema |
 |---|---|---|
-| MySQL, MariaDB | `Server=…;Port=…;Database=…;User ID=…;Password=…` | `""` |
 | SQL Server | `Server=host,port;Database=…;User ID=…;Password=…;TrustServerCertificate=True` | `dbo` |
 | PostgreSQL | `Host=…;Port=…;Database=…;Username=…;Password=…` | `public` |
-| Oracle | `Data Source=host:port/path;User ID=…;Password=…` | `""` |
-| SQLite | `Data Source=path` | `""` |
 
-El motor por defecto de la fábrica es `MySQL` (`new DatabaseAccessPointFactory()`).
+El motor por defecto de la fábrica es `PostgreSQL` (`new DatabaseAccessPointFactory()`).
 
 Los valores con `;`, `=` o comillas (por ejemplo, una contraseña) se entrecomillan según el formato de cadenas de conexión de ADO.NET, así que no rompen la cadena.
 
@@ -79,7 +76,7 @@ new FluentMigratorUpdater(dap)
     .Run("datos-demo");  // solo las migraciones con [Tags("datos-demo")]
 ```
 
-- Motores soportados por `FluentMigratorUpdater`: SQL Server, PostgreSQL, MySQL y MariaDB (con el runner de MySQL 8).
+- Motores soportados por `FluentMigratorUpdater`: SQL Server y PostgreSQL.
 - La tabla de versiones es `__fm_migration_history` (`CustomVersionTableMetaData`). Para usar otra, herede de `CustomVersionTableMetaData` y pásela con `SetVersionTableMetaDataType(typeof(MiTabla))`.
 - `ScanInAllAssemblies()` busca en los ensamblados cargados las clases que implementan `IFluentMigratorRepository`.
 - `Run` es sincrónico y escribe el log de FluentMigrator en la consola.
@@ -112,13 +109,12 @@ manager.Reset();                               // DROP DATABASE + CREATE DATABAS
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `Exception: database engine not supported` | `FluentMigratorUpdater` con SQLite, Oracle o sin `Engine` | Usar SQL Server, PostgreSQL, MySQL o MariaDB |
+| `Exception: database engine not supported` | `FluentMigratorUpdater` con un motor distinto de PG/SS o sin `Engine` | Usar SQL Server o PostgreSQL |
 | No se aplica ninguna migración con `ScanInExecutingAssembly()` (advertencia CS0618) | Está obsoleto: escanea DS.Foundation.Data y no su ensamblado | Usar `ScanIn(typeof(UnaMigracion).Assembly)` |
 | No se aplica ninguna migración con `ScanInCallingAssembly()` | Escanea el ensamblado que llama al método, que puede no ser el de las migraciones | Usar `ScanIn(typeof(UnaMigracion).Assembly)` |
 | `Run()` falla sin haber llamado a `ScanIn…` | No hay ensamblados para escanear | Llamar a un método `ScanIn…` antes de `Run` |
 | `ArgumentException` al crear un `*DbManager` | La cadena de conexión no tiene formato válido (por ejemplo, un valor con `;` sin comillas) | Entrecomillar el valor o generar la cadena con `DatabaseAccessPointFactory` |
 | `InvalidOperationException` en `Reset()` | La cadena no tiene `Database` (ni `Initial Catalog`) | Agregar la base a la cadena |
-| `MySqlDbManager.ListDatabases()` devuelve una lista vacía | Limitación conocida: escribe los nombres en la consola y no los agrega a la lista | Consultar `SHOW DATABASES` directamente |
 
 ## Qué no hacer
 
