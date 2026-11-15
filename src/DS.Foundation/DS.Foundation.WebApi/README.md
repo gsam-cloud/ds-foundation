@@ -122,7 +122,7 @@ Si el logger lanza una excepción, se ignora: un fallo de registro no hace falla
 - No usar `FileSystemWebApiLogger` ni `MemoryWebApiLogger` en producción con datos sensibles: guardan encabezados y cuerpos completos, incluido el encabezado `Authorization` y la contraseña enviada al autorizador.
 - No reutilizar un `WebApiClientContext` durante mucho tiempo con `WebApiClient`: cada respuesta se agrega a `BagContainer` y la memoria crece sin límite.
 - No crear un contexto por request: cada contexto crea un `HttpClient` nuevo.
-- No llamar a los métodos sincrónicos (`SendAsJson`, `Send`, `Execute`, `HttpDataFileUploader.Send`) desde código asincrónico de ASP.NET Core: bloquean el hilo. Use `SendAsJsonAsync`.
+- No llamar a los métodos sincrónicos (`SendAsJson`, `Send`, `Execute`, `HttpDataFileUploader.Send`, `ISystemNotifier.SendMessage`): están obsoletos desde 8.4.3 y pueden provocar deadlock cuando hay `SynchronizationContext`. Use `*Async`.
 
 ## Cambios
 

@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -5,15 +6,15 @@ using System.Text;
 namespace DS.Foundation.Test.WebApiConsumers
 {
     /// <summary>
-    /// Minimal HTTP server on localhost for tests; <c>handler</c> receives the request path and Authorization header
+    /// Minimal HTTP server on localhost for tests; <c>handler</c> receives the request path and headers
     /// and returns the status code and JSON body.
     /// </summary>
     internal sealed class LocalHttpServer : IDisposable
     {
         private readonly HttpListener listener = new HttpListener();
-        private readonly Func<string, string, Task<(int Status, string Body)>> handler;
+        private readonly Func<string, NameValueCollection, Task<(int Status, string Body)>> handler;
 
-        public LocalHttpServer(Func<string, string, Task<(int Status, string Body)>> handler)
+        public LocalHttpServer(Func<string, NameValueCollection, Task<(int Status, string Body)>> handler)
         {
             this.handler = handler;
             BaseUrl = $"http://localhost:{GetFreePort()}/";
@@ -22,8 +23,8 @@ namespace DS.Foundation.Test.WebApiConsumers
             _ = Task.Run(AcceptLoop);
         }
 
-        public LocalHttpServer(Func<string, string, (int Status, string Body)> handler)
-            : this((path, authorization) => Task.FromResult(handler(path, authorization)))
+        public LocalHttpServer(Func<string, NameValueCollection, (int Status, string Body)> handler)
+            : this((path, headers) => Task.FromResult(handler(path, headers)))
         {
         }
 
@@ -47,7 +48,7 @@ namespace DS.Foundation.Test.WebApiConsumers
                 {
                     try
                     {
-                        var (status, body) = await handler(ctx.Request.Url.AbsolutePath.TrimStart('/'), ctx.Request.Headers["Authorization"]);
+                        var (status, body) = await handler(ctx.Request.Url.AbsolutePath.TrimStart('/'), ctx.Request.Headers);
                         var bytes = Encoding.UTF8.GetBytes(body);
                         ctx.Response.StatusCode = status;
                         ctx.Response.ContentType = "application/json";

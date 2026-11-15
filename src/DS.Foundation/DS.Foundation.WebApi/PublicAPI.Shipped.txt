@@ -5,6 +5,8 @@ DS.Foundation.WebApi.Auth.WebApiAuthData.AccessToken.get -> string
 DS.Foundation.WebApi.Auth.WebApiAuthData.AccessToken.set -> void
 DS.Foundation.WebApi.Auth.WebApiAuthData.RefreshToken.get -> string
 DS.Foundation.WebApi.Auth.WebApiAuthData.RefreshToken.set -> void
+DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.get -> System.DateTimeOffset?
+DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.set -> void
 DS.Foundation.WebApi.Auth.WebApiAuthData.WebApiAuthData() -> void
 DS.Foundation.WebApi.Auth.WebApiNopAuthorizer
 DS.Foundation.WebApi.Auth.WebApiNopAuthorizer.Authorize(string username, string password) -> DS.Foundation.WebApi.Auth.WebApiAuthData
@@ -72,6 +74,8 @@ DS.Foundation.WebApi.Consumer.WebApiConsumerContext.LogLevel.get -> int
 DS.Foundation.WebApi.Consumer.WebApiConsumerContext.LogLevel.set -> void
 DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Parameters.get -> System.Collections.Generic.Dictionary<string, string>
 DS.Foundation.WebApi.Consumer.WebApiConsumerContext.Parameters.set -> void
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.get -> System.TimeProvider
+DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.set -> void
 DS.Foundation.WebApi.Consumer.WebApiConsumerContext.WebApiConsumerContext(int timeout = 360) -> void
 DS.Foundation.WebApi.Consumer.WebApiRequest
 DS.Foundation.WebApi.Consumer.WebApiRequest.Data.get -> object
@@ -185,6 +189,7 @@ DS.Foundation.WebApi.Notification.ISystemNotifier
 DS.Foundation.WebApi.Notification.ISystemNotifier.SendMessage(string message) -> bool
 DS.Foundation.WebApi.Notification.SlackNotifier
 DS.Foundation.WebApi.Notification.SlackNotifier.SendMessage(string message) -> bool
+DS.Foundation.WebApi.Notification.SlackNotifier.SendMessageAsync(string message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>
 DS.Foundation.WebApi.Notification.SlackNotifier.SlackNotifier(Microsoft.Extensions.Options.IOptionsSnapshot<DS.Foundation.WebApi.Notification.SlackOptions> options, Microsoft.Extensions.Logging.ILogger<DS.Foundation.WebApi.Notification.SlackNotifier> logger) -> void
 DS.Foundation.WebApi.Notification.SlackOptions
 DS.Foundation.WebApi.Notification.SlackOptions.MaxRetries.get -> int
@@ -192,6 +197,8 @@ DS.Foundation.WebApi.Notification.SlackOptions.MaxRetries.set -> void
 DS.Foundation.WebApi.Notification.SlackOptions.RetryDelayMilliseconds.get -> int
 DS.Foundation.WebApi.Notification.SlackOptions.RetryDelayMilliseconds.set -> void
 DS.Foundation.WebApi.Notification.SlackOptions.SlackOptions() -> void
+DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.get -> int
+DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.set -> void
 DS.Foundation.WebApi.Notification.SlackOptions.WebhookUrl.get -> string
 DS.Foundation.WebApi.Notification.SlackOptions.WebhookUrl.set -> void
 DS.Foundation.WebApi.Security.WebApiAuthentication
@@ -207,6 +214,8 @@ DS.Foundation.WebApi.Security.WebApiAuthorization.Key.get -> string
 DS.Foundation.WebApi.Security.WebApiAuthorization.Key.set -> void
 DS.Foundation.WebApi.Security.WebApiAuthorization.RefreshToken.get -> string
 DS.Foundation.WebApi.Security.WebApiAuthorization.RefreshToken.set -> void
+DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.get -> System.DateTimeOffset?
+DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.set -> void
 DS.Foundation.WebApi.Security.WebApiAuthorization.Type.get -> string
 DS.Foundation.WebApi.Security.WebApiAuthorization.Type.set -> void
 DS.Foundation.WebApi.Security.WebApiAuthorization.WebApiAuthorization() -> void

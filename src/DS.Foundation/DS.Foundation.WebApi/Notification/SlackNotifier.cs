@@ -30,6 +30,7 @@ namespace DS.Foundation.WebApi.Notification
         /// Blocks the calling thread; prefer <see cref="SendMessageAsync"/>.
         /// </summary>
         /// <returns><c>true</c> when Slack answers 200 OK; <c>false</c> when the webhook is not configured or every attempt fails.</returns>
+        [Obsolete("Use SendMessageAsync.")]
         public bool SendMessage(string message)
         {
             return SendMessageAsync(message, CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();

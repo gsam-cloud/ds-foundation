@@ -19,14 +19,21 @@ namespace DS.Foundation.WebApi.Consumer
         {
         }
 
+        [Obsolete("Use SendAsJsonAsync. Synchronous SendAsJson blocks the thread and can deadlock when a SynchronizationContext is present.")]
         public virtual T SendAsJson(string endpoint, string method = "GET", object body = null)
         {
             return this.SendAsJson(new WebApiRequest(endpoint, method, body));
         }
 
+        [Obsolete("Use SendAsJsonAsync. Synchronous SendAsJson blocks the thread and can deadlock when a SynchronizationContext is present.")]
         public virtual T SendAsJson(WebApiRequest webApiRequest)
         {
             return SendAsJsonAsync(webApiRequest, CancellationToken.None).GetAwaiter().GetResult();
+        }
+
+        public virtual Task<T> SendAsJsonAsync(string endpoint, string method = "GET", object body = null, CancellationToken cancellation = default)
+        {
+            return SendAsJsonAsync(new WebApiRequest(endpoint, method, body), cancellation);
         }
 
         /// <summary>

@@ -1,2 +1,0 @@
-DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.get -> bool
-DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.set -> void

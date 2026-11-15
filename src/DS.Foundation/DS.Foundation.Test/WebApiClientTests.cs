@@ -1,34 +1,45 @@
 using DS.Foundation.Services;
 using DS.Foundation.Services.Extensions;
+using DS.Foundation.Test.WebApiConsumers;
 using DS.Foundation.WebApi.Authorizer;
 using DS.Foundation.WebApi.Client;
+using DS.Foundation.WebApi.Consumer;
+using DS.Foundation.WebApi.Security;
 using DS.Foundation.WebApi.Surface.Contracts;
 using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
 
 namespace DS.Foundation.Test
 {
     public class WebApiClientTests
     {
         [Fact]
-        public void WebApiAuthorizationClientTest()
+        public void WebApiConsumer_SendsCustomAuthorizationHeaderAndDeserializesJson()
         {
+            using var server = new LocalHttpServer((path, headers) =>
+            {
+                Assert.Equal("api/v10/ExportEmpresas", path);
+                Assert.Equal("test-token", headers["X-Auth-Token"]);
+                return (200, "[{\"id\":1}]");
+            });
 
-            var ctx = new Foundation.WebApi.Consumer.WebApiConsumerContext();
-            ctx.ApiCode = "SIG";
-            ctx.BaseUrl = "https://secure.sig2k.com/sigmasaas/comercial@sigma-ar/sigma/";
-            ctx.KeepDataRecords = true;
-            ctx.KeepSendRecords = true;
+            var ctx = new WebApiConsumerContext
+            {
+                ApiCode = "SIG",
+                BaseUrl = server.BaseUrl,
+                KeepDataRecords = true,
+                KeepSendRecords = true,
+            };
+            ctx.BagContainer.Add("Authorization", new WebApiAuthorization
+            {
+                Key = "X-Auth-Token",
+                AccessToken = "test-token",
+            });
 
-            var authorization = new WebApi.Security.WebApiAuthorization();
-            authorization.Key = "X-Auth-Token";
-            authorization.AccessToken = "comercial@sigma-ar:i2CO7ANbMvdJTFT38/iZrydhCLct3yw/Cvpv/97sGhw=";
-            ctx.BagContainer.Add("Authorization", authorization);
+            var client = new WebApiConsumer<List<Dictionary<string, object>>>(ctx);
+            var empresas = client.SendAsJson(new WebApiRequest("api/v10/ExportEmpresas", "GET"));
 
-            var client = new WebApi.Consumer.WebApiConsumer<List<object>>(ctx);
-            var empresas = client.SendAsJson(new WebApi.Consumer.WebApiRequest("api/v10/ExportEmpresas", "GET"));
+            Assert.Single(empresas);
         }
-
 
         [Fact]
         public void GetFoundationServices()
@@ -42,13 +53,13 @@ namespace DS.Foundation.Test
             });
         }
 
-
         public class PipelineDto
         {
             public int Id { get; set; }
             public string Code { get; set; } = "";
             public string Nombre { get; set; } = "";
-        };
+        }
+
         [Fact(Skip = "Integration test: requires external CRM APIs.")]
         public void CrmTest()
         {

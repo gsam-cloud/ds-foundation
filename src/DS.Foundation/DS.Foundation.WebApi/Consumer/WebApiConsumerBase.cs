@@ -30,6 +30,7 @@ namespace DS.Foundation.WebApi.Consumer
             this.context = context;
         }
 
+        [Obsolete("Use SendAsync. Synchronous Send blocks the thread and can deadlock when a SynchronizationContext is present.")]
         public HttpResponseMessage Send(WebApiRequest request)
         {
             return SendAsync(request, CancellationToken.None).GetAwaiter().GetResult();

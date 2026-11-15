@@ -81,6 +81,7 @@ namespace DS.Foundation.WebApi.Authorizer
         {
         }
 
+        [Obsolete("Use SendAsJsonAsync.")]
         public override T SendAsJson(string endpoint, string method = "GET", object body = null)
         {
             return base.SendAsJson(endpoint, method, body);

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using DS.Foundation.WebApi.Authorizer;
 using DS.Foundation.WebApi.Client;
@@ -14,17 +15,17 @@ namespace DS.Foundation.Test.WebApiConsumers
 {
     public class WebApiFixesTests
     {
-        private static Func<string, string, (int, string)> TokenServer(ConcurrentQueue<string> authorizationHeaders, Func<int, string> tokenResponse)
+        private static Func<string, NameValueCollection, (int, string)> TokenServer(ConcurrentQueue<string> authorizationHeaders, Func<int, string> tokenResponse)
         {
             var tokenCalls = 0;
-            return (path, authorization) =>
+            return (path, headers) =>
             {
                 if (path == "token")
                 {
                     return (200, tokenResponse(Interlocked.Increment(ref tokenCalls)));
                 }
 
-                authorizationHeaders.Enqueue(authorization ?? "");
+                authorizationHeaders.Enqueue(headers["Authorization"] ?? "");
                 return (200, "{}");
             };
         }
@@ -110,7 +111,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         [Fact]
         public void WebApiClient_KeepsEveryResponseWhenTwoArriveInTheSameTick()
         {
-            using var server = new LocalHttpServer((path, authorization) => (200, "{}"));
+            using var server = new LocalHttpServer((path, headers) => (200, "{}"));
             var ctx = new WebApiClientContext { BaseUrl = server.BaseUrl, TimeProvider = new ManualTimeProvider() };
             var client = new WebApiClient<Dictionary<string, object>>(ctx);
 
@@ -123,7 +124,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         [Fact]
         public void WebApiConsumer_AFailingLoggerDoesNotFailTheRequest()
         {
-            using var server = new LocalHttpServer((path, authorization) => (200, "{}"));
+            using var server = new LocalHttpServer((path, headers) => (200, "{}"));
             var ctx = new WebApiConsumerContext { BaseUrl = server.BaseUrl, Logger = new ThrowingLogger() };
 
             var response = new WebApiConsumer(ctx).Send(new WebApiRequest("data"));
@@ -134,7 +135,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         [Fact]
         public void WebApiClientContext_Clone_CopiesTheBagAndContinuesTheRecordNumbering()
         {
-            using var server = new LocalHttpServer((path, authorization) => (200, "{}"));
+            using var server = new LocalHttpServer((path, headers) => (200, "{}"));
             var original = new WebApiClientContext { BaseUrl = server.BaseUrl, KeepSendRecords = true };
             new WebApiConsumer(original).Send(new WebApiRequest("data"));
 
@@ -162,7 +163,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         public async Task SlackNotifier_RetriesAndReturnsFalseWhenSlackFails()
         {
             var calls = 0;
-            using var server = new LocalHttpServer((path, authorization) =>
+            using var server = new LocalHttpServer((path, headers) =>
             {
                 Interlocked.Increment(ref calls);
                 return (500, "{}");
@@ -176,7 +177,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         [Fact]
         public async Task SlackNotifier_LimitsEachAttemptToTimeoutSeconds()
         {
-            using var server = new LocalHttpServer(async (path, authorization) =>
+            using var server = new LocalHttpServer(async (path, headers) =>
             {
                 await Task.Delay(TimeSpan.FromSeconds(30));
                 return (200, "{}");
@@ -192,7 +193,7 @@ namespace DS.Foundation.Test.WebApiConsumers
         [Fact]
         public void SlackNotifier_SendMessage_SucceedsOn200()
         {
-            using var server = new LocalHttpServer((path, authorization) => (200, "ok"));
+            using var server = new LocalHttpServer((path, headers) => (200, "ok"));
 
             Assert.True(Notifier(new SlackOptions { WebhookUrl = server.BaseUrl }).SendMessage("hola"));
         }

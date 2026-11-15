@@ -75,22 +75,67 @@ namespace DS.Foundation.WebApi.Client
             return data;
         }
 
+        [Obsolete("Use ExecuteAsync.")]
         public virtual TResponse Execute(string endpoint, string method = "POST", object body = null)
         {
             return SendAsJson(endpoint, method, body);
         }
 
+        public virtual Task<TResponse> ExecuteAsync(
+            string endpoint,
+            string method = "POST",
+            object body = null,
+            CancellationToken cancellationToken = default)
+        {
+            return SendAsJsonAsync(endpoint, method, body, cancellationToken);
+        }
+
+        [Obsolete("Use SendAsJsonAsync.")]
         public override TResponse SendAsJson(string endpoint, string method = "GET", object body = null)
         {
-            HttpMethod httpMethod = new HttpMethod(method.ToUpperInvariant());
+            return SendAsJsonAsync(endpoint, method, body, CancellationToken.None)
+                .ConfigureAwait(false).GetAwaiter().GetResult();
+        }
 
-            var (content, httpResponse) = InternalExecuteAsync(
-                    endpoint,
-                    httpMethod,
-                    body,
-                    "application/json",
-                    CancellationToken.None)
-                .GetAwaiter().GetResult();
+        public override async Task<TResponse> SendAsJsonAsync(
+            WebApiRequest webApiRequest,
+            CancellationToken cancellation)
+        {
+            return await DeserializeResponseAsync(
+                webApiRequest.Segment,
+                new HttpMethod(webApiRequest.Method.ToUpperInvariant()),
+                webApiRequest.Data,
+                webApiRequest.MediaType,
+                cancellation).ConfigureAwait(false);
+        }
+
+        public override async Task<TResponse> SendAsJsonAsync(
+            string endpoint,
+            string method = "GET",
+            object body = null,
+            CancellationToken cancellation = default)
+        {
+            return await DeserializeResponseAsync(
+                endpoint,
+                new HttpMethod(method.ToUpperInvariant()),
+                body,
+                "application/json",
+                cancellation).ConfigureAwait(false);
+        }
+
+        private async Task<TResponse> DeserializeResponseAsync(
+            string endpoint,
+            HttpMethod httpMethod,
+            object body,
+            string contentType,
+            CancellationToken cancellationToken)
+        {
+            var (content, httpResponse) = await InternalExecuteAsync(
+                endpoint,
+                httpMethod,
+                body,
+                contentType,
+                cancellationToken).ConfigureAwait(false);
 
             if (httpResponse != null)
             {
@@ -102,9 +147,7 @@ namespace DS.Foundation.WebApi.Client
             DoAfterDeserialization(response);
 
             var datosFiltrados = FiltrarDatos(response);
-            var datosCurados = CurarDatos(datosFiltrados);
-
-            return datosCurados;
+            return CurarDatos(datosFiltrados);
         }
 
         protected override void FillAuthorization(HttpRequestMessage request)
@@ -121,6 +164,7 @@ namespace DS.Foundation.WebApi.Client
         }
 
 
+        [Obsolete("Use InternalExecuteAsync.")]
         protected string InternalExecute(string endpoint, HttpMethod method, object param = null, string content_type = "application/json")
         {
             return InternalExecuteAsync(endpoint, method, param, content_type, CancellationToken.None)

@@ -26,21 +26,29 @@ namespace DS.Foundation.WebApi.Http
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
             this.userAgent = userAgent ?? throw new ArgumentNullException(nameof(userAgent));
         }
+        [Obsolete("Use SendAsync.")]
         public WebApiLogEvent Send(
             DataFile dataFile,
             string url)
         {
+            return SendAsync(dataFile, url, CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();
+        }
+
+        public async Task<WebApiLogEvent> SendAsync(
+            DataFile dataFile,
+            string url,
+            CancellationToken cancellationToken = default)
+        {
             using (var ms = new MemoryStream())
             {
                 dataFile.CopyTo(ms);
-                var evento = UploadMultipartAsync(
+                return await UploadMultipartAsync(
                     ms.ToArray(),
                     dataFile.Name,
                     dataFile.FileName,
                     dataFile.ContentType,
                     url,
-                    CancellationToken.None).GetAwaiter().GetResult();
-                return evento;
+                    cancellationToken).ConfigureAwait(false);
             }
         }
 

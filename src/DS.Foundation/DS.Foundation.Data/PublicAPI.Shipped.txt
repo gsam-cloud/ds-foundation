@@ -22,6 +22,8 @@ DS.Foundation.Data.Database.AbstractDbManager.connectionString -> string
 DS.Foundation.Data.Database.DatabaseAccessPointFactory
 DS.Foundation.Data.Database.DatabaseAccessPointFactory.CreateFrom(DS.Foundation.Configuration.Options.DataIntegration.DataStoreOptions options) -> DS.Foundation.Configuration.Options.DatabaseAccessPointOptions
 DS.Foundation.Data.Database.DatabaseAccessPointFactory.DatabaseAccessPointFactory(DS.Foundation.Configuration.DbEngine engine = DS.Foundation.Configuration.DbEngine.MySQL) -> void
+DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.get -> bool
+DS.Foundation.Data.Database.DatabaseAccessPointFactory.TrustServerCertificate.set -> void
 DS.Foundation.Data.Database.IUnitOfWork
 DS.Foundation.Data.Database.IUnitOfWork.Execute(string v) -> void
 DS.Foundation.Data.Database.MySqlDbManager

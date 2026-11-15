@@ -1,9 +1,6 @@
-DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.get -> System.DateTimeOffset?
-DS.Foundation.WebApi.Auth.WebApiAuthData.ExpiresAt.set -> void
-DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.get -> System.TimeProvider
-DS.Foundation.WebApi.Consumer.WebApiConsumerContext.TimeProvider.set -> void
-DS.Foundation.WebApi.Notification.SlackNotifier.SendMessageAsync(string message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>
-DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.get -> int
-DS.Foundation.WebApi.Notification.SlackOptions.TimeoutSeconds.set -> void
-DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.get -> System.DateTimeOffset?
-DS.Foundation.WebApi.Security.WebApiAuthorization.ExpiresAt.set -> void
+virtual DS.Foundation.WebApi.Consumer.WebApiConsumer<T>.SendAsJsonAsync(string endpoint, string method = "GET", object body = null, System.Threading.CancellationToken cancellation = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<T>
+DS.Foundation.WebApi.Http.HttpDataFileUploader.SendAsync(DS.Foundation.DataIntegration.DataFile dataFile, string url, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<DS.Foundation.WebApi.Logging.WebApiLogEvent>
+DS.Foundation.WebApi.Notification.ISystemNotifier.SendMessageAsync(string message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>
+virtual DS.Foundation.WebApi.Client.WebApiClient<TResponse>.ExecuteAsync(string endpoint, string method = "POST", object body = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TResponse>
+override DS.Foundation.WebApi.Client.WebApiClient<TResponse>.SendAsJsonAsync(DS.Foundation.WebApi.Consumer.WebApiRequest webApiRequest, System.Threading.CancellationToken cancellation) -> System.Threading.Tasks.Task<TResponse>
+override DS.Foundation.WebApi.Client.WebApiClient<TResponse>.SendAsJsonAsync(string endpoint, string method = "GET", object body = null, System.Threading.CancellationToken cancellation = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TResponse>

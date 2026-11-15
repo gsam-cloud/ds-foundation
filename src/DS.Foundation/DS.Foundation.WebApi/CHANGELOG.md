@@ -2,6 +2,25 @@
 
 Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
 
+## 8.4.3 - 2026-11-15
+
+### Cambiado
+
+- Los métodos HTTP sincrónicos públicos (`Send`, `SendAsJson`, `Execute`, `SendMessage`, `HttpDataFileUploader.Send`, `IHttpClient.Send`) quedan marcados `[Obsolete]`; la alternativa es la variante `*Async`. En hosts con `SynchronizationContext` (por ejemplo ASP.NET clásico o UI), los métodos sincrónicos pueden provocar deadlocks.
+- `WebApiClient<TResponse>` expone `ExecuteAsync` y sobrescribe `SendAsJsonAsync` con el pipeline de deserialización y hooks del cliente.
+- `WebApiConsumer<T>.SendAsJsonAsync(endpoint, ...)` y `HttpDataFileUploader.SendAsync`.
+- `ISystemNotifier.SendMessageAsync` en la interfaz (implementado por `SlackNotifier`).
+
+### Documentación
+
+- El README ya documenta el uso de métodos asincrónicos en la sección «Qué no hacer».
+
+## 8.4.2 - 2026-11-15
+
+### Documentación
+
+- Se consolidan en `PublicAPI.Shipped.txt` los miembros introducidos en 8.4.1 (`ExpiresAt`, `TimeProvider`, `SendMessageAsync`, `TimeoutSeconds`). Sin cambios de código.
+
 ## 8.4.1 - 2026-10-19
 
 ### Cambiado
