@@ -1,0 +1,48 @@
+---
+name: dotnet-conventions
+description: .NET coding conventions - async I/O and progressive migration, dates and time zones, FluentMigrator migration numbering and engine-agnostic migrations, test platform (MTP). Read before writing or changing .NET code that does I/O, handles dates, creates database migrations, or touches tests.
+---
+
+# dotnet-conventions
+Version: 1.2.2 — Derived from Manual §2.3, §2.6, §2.8, §10
+
+## Async and progressive migration
+
+- Apps: New code is async end to end for I/O (controllers, services, repositories, HTTP, database), passing `CancellationToken` through.
+- Libraries: New code is async end to end for I/O (HTTP, database, files, network), passing `CancellationToken` through.
+- Apps: Migrate existing sync code when you touch it, bottom-up: data access and I/O first, then services, then controllers and entry points. During the transition, sync and async versions may coexist (`Get` / `GetAsync`).
+- Libraries: Migrate existing sync code when you touch it, bottom-up: I/O first, then the public API. During the transition, sync and async versions may coexist (`Get` / `GetAsync`).
+- Apps: Once the async version exists, mark the sync one `[Obsolete("Use GetAsync")]`; remove it when nothing uses it.
+- Libraries: Once the async version exists, mark the sync one `[Obsolete("Use GetAsync")]`; removing a public member is a breaking change, so follow the library versioning rules.
+- Never block on async code (`.Result`, `.Wait()`, `GetAwaiter().GetResult()`). If a sync method needs async work, migrate that method.
+- Don't fake async by wrapping sync code in `Task.Run`; keep it sync until a real async API exists.
+- CPU-only code (calculations, mapping) stays sync.
+- Libraries: Expose async APIs for I/O; add sync duplicates only when consumers need them.
+
+## Dates and time zones
+
+Users work in time zones around the world. Store one standard and convert only for display.
+
+- Store date-times in UTC: `DateTimeOffset` (or `DateTime` with `DateTimeKind.Utc`) in code, `timestamptz` in PostgreSQL (`datetimeoffset` / UTC `datetime2` in SQL Server, UTC `DATETIME` in MariaDB).
+- Store calendar dates that have no time of day (invoice date, delivery date, expiration date) as `DateOnly` / `date`. Never convert them between time zones.
+- Get the current time from an injected `TimeProvider`, never `DateTime.Now`; this keeps code testable and avoids server-local time.
+- APIs exchange date-times as ISO 8601 in UTC (with the `Z` suffix) and calendar dates as `yyyy-MM-dd`.
+- Apps: Display date-times in the user's time zone and convert user input from that time zone to UTC before storing it. For now every user uses `America/Argentina/Buenos_Aires`: read it from configuration (`TimeZone:Default`), resolve it with `TimeZoneInfo.FindSystemTimeZoneById`, and get it through a single injectable service (for example `IUserTimeZoneProvider`). Never hardcode the id or call `FindSystemTimeZoneById` in scattered places, so per-user time zones can be added later by changing only that service.
+- Compute day-based filters and reports ("today's orders", "sales this month") with day boundaries in the user's time zone, not in UTC or the server's zone.
+
+## Database migrations (FluentMigrator)
+
+- When you create a FluentMigrator migration, its version number is its creation date and time in UTC (not local time, consistent with the UTC rule), formatted `YYYYMMDD_HHmm` as a C# `long` literal with a digit separator: `[Migration(20261029_1142)]` (Manual §2.8).
+- Migrations are database-engine agnostic: the same migration must run unchanged on PostgreSQL, SQL Server, MySQL, and MariaDB. The engine is chosen by configuration or the runner, never by the migration (Manual §2.8).
+- Use only the fluent API (`Create.Table`, `Alter.Column`, `Create.Index`, `Create.ForeignKey`…) with portable types (`AsString(n)`, `AsInt32` / `AsInt64`, `AsDecimal(p, s)`, `AsDateTime`, `AsBoolean`, `AsGuid`…).
+- Never use `Execute.Sql`, `Execute.Script`, `IfDatabase(...)`, `AsCustom(...)`, or engine-specific functions, defaults, or types.
+- Identifiers (tables, columns, indexes, constraints) have at most 63 characters and never use a word reserved in any of the four engines.
+- Integration tests run the migrations against the four engines in containers.
+- This applies to every repository. A repository may exclude it only through an entry in `agents/rules/repo-exceptions.md` (Manual §9.8); never add that entry yourself.
+
+## Test platform
+
+- Run tests on Microsoft.Testing.Platform (MTP), not VSTest. Enable it through the test framework (`<UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>` for xUnit v3, `<EnableMSTestRunner>true</EnableMSTestRunner>` for MSTest, `<EnableNUnitRunner>true</EnableNUnitRunner>` for NUnit) with `<OutputType>Exe</OutputType>`, and set `"test": { "runner": "Microsoft.Testing.Platform" }` in `global.json` so `dotnet test` uses it.
+- Keep the framework the repo already uses; for new test projects follow the repo's existing choice. Move existing VSTest projects to MTP when you touch them.
+- Coverage: `Microsoft.Testing.Extensions.CodeCoverage` (`--coverage --coverage-output-format cobertura`). Don't add `coverlet.collector` or `Microsoft.NET.Test.Sdk`-only setups; remove them when migrating a project.
+- Tests must run the same from Visual Studio Test Explorer, `dotnet test`, and CI.
