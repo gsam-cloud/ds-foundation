@@ -5,8 +5,8 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Nullable>disable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>8.4.0</AssemblyVersion>
-    <FileVersion>8.4.0</FileVersion>
+    <AssemblyVersion>8.4.4</AssemblyVersion>
+    <FileVersion>8.4.4</FileVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 

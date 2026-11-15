@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-    <FileVersion>8.4.0</FileVersion>
-    <AssemblyVersion>8.4.0</AssemblyVersion>
+    <FileVersion>8.4.4</FileVersion>
+    <AssemblyVersion>8.4.4</AssemblyVersion>
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Description>Licenciamiento por hardware y claves de activación.</Description>

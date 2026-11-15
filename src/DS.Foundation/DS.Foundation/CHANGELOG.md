@@ -2,6 +2,12 @@
 
 Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
 
+## 8.4.4 - 2026-11-15
+
+### Cambiado
+
+- La versión sube a 8.4.4 para alinearse con el resto de los paquetes `DS.Foundation.*`. Sin cambios de código ni de API pública.
+
 ## 8.4.1 - 2026-10-19
 
 ### Corregido
