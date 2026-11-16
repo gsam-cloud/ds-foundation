@@ -102,7 +102,7 @@ manager.Reset();                               // DROP DATABASE + CREATE DATABAS
 
 - `AgnosticEntity<T>`: identidad por `Id`; `==` y `Equals` comparan `Id`.
 - `AuditableEntity<T>`: agrega `Deleted`, `AudWhen` (ticks UTC), `AudWho` y `AudWhat`.
-- `DapperGuidEntity`: `Id` `Guid` generado al construir. `DapperAuditableEntity` agrega `IsDeleted` y `UpdateDateTime` (hora local).
+- `DapperGuidEntity`: `Id` `Guid` generado al construir con `UuidV7.Create()` (UUID versión 7). `DapperAuditableEntity` agrega `IsDeleted` y `UpdateDateTime` (hora local).
 - `NHibernateEntity<T>`: igualdad compatible con entidades transitorias de NHibernate.
 
 ## Errores frecuentes

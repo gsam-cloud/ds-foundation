@@ -7,6 +7,9 @@ namespace DS.Foundation.MultiTenancy
   /// </summary>
   public sealed class TenantMissingException : Exception
   {
+    /// <summary>
+    /// Initializes the exception with the message used when the request has no tenant.
+    /// </summary>
     public TenantMissingException() : base("The request does not include a tenant (GroupSid).")
     {
     }

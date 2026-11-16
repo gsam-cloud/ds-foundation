@@ -1,5 +1,5 @@
 using System;
-using System.Threading;
+using System.Security.Cryptography;
 
 namespace DS.Foundation.Identifiers
 {
@@ -47,7 +47,8 @@ namespace DS.Foundation.Identifiers
                 seq = sequence;
             }
 
-            return CreateFromParts(timestampMs, seq, NextRandomUInt32(), NextRandomUInt32());
+            var random = NextRandomUInt64();
+            return CreateFromParts(timestampMs, seq, (uint)(random >> 32), (uint)random);
         }
 
         /// <summary>
@@ -62,11 +63,25 @@ namespace DS.Foundation.Identifiers
         }
 
         static readonly object Sync = new object();
-        static int randomState = Environment.TickCount;
+        static readonly object RandomSync = new object();
+        static readonly RandomNumberGenerator RandomSource = RandomNumberGenerator.Create();
 
-        static uint NextRandomUInt32()
+        static ulong NextRandomUInt64()
         {
-            return (uint)Interlocked.Increment(ref randomState);
+            var bytes = new byte[8];
+            lock (RandomSync)
+            {
+                RandomSource.GetBytes(bytes);
+            }
+
+            return ((ulong)bytes[0] << 56)
+                | ((ulong)bytes[1] << 48)
+                | ((ulong)bytes[2] << 40)
+                | ((ulong)bytes[3] << 32)
+                | ((ulong)bytes[4] << 24)
+                | ((ulong)bytes[5] << 16)
+                | ((ulong)bytes[6] << 8)
+                | bytes[7];
         }
 
         static void SpinWaitUntilNextMillisecond(ref long timestampMs)

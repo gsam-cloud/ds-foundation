@@ -1,3 +1,5 @@
+*REMOVED*DS.Foundation.Authentication.UserHelper.UserId.get -> int
+*REMOVED*DS.Foundation.Authentication.UserToken.UserId.get -> long
 const DS.Foundation.Authentication.Configuration.JwtAuthenticationOptions.SectionName = "System:Authentication:Jwt" -> string
 const DS.Foundation.Authentication.UserTokenMapper.ApplicationRolesClaimType = "ApplicationRoles" -> string
 DS.Foundation.Authentication.ApiKeyAuthentication.ApiKeyValidator

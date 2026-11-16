@@ -10,7 +10,7 @@ Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`System
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation" Version="8.4.1" />
+<PackageReference Include="DS.Foundation" Version="9.0.0" />
 ```
 
 ## Registro
@@ -205,6 +205,19 @@ string texto = Cryptography.Decrypt256(cifrado, key, iv);
 ```
 
 `Encrypt256` y `Decrypt256` usan TripleDES (bloques de 64 bits, CBC, PKCS7); el "256" del nombre se conserva por compatibilidad. Lanzan `ArgumentException` si la clave no tiene 16 o 24 bytes o el IV no tiene 8, y `CryptographicException` si la clave es débil o, al descifrar, no coincide.
+
+### Identificadores UUIDv7
+
+`UuidV7.Create()` genera identificadores UUID versión 7 (RFC 9562) sin depender de `Guid.CreateVersion7()`, que no existe en `netstandard2.0`. Los primeros 48 bits son la hora UTC en milisegundos, así que ordenar por `Guid` respeta el orden de creación; el resto se completa con una secuencia monotónica por milisegundo y bits aleatorios criptográficos. Es seguro entre hilos.
+
+```csharp
+using DS.Foundation.Identifiers;
+
+Guid id = UuidV7.Create();
+bool esV7 = UuidV7.IsUuidV7(id);   // true: versión 7 y variante RFC
+```
+
+`DapperGuidEntity` (paquete `DS.Foundation.Data`) asigna `UuidV7.Create()` en el constructor.
 
 ## Errores frecuentes
 

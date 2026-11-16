@@ -9,6 +9,7 @@
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Description>ASP.NET Core: ITenantContext from JWT GroupSid.</Description>
+    <XmlDocumentationComplete>true</XmlDocumentationComplete>
   </PropertyGroup>
 
   <ItemGroup>

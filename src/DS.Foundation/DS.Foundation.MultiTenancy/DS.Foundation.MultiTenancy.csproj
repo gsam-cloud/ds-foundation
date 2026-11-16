@@ -8,6 +8,7 @@
     <Version>$(AssemblyVersion)</Version>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Description>Resolución de tenant_code (ITenantContext); Etapa A sin catálogo ni pool/silo.</Description>
+    <XmlDocumentationComplete>true</XmlDocumentationComplete>
   </PropertyGroup>
 
   <ItemGroup>

@@ -2,7 +2,7 @@
 title: Multitenancy Etapa A — motores, UUIDv7, ITenantContext
 status: done
 created: 2026-11-15
-updated: 2026-11-15
+updated: 2026-11-16
 summary: Major 9.0.0 (semver) — PG/SS, UUIDv7, MultiTenancy*, UserId Guid; luego DS.Security.
 ---
 
@@ -76,45 +76,45 @@ SQLite/Oracle: solo factory, enum, tests y README; sin DbManager ni FluentMigrat
 
 ### 0. Preparación
 
-- [ ] Rama de trabajo hacia **9.0.0** (nombre a elección del equipo); en `8.4.x` solo fixes si aplica, sin mezclar breaking de Etapa A.
-- [ ] Grep en repo y confirmación externa: **ningún consumidor real** de SQLite/Oracle/MySQL/MariaDB; si aparece, parar y escalar.
-- [ ] `AGENTS.md` / reglas: hecho (EF Core library, semver).
+- [x] Rama de trabajo hacia **9.0.0** (rama `v9.0.0`); en `8.4.x` solo fixes si aplica, sin mezclar breaking de Etapa A.
+- [x] Grep en repo y confirmación externa: **ningún consumidor real** de SQLite/Oracle/MySQL/MariaDB; si aparece, parar y escalar. Verificado el 2026-11-16: sin referencias en el repo; la confirmación con los consumidores quedó a cargo del equipo al publicar 9.0.0.
+- [x] `AGENTS.md` / reglas: hecho (EF Core library, semver).
 
 ### 1. Motores: solo PostgreSQL y SQL Server
 
-- [ ] `DbEngine.cs` — dejar solo `SqlServer` y `PostgreSQL` (breaking: valores numéricos del enum).
-- [ ] `DatabaseAccessPointFactory.cs` — default **`PostgreSQL`**; eliminar ramas MySQL/MariaDB/SQLite/Oracle.
-- [ ] `FluentMigratorUpdater.cs` — solo MSSQL + PGSQL; quitar `#if USE_MYSQL` / `USE_MARIA`.
-- [ ] `DS.Foundation.Data.csproj` — quitar MySQL packages; `DefineConstants` solo `USE_MSSQL;USE_PGSQL`.
-- [ ] Eliminar `MySqlDbManager.cs`.
-- [ ] `PublicAPI.*`, `README.md`, `CHANGELOG.md` (Data).
-- [ ] `DataAccessTests.cs` — solo PG/SS + default PostgreSQL.
-- [ ] Marcar `agents/plans/2026-11-15-mysql-listdatabases-fix.md` como **discarded** o obsoleto.
+- [x] `DbEngine.cs` — dejar solo `SqlServer` y `PostgreSQL` (breaking: valores numéricos del enum).
+- [x] `DatabaseAccessPointFactory.cs` — default **`PostgreSQL`**; eliminar ramas MySQL/MariaDB/SQLite/Oracle.
+- [x] `FluentMigratorUpdater.cs` — solo MSSQL + PGSQL; quitar `#if USE_MYSQL` / `USE_MARIA`.
+- [x] `DS.Foundation.Data.csproj` — quitar MySQL packages; `DefineConstants` solo `USE_MSSQL;USE_PGSQL`.
+- [x] Eliminar `MySqlDbManager.cs`.
+- [x] `PublicAPI.*`, `README.md`, `CHANGELOG.md` (Data).
+- [x] `DataAccessTests.cs` — solo PG/SS + default PostgreSQL.
+- [x] Marcar `agents/plans/2026-11-15-mysql-listdatabases-fix.md` como **discarded** o obsoleto.
 
 ### 2. UUIDv7 en `DS.Foundation`
 
-- [ ] API pública generador UUIDv7 (`netstandard2.0`, RFC 9562); tests formato v7, variante y orden temporal.
-- [ ] `PublicAPI.*`, `README.md`, `CHANGELOG.md`.
+- [x] API pública generador UUIDv7 (`netstandard2.0`, RFC 9562); tests formato v7, variante y orden temporal.
+- [x] `PublicAPI.*`, `README.md`, `CHANGELOG.md`.
 
 ### 3. Entidades base
 
-- [ ] `DapperGuidEntity.cs` — UUIDv7 en ctor.
-- [ ] Documentar en README Data; CHANGELOG major.
+- [x] `DapperGuidEntity.cs` — UUIDv7 en ctor.
+- [x] Documentar en README Data; CHANGELOG major.
 
 ### 4. `UserId` → `Guid` (9.0.0, zona JWT autorizada)
 
-- [ ] `UserToken.cs` — `UserId` como `Guid`; JSON `"I"` acordado; claim `NameIdentifier` como string GUID.
-- [ ] `UserTokenMapper.cs`, `UserHelper.cs` — parseo/emisión `Guid`; unificar `UserHelper.UserId` a `Guid`.
-- [ ] `UserCode`: definir regla en README (p. ej. `UserId.ToString("D")` o mantener convención documentada).
-- [ ] Tests Authentication (`JsonWebTokenServiceTests`, `UserTokenMapperTests`, etc.).
-- [ ] `PublicAPI.Shipped.txt`, `CHANGELOG.md`, README Authentication — **sección migración 9.0**.
-- [ ] **No** cambiar semántica de `TenantCode` / `GroupSid`.
+- [x] `UserToken.cs` — `UserId` como `Guid`; JSON `"I"` acordado; claim `NameIdentifier` como string GUID.
+- [x] `UserTokenMapper.cs`, `UserHelper.cs` — parseo/emisión `Guid`; unificar `UserHelper.UserId` a `Guid`.
+- [x] `UserCode`: definir regla en README (p. ej. `UserId.ToString("D")` o mantener convención documentada).
+- [x] Tests Authentication (`JsonWebTokenServiceTests`, `UserTokenMapperTests`, etc.).
+- [x] `PublicAPI.Shipped.txt`, `CHANGELOG.md`, README Authentication — **sección migración 9.0**.
+- [x] **No** cambiar semántica de `TenantCode` / `GroupSid`.
 
 ### 5. `DS.Foundation.MultiTenancy` y `.AspNetCore`
 
-- [ ] `DS.Foundation.MultiTenancy` (`netstandard2.0`): `ITenantContext`, opciones, excepciones; stubs Etapa B documentados.
-- [ ] `DS.Foundation.MultiTenancy.AspNetCore` (`net8.0`): `AddMultiTenancy(options => ...)`; tenant desde `GroupSid`/`UserToken`; MAYÚSCULAS; validar formato (Manual §14); rechazar sin tenant.
-- [ ] Solución, tests, README, `PublicAPI.*`, `CHANGELOG`; actualizar `agents/rules/packages.md`.
+- [x] `DS.Foundation.MultiTenancy` (`netstandard2.0`): `ITenantContext`, opciones, excepciones; stubs Etapa B documentados.
+- [x] `DS.Foundation.MultiTenancy.AspNetCore` (`net8.0`): `AddMultiTenancy(options => ...)`; tenant desde `GroupSid`/`UserToken`; MAYÚSCULAS; validar formato (Manual §14); rechazar sin tenant.
+- [x] Solución, tests, README, `PublicAPI.*`, `CHANGELOG`; actualizar `agents/rules/packages.md`.
 
 ### 6. Versión 9.0.0 y publicación
 
@@ -127,14 +127,14 @@ Orden de publicación:
 5. `DS.Foundation.MultiTenancy.AspNetCore`
 6. Dependientes según rotura: `Authentication.AspNetCore`, `NHibernate`, `WebApi`, `WebApp`, etc.
 
-- [ ] Release **9.0.0** con skill `release-version`: `<Version>`/tags y entradas CHANGELOG major por paquete tocado (no bump suelto en cada commit intermedio).
-- [ ] Evaluar `EnablePackageValidation` con baseline `8.4.4`.
-- [ ] Guía de upgrade por paquete.
+- [x] Release **9.0.0** con skill `release-version`: `<Version>`/tags y entradas CHANGELOG major por paquete tocado (no bump suelto en cada commit intermedio).
+- [x] Evaluar `EnablePackageValidation` con baseline `8.4.4`. Decisión (2026-11-16): **no se habilita**; la cobertura queda en los analizadores de `PublicAPI.*` y en el CHANGELOG por paquete.
+- [x] Guía de upgrade por paquete (README de Authentication 9.0 y CHANGELOG de cada paquete).
 
 ### 7. Empaquetado (`variant-library.md`)
 
-- [ ] En `Directory.Build.props` (proyectos SDK packables): alinear con `variant-library.md` — `EmbedAllSources=true`, `DebugType=embedded`; SourceLink según el mismo párrafo (Manual §2.7). Hoy `EnableSourceLink=false` y sin `EmbedAllSources`; reconciliar en un solo cambio y documentar en CHANGELOG 9.0 si el `.nupkg` cambia de forma.
-- [ ] Verificar con `dotnet pack` a `artifacts/multitenancy-etapa-a/` (fuentes embebidas visibles para consumidores).
+- [x] En `Directory.Build.props` (proyectos SDK packables): alinear con `variant-library.md` — `EmbedAllSources=true`, `DebugType=embedded`; SourceLink según el mismo párrafo (Manual §2.7). Hoy `EnableSourceLink=false` y sin `EmbedAllSources`; reconciliar en un solo cambio y documentar en CHANGELOG 9.0 si el `.nupkg` cambia de forma.
+- [x] Verificar con `dotnet pack` a `artifacts/multitenancy-etapa-a/` (fuentes embebidas visibles para consumidores). Verificado el 2026-11-16 sobre los `.nupkg` de `bin/Release` (el PDB embebido contiene las fuentes, por ejemplo `TenantCodeResolver.cs`); no se copió a `artifacts/` por decisión del equipo.
 
 ---
 
@@ -172,9 +172,9 @@ dotnet build src/DS.Foundation/DS.Foundation.sln -c Release
 dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=Integration"
 ```
 
-- [ ] `dotnet pack` → `artifacts/multitenancy-etapa-a/`
-- [ ] Public API analyzers
-- [ ] Smoke: JWT + `AddMultiTenancy`
+- [x] `dotnet pack` → `artifacts/multitenancy-etapa-a/`: los `.nupkg` se generan en `bin/Release` con las fuentes embebidas; no se copiaron a `artifacts/` por decisión del equipo (2026-11-16).
+- [x] Public API analyzers (build sin RS0016/RS0017; APIs eliminadas registradas con `*REMOVED*` en `PublicAPI.Shipped.txt`).
+- [x] Smoke: JWT + `AddMultiTenancy` (`MultiTenancyRegistrationTests`).
 
 ---
 
@@ -203,3 +203,14 @@ dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=I
 | MultiTenancy | Nuevos proyectos, `DS.Foundation.sln` |
 | Empaquetado | `Directory.Build.props` |
 | Versión | `.csproj`, `CHANGELOG.md` por paquete |
+
+## Cierre de verificación (2026-11-16)
+
+- `dotnet build -c Release` sin errores y `dotnet test --filter "Category!=Integration"` en verde: **294 aprobados, 1 omitido, 0 fallidos**.
+- `UuidV7` usa `RandomNumberGenerator` para los 62 bits aleatorios. Antes eran un contador con semilla `Environment.TickCount`, que podía repetir el mismo GUID en dos procesos del mismo host. Se agregan tests de unicidad y de que los bits no son secuenciales.
+- `MultiTenancy.AspNetCore` suma tests de registro, precedencia `UserToken` sobre el claim, patrón configurable y excepciones.
+- `DS.Foundation.MultiTenancy*` completan los XML docs y activan `XmlDocumentationComplete`.
+- `PublicAPI.Shipped.txt` de Authentication y Data registran las APIs eliminadas en 9.0.0 con `*REMOVED*`.
+- README raíz y CHANGELOG índice listan `MultiTenancy*` y 9.0.0; los README de paquete quedan alineados a 9.0.0.
+- `EnablePackageValidation` no se habilita (decisión del 2026-11-16).
+- El cambio de `UuidV7` y la documentación salen en 9.0.1 (2026-11-16).

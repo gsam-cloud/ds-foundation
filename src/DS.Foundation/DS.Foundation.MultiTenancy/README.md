@@ -25,6 +25,21 @@ public class OrderService
 }
 ```
 
+## Validación del tenant
+
+`TenantCodeResolver.Resolve` recorta, pasa a mayúsculas y valida el código con `TenantContextOptions.TenantCodePattern` (por defecto `^[A-Z][A-Z0-9_]{0,62}$`).
+
+| Situación | Resultado |
+|---|---|
+| Código válido | Se devuelve en mayúsculas |
+| Código vacío o solo espacios | `TenantMissingException` |
+| No coincide con el patrón | `InvalidTenantCodeException` |
+| `options` nulo | `ArgumentNullException` |
+
+## Etapa B
+
+`ITenantCatalogClient` e `ITenantConnectionProvider` están reservados para la Etapa B (catálogo `ds-security`, pool/silo y conexión por tenant). En la Etapa A no tienen implementación.
+
 ## Cambios
 
 Ver [CHANGELOG.md](CHANGELOG.md).
