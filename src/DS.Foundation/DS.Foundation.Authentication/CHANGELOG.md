@@ -1,5 +1,11 @@
 # Changelog - DS.Foundation.Authentication
 
+## 9.0.1 - 2026-11-16
+
+### Documentación
+
+- `PublicAPI.Shipped.txt` registra con `*REMOVED*` los `UserId` de tipo `long` e `int` eliminados en 9.0.0.
+
 ## 9.0.0 - 2026-11-15
 
 ### Cambiado (incompatible)

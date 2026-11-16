@@ -7,9 +7,9 @@
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <PublishAot>False</PublishAot>
-    <FileVersion>9.0.0</FileVersion>
-    <AssemblyVersion>9.0.0</AssemblyVersion>
-    <Version>9.0.0</Version>
+    <FileVersion>9.0.1</FileVersion>
+    <AssemblyVersion>9.0.1</AssemblyVersion>
+    <Version>9.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

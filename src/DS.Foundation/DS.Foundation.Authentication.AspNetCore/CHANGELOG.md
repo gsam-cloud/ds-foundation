@@ -1,5 +1,11 @@
 # Changelog - DS.Foundation.Authentication.AspNetCore
 
+## 9.0.1 - 2026-11-16
+
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation.Authentication` 9.0.1. Sin cambios de código ni de API pública.
+
 ## 9.0.0 - 2026-11-15
 
 ### Cambiado

@@ -1,5 +1,15 @@
 # Changelog - DS.Foundation
 
+## 9.0.1 - 2026-11-16
+
+### Corregido
+
+- `UuidV7` completa los 62 bits aleatorios con `RandomNumberGenerator`. Antes usaba un contador con semilla `Environment.TickCount`, que podía repetir el mismo identificador en dos procesos del mismo host.
+
+### Documentación
+
+- README: sección de identificadores UUIDv7.
+
 ## 9.0.0 - 2026-11-15
 
 ### Agregado

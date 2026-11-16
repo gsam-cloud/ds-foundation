@@ -1,5 +1,11 @@
 # Changelog - DS.Foundation.WebApi
 
+## 9.0.1 - 2026-11-16
+
+### Cambiado
+
+- La versión sube a 9.0.1 para alinearse con el resto de los paquetes `DS.Foundation.*`. Sin cambios de código ni de API pública.
+
 ## 9.0.0 - 2026-11-15
 
 ### Cambiado

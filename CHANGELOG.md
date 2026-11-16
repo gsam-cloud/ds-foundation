@@ -23,3 +23,5 @@ Antes este archivo documentaba los cambios de seguridad de JWT como "8.4.0", per
 La versión 8.4.0 publicada el 2026-10-19 es otra: todos los paquetes salen con esa versión, con la documentación empaquetada, los roles por aplicación y las correcciones descriptas en el changelog de cada paquete.
 
 La versión 9.0.0 (2026-11-15) es la Etapa A de multitenancy: solo SQL Server y PostgreSQL, `UserId` como `Guid`, `UuidV7` y los paquetes `DS.Foundation.MultiTenancy*`. Ver el changelog de cada paquete para la guía de migración.
+
+La versión 9.0.1 (2026-11-16) corrige el generador `UuidV7` y completa la documentación de la Etapa A.

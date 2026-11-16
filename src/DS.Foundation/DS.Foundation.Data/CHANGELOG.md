@@ -1,5 +1,16 @@
 # Changelog - DS.Foundation.Data
 
+## 9.0.1 - 2026-11-16
+
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation` 9.0.1.
+
+### Documentación
+
+- README: `DapperGuidEntity` aclara que el `Id` se genera con `UuidV7.Create()`.
+- `PublicAPI.Shipped.txt` registra con `*REMOVED*` MySQL, MariaDB, SQLite, Oracle y `MySqlDbManager`, eliminados en 9.0.0.
+
 ## 9.0.0 - 2026-11-15
 
 ### Cambiado (incompatible)
