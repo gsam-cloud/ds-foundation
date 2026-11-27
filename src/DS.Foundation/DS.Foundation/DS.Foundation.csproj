@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <AssemblyVersion>9.0.2</AssemblyVersion>
-    <FileVersion>9.0.2</FileVersion>
+    <AssemblyVersion>9.0.3</AssemblyVersion>
+    <FileVersion>9.0.3</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <Description>Núcleo fundacional: opciones, servicios, extensibilidad y utilidades compartidas.</Description>
   </PropertyGroup>

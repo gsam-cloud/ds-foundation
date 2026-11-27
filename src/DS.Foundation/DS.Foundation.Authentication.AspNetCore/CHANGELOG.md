@@ -1,5 +1,19 @@
 # Changelog - DS.Foundation.Authentication.AspNetCore
 
+## 9.0.3 - 2026-11-27
+
+### Cambiado
+
+- La dependencia pasa a `DS.Foundation.Authentication` 9.0.3. Sin cambios de código ni de API pública.
+
+### Cambiado (embalaje)
+
+- Metadatos NuGet: licencia SPDX `MIT` y archivo `LICENSE` incluido en el `.nupkg` (validado al empaquetar).
+
+### Documentación
+
+- README: versión de instalación actualizada a 9.0.3.
+
 ## 9.0.2 - 2026-11-27
 
 ### Cambiado

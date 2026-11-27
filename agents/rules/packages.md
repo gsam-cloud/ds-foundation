@@ -29,7 +29,7 @@ Solution: `src/DS.Foundation/DS.Foundation.sln`.
 
 ## NuGet metadata
 
-Shared MSBuild properties live in `src/DS.Foundation/Directory.Build.props` (`Authors` = DS, `PackageLicenseExpression` = UNLICENSED, embedded sources, no SourceLink). NuGet.org requires a license expression or a packed license file; do not remove `PackageLicenseExpression` without replacing it with `PackageLicenseFile` and a `LICENSE` file packed from `Directory.Build.targets`.
+Shared MSBuild properties live in `src/DS.Foundation/Directory.Build.props` (`Authors` = DS, `PackageLicenseExpression` = MIT, embedded sources, no SourceLink). Packable packages also include the repo-root `LICENSE` (MIT text) in the `.nupkg` via `Directory.Build.targets`; keep the SPDX expression for NuGet metadata and edit `LICENSE` at the repository root when the legal text changes.
 
 ## Release documentation
 

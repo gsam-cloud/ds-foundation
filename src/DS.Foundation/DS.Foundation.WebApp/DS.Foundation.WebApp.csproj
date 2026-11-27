@@ -10,8 +10,8 @@
     <PackageId>DS.Foundation.WebApp</PackageId>
     <Description>Reusable ASP.NET Core WebApp UI components (MainMenu ViewComponent, tag helpers).</Description>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <FileVersion>9.0.2</FileVersion>
-    <AssemblyVersion>9.0.2</AssemblyVersion>
+    <FileVersion>9.0.3</FileVersion>
+    <AssemblyVersion>9.0.3</AssemblyVersion>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
 

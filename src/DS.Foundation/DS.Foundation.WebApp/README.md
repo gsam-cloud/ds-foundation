@@ -8,12 +8,12 @@ Menú principal para aplicaciones ASP.NET Core MVC/Razor:
 - Lo dibuja con el tag helper `<ds-main-menu>`, con marcado de Bootstrap 5.
 
 - Target framework: `net8.0` (Razor class library).
-- Dependencias: `DS.Foundation.Authentication` 9.0.2 (y por ella `DS.Foundation`) y el framework compartido de ASP.NET Core.
+- Dependencias: `DS.Foundation.Authentication` 9.0.3 (y por ella `DS.Foundation`) y el framework compartido de ASP.NET Core.
 
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.WebApp" Version="9.0.2" />
+<PackageReference Include="DS.Foundation.WebApp" Version="9.0.3" />
 ```
 
 ## Registro

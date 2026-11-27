@@ -3,7 +3,7 @@
   <!-- Applies to SDK-style projects only; the frozen .NET Framework projects keep their own settings. -->
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <Authors>DS</Authors>
-    <PackageLicenseExpression>UNLICENSED</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <EmbedAllSources>true</EmbedAllSources>

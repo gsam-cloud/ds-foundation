@@ -14,17 +14,21 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017</WarningsAsErrors>
     <NoWarn>$(NoWarn);RS0037</NoWarn>
+    <DsRepoLicenseFile>$(MSBuildThisFileDirectory)..\..\LICENSE</DsRepoLicenseFile>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(DsPackageDocumentation)' == 'true'">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
     <AdditionalFiles Include="PublicAPI.Shipped.txt;PublicAPI.Unshipped.txt" />
     <None Include="README.md;CHANGELOG.md;PublicAPI.Shipped.txt" Pack="true" PackagePath="\" />
+    <None Include="$(DsRepoLicenseFile)" Pack="true" PackagePath="\" Link="LICENSE" Visible="false" />
   </ItemGroup>
 
   <Target Name="DsCheckPackageDocumentation" BeforeTargets="GenerateNuspec" Condition="'$(DsPackageDocumentation)' == 'true'">
     <Error Condition="!Exists('README.md') Or !Exists('CHANGELOG.md') Or !Exists('PublicAPI.Shipped.txt') Or !Exists('PublicAPI.Unshipped.txt')"
            Text="$(MSBuildProjectName) must have README.md, CHANGELOG.md, PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt next to its .csproj (see agents/rules/variant-library.md)." />
+    <Error Condition="!Exists('$(DsRepoLicenseFile)')"
+           Text="$(MSBuildProjectName) pack requires LICENSE at repo root ($(DsRepoLicenseFile))." />
   </Target>
 
 </Project>

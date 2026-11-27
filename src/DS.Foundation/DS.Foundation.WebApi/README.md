@@ -8,7 +8,7 @@ Cliente HTTP para consumir APIs REST (en especial los microservicios DS), los co
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.WebApi" Version="9.0.2" />
+<PackageReference Include="DS.Foundation.WebApi" Version="9.0.3" />
 ```
 
 ## Registro

@@ -26,4 +26,6 @@ La versión 9.0.0 (2026-11-15) es la Etapa A de multitenancy: solo SQL Server y 
 
 La versión 9.0.1 (2026-11-16) corrige el generador `UuidV7` y completa la documentación de la Etapa A.
 
+La versión 9.0.3 (2026-11-27) pasa la licencia SPDX a `MIT`, incluye el archivo `LICENSE` en cada `.nupkg`, actualiza `build.sh` / `clean.sh` y agrega `deploy.sh` para copiar paquetes a una carpeta local antes de publicar.
+
 La versión 9.0.2 (2026-11-27) agrega metadatos NuGet (`Authors` DS, licencia SPDX `UNLICENSED`), alinea los README de instalación con la versión publicada y documenta el checklist de release en `agents/rules/packages.md`.

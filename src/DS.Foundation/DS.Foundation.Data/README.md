@@ -14,7 +14,7 @@ Acceso a datos común para aplicaciones DS:
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Data" Version="9.0.2" />
+<PackageReference Include="DS.Foundation.Data" Version="9.0.3" />
 ```
 
 ## Registro

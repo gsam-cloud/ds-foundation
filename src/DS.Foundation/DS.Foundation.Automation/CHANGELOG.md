@@ -1,5 +1,15 @@
 # Changelog - DS.Foundation.Automation
 
+## 9.0.3 - 2026-11-27
+
+### Cambiado (embalaje)
+
+- Metadatos NuGet: licencia SPDX `MIT` y archivo `LICENSE` incluido en el `.nupkg` (validado al empaquetar).
+
+### Documentación
+
+- README: versión de instalación actualizada a 9.0.3.
+
 ## 9.0.2 - 2026-11-27
 
 ### Cambiado (embalaje)
