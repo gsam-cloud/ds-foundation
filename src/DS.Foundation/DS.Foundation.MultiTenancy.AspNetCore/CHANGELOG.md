@@ -1,5 +1,19 @@
 # Changelog - DS.Foundation.MultiTenancy.AspNetCore
 
+## 9.0.2 - 2026-11-27
+
+### Cambiado
+
+- Las dependencias pasan a `DS.Foundation.MultiTenancy` 9.0.2 y `DS.Foundation.Authentication` 9.0.2. Sin cambios de código ni de API pública.
+
+### Cambiado (embalaje)
+
+- Metadatos NuGet compartidos en `Directory.Build.props`: `Authors` DS, licencia SPDX `UNLICENSED`.
+
+### Documentación
+
+- README: versión de instalación actualizada a 9.0.2.
+
 ## 9.0.1 - 2026-11-16
 
 ### Cambiado

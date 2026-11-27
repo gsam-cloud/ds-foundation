@@ -5,7 +5,7 @@ Registra `ITenantContext` leyendo `ClaimTypes.GroupSid` o `UserToken.TenantCode`
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.MultiTenancy.AspNetCore" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.MultiTenancy.AspNetCore" Version="9.0.2" />
 ```
 
 ## Registro

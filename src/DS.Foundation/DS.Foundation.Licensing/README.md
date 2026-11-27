@@ -12,7 +12,7 @@ Licenciamiento de aplicaciones instaladas en equipos del cliente (on-premise):
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Licensing" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.Licensing" Version="9.0.2" />
 ```
 
 ## Registro

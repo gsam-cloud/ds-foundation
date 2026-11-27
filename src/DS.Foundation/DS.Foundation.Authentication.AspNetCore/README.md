@@ -8,7 +8,7 @@ Protege APIs ASP.NET Core con JWT Bearer emitidos por `DS.Foundation.Authenticat
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.Authentication.AspNetCore" Version="9.0.2" />
 ```
 
 Trae `DS.Foundation.Authentication` como dependencia. Si la aplicación también lo referencia en forma directa, use la misma versión.

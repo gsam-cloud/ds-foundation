@@ -26,3 +26,16 @@ Solution: `src/DS.Foundation/DS.Foundation.sln`.
 - New packages and code target `netstandard2.0`. This replaces the template rule "target the .NET version our consumers use".
 - `net8.0` is allowed only for packages that need ASP.NET Core (`Authentication.AspNetCore`, `WebApp`). Do not multi-target unless the user asks.
 - Consumers are applications owned by the same team; there are several of them.
+
+## NuGet metadata
+
+Shared MSBuild properties live in `src/DS.Foundation/Directory.Build.props` (`Authors` = DS, `PackageLicenseExpression` = UNLICENSED, embedded sources, no SourceLink). NuGet.org requires a license expression or a packed license file; do not remove `PackageLicenseExpression` without replacing it with `PackageLicenseFile` and a `LICENSE` file packed from `Directory.Build.targets`.
+
+## Release documentation
+
+When cutting a release (skill `release-version`), after bumping `<AssemblyVersion>` / `<Version>` in each released `.csproj`:
+
+- Update the **Versión** column in the root `README.md` package table for every package in the release.
+- Update version strings in each released package's `README.md` (`PackageReference` examples, dependency lines, and migration notes that pin a package version).
+
+Stale README versions mislead consumers and packed package readmes; treat this as part of the release, not an optional follow-up.

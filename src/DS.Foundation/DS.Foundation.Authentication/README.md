@@ -10,7 +10,7 @@ Emisión y validación de JWT firmados con HMAC-SHA256, el modelo de usuario aut
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.Authentication" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.Authentication" Version="9.0.2" />
 ```
 
 ## Registro

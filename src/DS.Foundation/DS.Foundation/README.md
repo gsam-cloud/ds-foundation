@@ -10,7 +10,7 @@ Núcleo de las librerías DS.Foundation: clases de opciones compartidas (`System
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation" Version="9.0.0" />
+<PackageReference Include="DS.Foundation" Version="9.0.2" />
 ```
 
 ## Registro

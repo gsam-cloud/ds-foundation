@@ -5,7 +5,7 @@ Resuelve el `tenant_code` del request (Etapa A). No incluye catálogo, pool/silo
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.MultiTenancy" Version="9.0.0" />
+<PackageReference Include="DS.Foundation.MultiTenancy" Version="9.0.2" />
 ```
 
 En ASP.NET Core use `DS.Foundation.MultiTenancy.AspNetCore`.
