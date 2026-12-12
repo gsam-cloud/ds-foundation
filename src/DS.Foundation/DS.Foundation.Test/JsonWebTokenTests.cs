@@ -135,7 +135,16 @@ namespace DS.Foundation.Test
                 Roles = new List<string>() { "Admin" }
             });
 
-            var tamperedJwt = jwt.Substring(0, jwt.Length - 1) + (jwt[^1] == 'a' ? 'b' : 'a');
+            // Cambiar el último carácter de la firma no es un adulterio fiable:
+            // en base64url los bits de padding se ignoran y Microsoft.IdentityModel
+            // en Linux puede seguir validando el HMAC. Hay que alterar el payload.
+            var parts = jwt.Split('.');
+            Assert.Equal(3, parts.Length);
+            var payload = parts[1].ToCharArray();
+            var index = payload.Length / 2;
+            payload[index] = payload[index] == 'A' ? 'B' : 'A';
+            parts[1] = new string(payload);
+            var tamperedJwt = string.Join(".", parts);
             var validated = service.TryValidateAndCreateUserToken(tamperedJwt, out var token);
 
             Assert.False(validated);
