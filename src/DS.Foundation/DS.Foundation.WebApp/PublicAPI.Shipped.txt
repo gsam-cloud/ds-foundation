@@ -1,10 +1,21 @@
-abstract DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.BuildMenuItems(string route) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
+abstract DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.BuildMenuItems(DS.Foundation.WebApp.MainMenu.MenuRequestContext context) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
 DS.Foundation.WebApp.MainMenu.MainMenuBuilder
 DS.Foundation.WebApp.MainMenu.MainMenuBuilder.AddMenuDataSource<TDataSource>() -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
+DS.Foundation.WebApp.MainMenu.MainMenuBuilder.AddPublishedMenuTreeDataSource(System.Action<DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions> configure) -> DS.Foundation.WebApp.MainMenu.MainMenuBuilder
 DS.Foundation.WebApp.MainMenu.MainMenuOptions
 DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.get -> string
 DS.Foundation.WebApp.MainMenu.MainMenuOptions.ApplicationCode.set -> void
 DS.Foundation.WebApp.MainMenu.MainMenuOptions.MainMenuOptions() -> void
+DS.Foundation.WebApp.MainMenu.MenuRequestContext
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.CancellationToken.get -> System.Threading.CancellationToken
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.CancellationToken.init -> void
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.MenuRequestContext() -> void
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.RequestAuthority.get -> string
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.RequestAuthority.init -> void
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.Route.get -> string
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.Route.init -> void
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.UserRoles.get -> System.Collections.Generic.IReadOnlyList<string>
+DS.Foundation.WebApp.MainMenu.MenuRequestContext.UserRoles.init -> void
 DS.Foundation.WebApp.MainMenu.Models.Menu
 DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.get -> System.Collections.Generic.List<string>
 DS.Foundation.WebApp.MainMenu.Models.Menu.AllowedRoles.set -> void
@@ -39,16 +50,53 @@ DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.SelectedClass.get -> string
 DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.SelectedClass.set -> void
 DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Url.get -> string
 DS.Foundation.WebApp.MainMenu.Models.MenuViewModel.Url.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.IPublishedMenuTreeLoader
+DS.Foundation.WebApp.MainMenu.PublishedMenu.IPublishedMenuTreeLoader.LoadAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule>>
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Code.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Code.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Disabled.get -> bool
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Disabled.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Items.get -> System.Collections.Generic.List<DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode>
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Items.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Name.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.Name.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule.PublishedMenuModule() -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.BaseUrl.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.BaseUrl.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Children.get -> System.Collections.Generic.List<DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode>
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Children.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Code.get -> long
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Code.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Disabled.get -> bool
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Disabled.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Name.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Name.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.PublishedMenuNode() -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Segment.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.Segment.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.SortOrder.get -> int
+DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuNode.SortOrder.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeDataSource
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeDataSource.GetMenuItemsAsync(DS.Foundation.WebApp.MainMenu.MenuRequestContext context) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeDataSource.PublishedMenuTreeDataSource(DS.Foundation.WebApp.MainMenu.PublishedMenu.IPublishedMenuTreeLoader loader, Microsoft.Extensions.Options.IOptions<DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions> options) -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeMapper
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions.PublishedMenuTreeOptions() -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions.SystemCode.get -> string
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeOptions.SystemCode.set -> void
+DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuUrlBuilder
 DS.Foundation.WebApp.MainMenu.Services.IMainMenuProvider
 DS.Foundation.WebApp.MainMenu.Services.IMainMenuProvider.GetMenuAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>>
 DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource
-DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource.GetMenuItemsAsync(string route, System.Collections.Generic.IReadOnlyCollection<string> userRoles, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
+DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource.GetMenuItemsAsync(DS.Foundation.WebApp.MainMenu.MenuRequestContext context) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.GetMenuAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.MenuViewModel>>
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources) -> void
 DS.Foundation.WebApp.MainMenu.Services.MainMenuProvider.MainMenuProvider(Microsoft.AspNetCore.Http.IHttpContextAccessor httpContextAccessor, System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.Services.IMenuDataSource> menuDataSources, Microsoft.Extensions.Options.IOptions<DS.Foundation.WebApp.MainMenu.MainMenuOptions> options) -> void
 DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase
-DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GetMenuItemsAsync(string route, System.Collections.Generic.IReadOnlyCollection<string> userRoles, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
+DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GetMenuItemsAsync(DS.Foundation.WebApp.MainMenu.MenuRequestContext context) -> System.Threading.Tasks.Task<System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>>
 DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.MenuDataSourceBase() -> void
 DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper
 DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.MainMenuTagHelper(Microsoft.AspNetCore.Mvc.IViewComponentHelper viewComponentHelper) -> void
@@ -61,6 +109,12 @@ DS.Foundation.WebApp.MainMenu.WebAppServiceCollectionExtensions
 DS.Foundation.WebApp.ServiceRepository
 DS.Foundation.WebApp.ServiceRepository.ServiceRepository() -> void
 override DS.Foundation.WebApp.MainMenu.TagHelpers.MainMenuTagHelper.ProcessAsync(Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext context, Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput output) -> System.Threading.Tasks.Task
+static DS.Foundation.WebApp.MainMenu.MenuRequestContext.ResolveRequestAuthority(Microsoft.AspNetCore.Http.HttpRequest request) -> string
+static DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeMapper.ComposeItemId(string systemCode, long code) -> string
+static DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeMapper.FindModule(System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule> modules, string code) -> DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule
+static DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuTreeMapper.FlattenForMainMenu(System.Collections.Generic.IEnumerable<DS.Foundation.WebApp.MainMenu.PublishedMenu.Models.PublishedMenuModule> modules, string systemCode, string route, string requestAuthority) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
+static DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuUrlBuilder.BuildUrl(string baseUrl, string segment, string requestAuthority) -> string
+static DS.Foundation.WebApp.MainMenu.PublishedMenu.PublishedMenuUrlBuilder.IsSameAuthority(string baseUrl, string requestAuthority) -> bool
 static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.FilterByRoles(System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu> items, System.Collections.Generic.IReadOnlyCollection<string> userRoles) -> System.Collections.Generic.IList<DS.Foundation.WebApp.MainMenu.Models.Menu>
 static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.GenerateId(string content) -> string
 static DS.Foundation.WebApp.MainMenu.Services.MenuDataSourceBase.IsSelected(string route, string url) -> bool

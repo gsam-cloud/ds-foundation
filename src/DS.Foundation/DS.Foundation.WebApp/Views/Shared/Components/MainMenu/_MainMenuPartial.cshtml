@@ -9,7 +9,7 @@
     @if (menu.Children.Any())
     {
         <li class="nav-item @(isRoot ? "dropdown" : "dropdown-submenu")">
-            <a class="nav-link dropdown-toggle text-light @(isRoot ? "" : "dropdown-item")"
+            <a class="nav-link dropdown-toggle text-light @(isRoot ? "" : "dropdown-item") @menu.SelectedClass"
                data-bs-toggle="@(isRoot ? "dropdown" : "")" 
                role="button"
                href="#">
@@ -25,8 +25,8 @@
     }
     else
     {
-        <li class="nav-item">
-            <a class="dropdown-item text-light"
+        <li class="@(isRoot ? "nav-item" : "")">
+            <a class="@(isRoot ? "nav-link text-light" : "dropdown-item") @menu.SelectedClass"
                href="@(string.IsNullOrEmpty(menu.Url) ? "#" : menu.Url)">
                 @menu.Content
             </a>

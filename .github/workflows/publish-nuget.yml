@@ -1,0 +1,63 @@
+# Publica los paquetes DS.Foundation.* en nuget.org al hacer push en la rama de línea v8.5.0.
+# Requiere el secret de repositorio NUGET_ORG_API_KEY (API key de nuget.org con permiso de push).
+name: Publish NuGet
+
+on:
+  push:
+    branches:
+      - v8.5.0
+
+concurrency:
+  group: nuget-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/DS.Foundation
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.101"
+
+      - name: Build
+        run: dotnet build DS.Foundation.sln -c Release --property WarningLevel=1
+
+      - name: Test
+        run: dotnet test DS.Foundation.sln -c Release --filter "Category!=Integration" --no-build
+
+      - name: Push packages to nuget.org
+        env:
+          NUGET_ORG_API_KEY: ${{ secrets.NUGET_ORG_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NUGET_ORG_API_KEY}" ]; then
+            echo "Configure el secret NUGET_ORG_API_KEY en GitHub (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          SOURCE=https://api.nuget.org/v3/index.json
+          for package in \
+            DS.Foundation \
+            DS.Foundation.Authentication \
+            DS.Foundation.Authentication.AspNetCore \
+            DS.Foundation.Automation \
+            DS.Foundation.Data \
+            DS.Foundation.NHibernate \
+            DS.Foundation.WebApi \
+            DS.Foundation.WebApp \
+            DS.Foundation.Licensing
+          do
+            echo "Publishing ${package} (8.5.*) ..."
+            dotnet nuget push "**/${package}.8.5.*.nupkg" \
+              --api-key "${NUGET_ORG_API_KEY}" \
+              --source "${SOURCE}" \
+              --skip-duplicate \
+              --no-symbols
+          done

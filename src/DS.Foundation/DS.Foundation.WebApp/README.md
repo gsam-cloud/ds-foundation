@@ -13,7 +13,7 @@ Menú principal para aplicaciones ASP.NET Core MVC/Razor:
 ## Instalación
 
 ```xml
-<PackageReference Include="DS.Foundation.WebApp" Version="8.4.0" />
+<PackageReference Include="DS.Foundation.WebApp" Version="8.5.0" />
 ```
 
 ## Registro
@@ -55,7 +55,7 @@ Cada ítem se define en código:
 | `Url` | `string` | `""` | Destino; vacío = `#` |
 | `Order` | `long` | `0` | Orden entre hermanos |
 | `AllowedRoles` | `List<string>` | vacía | Vacía = visible para todos; si no, el usuario necesita alguno de esos roles (sin distinguir mayúsculas) |
-| `SelectedClass`, `OnClick` | `string` | `""` | Se copian al modelo pero la vista incluida no los dibuja |
+| `SelectedClass`, `OnClick` | `string` | `""` | `SelectedClass` se aplica en la vista; `OnClick` no se dibuja aún |
 
 ### Roles que se usan para filtrar
 
@@ -67,16 +67,17 @@ Cada ítem se define en código:
 ## Uso
 
 ```csharp
+using DS.Foundation.WebApp.MainMenu;
 using DS.Foundation.WebApp.MainMenu.Models;
 using DS.Foundation.WebApp.MainMenu.Services;
 
 public class MenuPrincipal : MenuDataSourceBase
 {
-    protected override IList<Menu> BuildMenuItems(string route) => new List<Menu>
+    protected override IList<Menu> BuildMenuItems(MenuRequestContext context) => new List<Menu>
     {
         new Menu { ID = "ventas", Content = "Ventas", Order = 1 },
         new Menu { ID = "pedidos", ParentID = "ventas", Content = "Pedidos", Url = "/pedidos", Order = 1,
-                   SelectedClass = SelectedClass(route, "/pedidos"),
+                   SelectedClass = SelectedClass(context.Route, "/pedidos"),
                    AllowedRoles = new List<string> { "SELLER" } },       // rol en la aplicación CRM
         new Menu { ID = "admin", Content = "Administración", Url = "/admin", Order = 2,
                    AllowedRoles = new List<string> { "admin" } },        // rol general
@@ -90,7 +91,24 @@ En el layout, dentro de un `<ul class="navbar-nav">`:
 <ds-main-menu></ds-main-menu>
 ```
 
-Para un origen asincrónico (base de datos, API), implemente `IMenuDataSource` directamente; recibe los roles ya combinados en `userRoles`.
+`IMenuDataSource.GetMenuItemsAsync` recibe un `MenuRequestContext` con la ruta actual, los roles ya combinados (`UserRoles`), la autoridad del request (`RequestAuthority`, usa `X-Forwarded-Host` cuando está presente) y el `CancellationToken`.
+
+Para un origen asincrónico (base de datos, API), implemente `IMenuDataSource` directamente.
+
+### Menú desde un árbol publicado (servicio centralizado)
+
+1. Implemente `IPublishedMenuTreeLoader` (HTTP, caché por request y manejo de errores en su aplicación).
+2. Mapee la respuesta del servicio a `PublishedMenuModule` / `PublishedMenuNode`.
+3. Registre:
+
+```csharp
+builder.Services
+    .AddWebAppMainMenu()
+    .AddPublishedMenuTreeDataSource(o => o.SystemCode = "OBX");
+builder.Services.AddScoped<IPublishedMenuTreeLoader, MiMenuTreeLoader>();
+```
+
+`PublishedMenuTreeDataSource` no filtra por `AllowedRoles`; la visibilidad debe venir del publicador del árbol (incluidos nodos deshabilitados: el mapper no recorre descendientes de un nodo `Disabled`, coherente con gst-menu-service). Las URLs relativas vs absolutas se resuelven con `PublishedMenuUrlBuilder` según `BaseUrl`, `Segment` y `RequestAuthority`.
 
 ## Errores frecuentes
 
@@ -105,7 +123,7 @@ Para un origen asincrónico (base de datos, API), implemente `IMenuDataSource` d
 ## Qué no hacer
 
 - No usar el menú como control de acceso: oculta ítems, pero las rutas deben protegerse con `[Authorize]`.
-- No depender de `SelectedClass` ni de `OnClick` en la vista incluida: hoy no se dibujan.
+- No depender de `OnClick` en la vista incluida: hoy no se dibuja.
 
 ## Cambios
 

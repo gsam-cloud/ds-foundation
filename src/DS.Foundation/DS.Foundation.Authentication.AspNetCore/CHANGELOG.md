@@ -1,6 +1,12 @@
 # Changelog - DS.Foundation.Authentication.AspNetCore
 
-Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
+Versionado: la rama de git fija la versión mayor y menor (la rama `v8.5.0` publica `8.5.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
+
+## 8.5.0 - 2026-12-12
+
+### Cambiado
+
+- La versión sube a 8.5.0 (línea `v8.5.0`). Sin cambios de código ni de API pública respecto de 8.4.4.
 
 ## 8.4.4 - 2026-11-15
 

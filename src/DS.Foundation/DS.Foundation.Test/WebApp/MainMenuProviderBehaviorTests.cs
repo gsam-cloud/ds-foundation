@@ -1,3 +1,4 @@
+using DS.Foundation.WebApp.MainMenu;
 using DS.Foundation.WebApp.MainMenu.Models;
 using DS.Foundation.WebApp.MainMenu.Services;
 using Microsoft.AspNetCore.Http;
@@ -13,14 +14,11 @@ namespace DS.Foundation.Test.WebAppTests
 
             public FixedMenu(params Menu[] items) => _items = items;
 
-            public string LastRoute { get; private set; }
+            public MenuRequestContext? LastContext { get; private set; }
 
-            public IReadOnlyCollection<string> LastRoles { get; private set; }
-
-            public Task<IList<Menu>> GetMenuItemsAsync(string route, IReadOnlyCollection<string> userRoles, CancellationToken cancellationToken = default)
+            public Task<IList<Menu>> GetMenuItemsAsync(MenuRequestContext context)
             {
-                LastRoute = route;
-                LastRoles = userRoles;
+                LastContext = context;
                 return Task.FromResult(_items);
             }
         }
@@ -59,8 +57,22 @@ namespace DS.Foundation.Test.WebAppTests
 
             await provider.GetMenuAsync();
 
-            Assert.Equal("/orders", source.LastRoute);
-            Assert.Equal(new[] { "admin", "sales" }, source.LastRoles);
+            Assert.NotNull(source.LastContext);
+            Assert.Equal("/orders", source.LastContext.Route);
+            Assert.Equal(new[] { "admin", "sales" }, source.LastContext.UserRoles);
+        }
+
+        [Fact]
+        public async Task GetMenuAsync_PassesForwardedHostAsRequestAuthority()
+        {
+            var source = new FixedMenu();
+            var accessor = CreateAccessor("/");
+            accessor.HttpContext!.Request.Headers["X-Forwarded-Host"] = "app.example.com, proxy.internal";
+            var provider = new MainMenuProvider(accessor, new IMenuDataSource[] { source });
+
+            await provider.GetMenuAsync();
+
+            Assert.Equal("app.example.com", source.LastContext?.RequestAuthority);
         }
 
         [Fact]

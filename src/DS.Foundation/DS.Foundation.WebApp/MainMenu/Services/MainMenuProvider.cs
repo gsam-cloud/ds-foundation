@@ -45,15 +45,20 @@ namespace DS.Foundation.WebApp.MainMenu.Services
             var httpContext = _httpContextAccessor.HttpContext
                 ?? throw new InvalidOperationException("HttpContext is not available.");
 
-            var userRoles = GetUserRoles(httpContext.User);
-            var route = httpContext.Request.Path;
+            var context = new MenuRequestContext
+            {
+                Route = httpContext.Request.Path.Value ?? "/",
+                UserRoles = GetUserRoles(httpContext.User),
+                RequestAuthority = MenuRequestContext.ResolveRequestAuthority(httpContext.Request),
+                CancellationToken = cancellationToken
+            };
 
             var mergedItems = new List<Menu>();
             var seenIds = new HashSet<string>();
 
             foreach (var source in _menuDataSources)
             {
-                var items = await source.GetMenuItemsAsync(route, userRoles, cancellationToken);
+                var items = await source.GetMenuItemsAsync(context);
                 foreach (var item in items)
                 {
                     if (seenIds.Add(item.ID))

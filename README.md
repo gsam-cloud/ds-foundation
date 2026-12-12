@@ -36,5 +36,21 @@ dotnet build src/DS.Foundation/DS.Foundation.sln -c Release
 dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=Integration"
 ```
 
+## Publicación (nuget.org)
+
+La rama `v8.5.0` publica versiones `8.5.x` (versionado branch-pinned; cada paquete lleva su propio patch en el `.csproj`).
+
+En **GitHub** (`gsam-cloud/ds-foundation`), cada push a `v8.5.0` dispara [.github/workflows/publish-nuget.yml](.github/workflows/publish-nuget.yml): build Release, tests unitarios y push de los nueve paquetes activos a nuget.org.
+
+**Secret requerido** (Settings → Secrets and variables → Actions):
+
+| Nombre | Valor |
+|---|---|
+| `NUGET_ORG_API_KEY` | API key de [nuget.org](https://www.nuget.org/) con permiso de **Push** en los paquetes `DS.Foundation.*` |
+
+Sin ese secret, el workflow falla antes de publicar. Los paquetes ya existentes no rompen el job (`--skip-duplicate`).
+
+Publicación local o al registry Gitea del equipo: `src/DS.Foundation/push.sh` (variables `NUGET_ORG_API_KEY` y `GITEA_NUGET_API_KEY`).
+
 - Las reglas para agentes de IA y para desarrolladores están en [AGENTS.md](AGENTS.md) y en la carpeta [agents/](agents/).
 - El plan de mejoras está en [docs/roadmap.md](docs/roadmap.md).

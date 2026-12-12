@@ -27,7 +27,7 @@ namespace DS.Foundation.Test.WebAppTests
     {
         private sealed class TestMenuDataSource : MenuDataSourceBase
         {
-            protected override IList<Menu> BuildMenuItems(string route) => new List<Menu>
+            protected override IList<Menu> BuildMenuItems(global::DS.Foundation.WebApp.MainMenu.MenuRequestContext context) => new List<Menu>
             {
                 new Menu { ID = "home", Content = "Inicio", Url = "/", Order = 1 },
                 new Menu { ID = "admin", Content = "Administración", Order = 2 },

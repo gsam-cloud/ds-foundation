@@ -12,7 +12,7 @@ namespace DS.Foundation.Test
     {
         private sealed class TestMenu : MenuDataSourceBase
         {
-            protected override IList<Menu> BuildMenuItems(string route) => new List<Menu>
+            protected override IList<Menu> BuildMenuItems(global::DS.Foundation.WebApp.MainMenu.MenuRequestContext context) => new List<Menu>
             {
                 new Menu { ID = "public", Content = "Público", Order = 1 },
                 new Menu { ID = "admin", Content = "Administración", Order = 2, AllowedRoles = new List<string> { "admin" } },

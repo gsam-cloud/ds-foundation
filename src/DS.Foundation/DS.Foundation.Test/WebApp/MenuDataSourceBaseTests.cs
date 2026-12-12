@@ -1,3 +1,4 @@
+using DS.Foundation.WebApp.MainMenu;
 using DS.Foundation.WebApp.MainMenu.Models;
 using DS.Foundation.WebApp.MainMenu.Services;
 
@@ -9,9 +10,9 @@ namespace DS.Foundation.Test.WebAppTests
         {
             public string BuiltForRoute { get; private set; }
 
-            protected override IList<Menu> BuildMenuItems(string route)
+            protected override IList<Menu> BuildMenuItems(MenuRequestContext context)
             {
-                BuiltForRoute = route;
+                BuiltForRoute = context.Route;
                 return new List<Menu>
                 {
                     new Menu { ID = "public" },
@@ -32,7 +33,11 @@ namespace DS.Foundation.Test.WebAppTests
         {
             var source = new TestMenuDataSource();
 
-            var items = await source.GetMenuItemsAsync("/home", new[] { "ADMIN" });
+            var items = await source.GetMenuItemsAsync(new MenuRequestContext
+            {
+                Route = "/home",
+                UserRoles = new[] { "ADMIN" }
+            });
 
             Assert.Equal("/home", source.BuiltForRoute);
             Assert.Equal(new[] { "public", "admin" }, items.Select(x => x.ID));
@@ -41,7 +46,11 @@ namespace DS.Foundation.Test.WebAppTests
         [Fact]
         public async Task GetMenuItemsAsync_WithoutRoles_ReturnsOnlyPublicItems()
         {
-            var items = await new TestMenuDataSource().GetMenuItemsAsync("/", Array.Empty<string>());
+            var items = await new TestMenuDataSource().GetMenuItemsAsync(new MenuRequestContext
+            {
+                Route = "/",
+                UserRoles = Array.Empty<string>()
+            });
 
             Assert.Equal(new[] { "public" }, items.Select(x => x.ID));
         }

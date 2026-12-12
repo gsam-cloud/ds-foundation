@@ -6,16 +6,13 @@ namespace DS.Foundation.WebApp.MainMenu.Services
 {
     public abstract class MenuDataSourceBase : IMenuDataSource
     {
-        public Task<IList<Menu>> GetMenuItemsAsync(
-            string route,
-            IReadOnlyCollection<string> userRoles,
-            CancellationToken cancellationToken = default)
+        public Task<IList<Menu>> GetMenuItemsAsync(global::DS.Foundation.WebApp.MainMenu.MenuRequestContext context)
         {
-            var items = BuildMenuItems(route);
-            return Task.FromResult(FilterByRoles(items, userRoles));
+            var items = BuildMenuItems(context);
+            return Task.FromResult(FilterByRoles(items, context.UserRoles));
         }
 
-        protected abstract IList<Menu> BuildMenuItems(string route);
+        protected abstract IList<Menu> BuildMenuItems(global::DS.Foundation.WebApp.MainMenu.MenuRequestContext context);
 
         protected static IList<Menu> FilterByRoles(
             IList<Menu> items,

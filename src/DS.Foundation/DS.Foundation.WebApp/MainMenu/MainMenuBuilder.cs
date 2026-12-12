@@ -1,3 +1,4 @@
+using DS.Foundation.WebApp.MainMenu.PublishedMenu;
 using DS.Foundation.WebApp.MainMenu.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +18,16 @@ namespace DS.Foundation.WebApp.MainMenu
         {
             _services.AddScoped<IMenuDataSource, TDataSource>();
             return this;
+        }
+
+        /// <summary>
+        /// Registers <see cref="PublishedMenuTreeDataSource"/> and configures <see cref="PublishedMenuTreeOptions"/>.
+        /// The app must register <see cref="IPublishedMenuTreeLoader"/>.
+        /// </summary>
+        public MainMenuBuilder AddPublishedMenuTreeDataSource(Action<PublishedMenuTreeOptions> configure)
+        {
+            _services.AddOptions<PublishedMenuTreeOptions>().Configure(configure);
+            return AddMenuDataSource<PublishedMenuTreeDataSource>();
         }
     }
 }

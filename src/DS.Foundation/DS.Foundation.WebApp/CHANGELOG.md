@@ -1,6 +1,23 @@
 # Changelog - DS.Foundation.WebApp
 
-Versionado: la rama de git fija la versión mayor y menor (la rama `v8.4.0` publica `8.4.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
+Versionado: la rama de git fija la versión mayor y menor (la rama `v8.5.0` publica `8.5.x`). Cada cambio, sea una corrección o funcionalidad nueva compatible, sube el último número. Los cambios incompatibles se publican en una rama nueva.
+
+## 8.5.0 - 2026-12-11
+
+### Comportamiento
+
+- `PublishedMenuTreeMapper`: un nodo `Disabled` se omite y no se recorren sus hijos (alineado con gst-menu-service; defensa ante payloads legacy).
+
+### Agregado
+
+- `MenuRequestContext` (ruta, roles, autoridad del request, cancelación).
+- Menú desde árbol publicado: `PublishedMenuModule`, `PublishedMenuNode`, `PublishedMenuTreeMapper`, `PublishedMenuUrlBuilder`, `IPublishedMenuTreeLoader`, `PublishedMenuTreeOptions`, `PublishedMenuTreeDataSource` y `MainMenuBuilder.AddPublishedMenuTreeDataSource`.
+
+### Cambiado
+
+- **Incompatible:** `IMenuDataSource.GetMenuItemsAsync` recibe `MenuRequestContext` en lugar de `(route, userRoles, cancellationToken)`.
+- **Incompatible:** `MenuDataSourceBase.BuildMenuItems` recibe `MenuRequestContext`.
+- La vista del menú aplica `SelectedClass` y distingue ítems hoja en la barra raíz vs submenú.
 
 ## 8.4.4 - 2026-11-15
 

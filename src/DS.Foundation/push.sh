@@ -62,8 +62,8 @@ for package in \
   DS.Foundation.WebApp \
   DS.Foundation.Licensing
 do
-  push "**/${package}.8.4.*.nupkg" "$NUGET_ORG_SOURCE" "$NUGET_ORG_API_KEY"
-  push "**/${package}.8.4.*.nupkg" "$GITEA_SOURCE" "$GITEA_NUGET_API_KEY"
+  push "**/${package}.8.5.*.nupkg" "$NUGET_ORG_SOURCE" "$NUGET_ORG_API_KEY"
+  push "**/${package}.8.5.*.nupkg" "$GITEA_SOURCE" "$GITEA_NUGET_API_KEY"
 done
 
 if [ "$failures" -ne 0 ]; then

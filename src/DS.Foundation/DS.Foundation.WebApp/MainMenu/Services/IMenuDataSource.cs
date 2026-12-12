@@ -5,9 +5,6 @@ namespace DS.Foundation.WebApp.MainMenu.Services
 {
     public interface IMenuDataSource : IApplicationService
     {
-        Task<IList<Menu>> GetMenuItemsAsync(
-            string route,
-            IReadOnlyCollection<string> userRoles,
-            CancellationToken cancellationToken = default);
+        Task<IList<Menu>> GetMenuItemsAsync(global::DS.Foundation.WebApp.MainMenu.MenuRequestContext context);
     }
 }
