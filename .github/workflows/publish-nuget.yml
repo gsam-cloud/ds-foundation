@@ -34,10 +34,27 @@ jobs:
           dotnet-version: "11.0.101"
 
       - name: Build
-        run: dotnet build DS.Foundation.sln -c Release --property WarningLevel=1
+        run: |
+          set -euo pipefail
+          # Los proyectos .NET Framework de la solución no se publican y no
+          # compilan en Linux (MSB3644: faltan targeting packs v4.7.2 / v4.6.2).
+          for project in \
+            DS.Foundation/DS.Foundation.csproj \
+            DS.Foundation.Authentication/DS.Foundation.Authentication.csproj \
+            DS.Foundation.Authentication.AspNetCore/DS.Foundation.Authentication.AspNetCore.csproj \
+            DS.Foundation.Automation/DS.Foundation.Automation.csproj \
+            DS.Foundation.Data/DS.Foundation.Data.csproj \
+            DS.Foundation.NHibernate/DS.Foundation.NHibernate.csproj \
+            DS.Foundation.WebApi/DS.Foundation.WebApi.csproj \
+            DS.Foundation.WebApp/DS.Foundation.WebApp.csproj \
+            DS.Foundation.Licensing/DS.Foundation.Licensing.csproj \
+            DS.Foundation.Test/DS.Foundation.Test.csproj
+          do
+            dotnet build "$project" -c Release --property WarningLevel=1
+          done
 
       - name: Test
-        run: dotnet test DS.Foundation.sln -c Release --filter "Category!=Integration" --no-build
+        run: dotnet test DS.Foundation.Test/DS.Foundation.Test.csproj -c Release --filter "Category!=Integration" --no-build
 
       - name: NuGet login (OIDC → API key temporal)
         uses: NuGet/login@v1

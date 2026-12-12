@@ -40,7 +40,7 @@ dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=I
 
 La rama `v8.5.0` publica versiones `8.5.x` (versionado branch-pinned; cada paquete lleva su propio patch en el `.csproj`).
 
-En **GitHub** (`gsam-cloud/ds-foundation`), cada push a `v8.5.0` dispara [.github/workflows/publish-nuget.yml](.github/workflows/publish-nuget.yml): build Release, tests unitarios, login OIDC con nuget.org y push de los nueve paquetes activos.
+En **GitHub** (`gsam-cloud/ds-foundation`), cada push a `v8.5.0` dispara [.github/workflows/publish-nuget.yml](.github/workflows/publish-nuget.yml): build Release de los proyectos SDK (los de .NET Framework no se publican y no compilan en el runner Linux), tests unitarios, login OIDC con nuget.org y push de los nueve paquetes activos.
 
 **Publicación de confianza** ([documentación](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)): nuget.org ya no exige API keys de larga duración para este flujo. Configurá una directiva en nuget.org (usuario → **Publicación de confianza**):
 
