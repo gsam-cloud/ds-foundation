@@ -12,7 +12,7 @@ Versioning: branch-pinned
 
 ## Publishing
 
-- Packages are published publicly on nuget.org: en cada push a la rama `v8.5.0`, GitHub Actions (`.github/workflows/publish-nuget.yml`) hace build, tests y `dotnet nuget push` con `--skip-duplicate`. Publicación manual local o a Gitea: `src/DS.Foundation/push.sh`. Never run push scripts or publish anything manually unless the user asks.
+- Packages are published publicly on nuget.org: en cada push a la rama `v8.5.0`, GitHub Actions (`.github/workflows/publish-nuget.yml`) hace build, tests, `NuGet/login@v1` (publicación de confianza OIDC; secret `NUGET_USER`; directiva en nuget.org para `gsam-cloud/ds-foundation` y `publish-nuget.yml`) y `dotnet nuget push` con `--skip-duplicate`. Publicación manual local o a Gitea: `src/DS.Foundation/push.sh`. Never run push scripts or publish anything manually unless the user asks.
 - Pack to `artifacts/<topic>/` for local verification.
 - Packages are public: treat everything compiled into them as readable by anyone. Never compile secrets, keys, tokens, or internal URLs into the code.
 - Do not publish symbol packages, enable SourceLink, or add repository URLs to the packages. The source repository must not be discoverable from the package. This replaces the template rule "Enable SourceLink and symbol packages".

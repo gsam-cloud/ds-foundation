@@ -1,5 +1,7 @@
 # Publica los paquetes DS.Foundation.* en nuget.org al hacer push en la rama de línea v8.5.0.
-# Requiere el secret de repositorio NUGET_ORG_API_KEY (API key de nuget.org con permiso de push).
+# Usa publicación de confianza (OIDC): https://learn.microsoft.com/nuget/nuget-org/trusted-publishing
+# En nuget.org: usuario → Publicación de confianza → directiva para este repo y publish-nuget.yml
+# En GitHub: secret NUGET_USER = nombre de usuario/perfil en nuget.org (no el email).
 name: Publish NuGet
 
 on:
@@ -14,6 +16,10 @@ concurrency:
 jobs:
   build-test-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
     defaults:
       run:
         working-directory: src/DS.Foundation
@@ -33,16 +39,17 @@ jobs:
       - name: Test
         run: dotnet test DS.Foundation.sln -c Release --filter "Category!=Integration" --no-build
 
+      - name: NuGet login (OIDC → API key temporal)
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push packages to nuget.org
-        env:
-          NUGET_ORG_API_KEY: ${{ secrets.NUGET_ORG_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${NUGET_ORG_API_KEY}" ]; then
-            echo "Configure el secret NUGET_ORG_API_KEY en GitHub (Settings → Secrets and variables → Actions)."
-            exit 1
-          fi
           SOURCE=https://api.nuget.org/v3/index.json
+          API_KEY='${{ steps.nuget_login.outputs.NUGET_API_KEY }}'
           for package in \
             DS.Foundation \
             DS.Foundation.Authentication \
@@ -56,7 +63,7 @@ jobs:
           do
             echo "Publishing ${package} (8.5.*) ..."
             dotnet nuget push "**/${package}.8.5.*.nupkg" \
-              --api-key "${NUGET_ORG_API_KEY}" \
+              --api-key "${API_KEY}" \
               --source "${SOURCE}" \
               --skip-duplicate \
               --no-symbols

@@ -40,17 +40,32 @@ dotnet test src/DS.Foundation/DS.Foundation.sln -c Release --filter "Category!=I
 
 La rama `v8.5.0` publica versiones `8.5.x` (versionado branch-pinned; cada paquete lleva su propio patch en el `.csproj`).
 
-En **GitHub** (`gsam-cloud/ds-foundation`), cada push a `v8.5.0` dispara [.github/workflows/publish-nuget.yml](.github/workflows/publish-nuget.yml): build Release, tests unitarios y push de los nueve paquetes activos a nuget.org.
+En **GitHub** (`gsam-cloud/ds-foundation`), cada push a `v8.5.0` dispara [.github/workflows/publish-nuget.yml](.github/workflows/publish-nuget.yml): build Release, tests unitarios, login OIDC con nuget.org y push de los nueve paquetes activos.
 
-**Secret requerido** (Settings → Secrets and variables → Actions):
+**Publicación de confianza** ([documentación](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)): nuget.org ya no exige API keys de larga duración para este flujo. Configurá una directiva en nuget.org (usuario → **Publicación de confianza**):
+
+| Campo en nuget.org | Valor |
+|---|---|
+| Propietario del repositorio | `gsam-cloud` |
+| Repositorio | `ds-foundation` |
+| Archivo de flujo de trabajo | `publish-nuget.yml` (solo el nombre del archivo) |
+| Entorno | vacío (salvo que el workflow use `environment:`) |
+
+El propietario de la directiva debe ser quien posee los paquetes `DS.Foundation.*` (usuario u organización). Definí ámbitos según qué paquetes puede publicar el workflow.
+
+**Secret en GitHub** (Settings → Secrets and variables → Actions):
 
 | Nombre | Valor |
 |---|---|
-| `NUGET_ORG_API_KEY` | API key de [nuget.org](https://www.nuget.org/) con permiso de **Push** en los paquetes `DS.Foundation.*` |
+| `NUGET_USER` | Nombre de usuario/perfil en nuget.org (no el correo) |
 
-Sin ese secret, el workflow falla antes de publicar. Los paquetes ya existentes no rompen el job (`--skip-duplicate`).
+El job pide `permissions: id-token: write` para que Acciones de GitHub emita el token OIDC que nuget.org valida. La API key que devuelve `NuGet/login` es **temporal** (~1 h): el workflow la solicita justo antes del push.
 
-Publicación local o al registry Gitea del equipo: `src/DS.Foundation/push.sh` (variables `NUGET_ORG_API_KEY` y `GITEA_NUGET_API_KEY`).
+Si el repositorio en GitHub es privado, la directiva puede quedar en ventana de activación de 7 días hasta la primera publicación exitosa ([detalle](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)).
+
+Los paquetes ya existentes no rompen el job (`--skip-duplicate`).
+
+Publicación local o al registry Gitea: `src/DS.Foundation/push.sh` (sigue usando `NUGET_ORG_API_KEY` y `GITEA_NUGET_API_KEY` si tenés key clásica o otro mecanismo).
 
 - Las reglas para agentes de IA y para desarrolladores están en [AGENTS.md](AGENTS.md) y en la carpeta [agents/](agents/).
 - El plan de mejoras está en [docs/roadmap.md](docs/roadmap.md).
